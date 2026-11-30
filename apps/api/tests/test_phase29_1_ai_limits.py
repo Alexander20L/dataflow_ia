@@ -64,9 +64,12 @@ def test_ai_jobs_have_their_own_deadline() -> None:
     assert settings.ai_timeout_seconds == 60 and settings.ai_job_timeout_seconds == 100
     config = processing_config()
     assert config.timeout_seconds == get_settings().processing_timeout_seconds
-    assert ai_job_config(config).timeout_seconds == get_settings().ai_job_timeout_seconds
+    # Fase 34: el plazo de un trabajo con IA nunca es menor que el de procesamiento (300 s).
+    assert ai_job_config(config).timeout_seconds == max(
+        get_settings().processing_timeout_seconds, get_settings().ai_job_timeout_seconds
+    )
     limits = ExplorationLimits()
-    assert limits.max_seconds == 95 and limits.max_cost_usd == "0.20" and limits.max_ai_calls == 3
+    assert limits.max_seconds == 295 and limits.max_cost_usd == "0.20" and limits.max_ai_calls == 3
 
 
 class Echo(BaseModel):
@@ -134,9 +137,9 @@ def test_the_investigation_gives_each_ai_call_the_time_left(
     version = upload(client, headers, pid, reference_csv(), name="ventas_mensuales.csv").json()
     run_all(db, objects)
     result = client.get(f"/api/v1/versions/{version['id']}/exploration").json()["exploration"]
-    # Con el plazo de los trabajos con IA (100 s), la investigación dispone de unos 95 s (lo que
-    # queda del plazo al empezar, menos 5; con el de procesamiento serían 40).
-    assert 85 <= result["limits"]["max_seconds"] <= 95
+    # Fase 34: con el plazo de los trabajos (300 s), la investigación dispone de unos 295 s (lo
+    # que queda del plazo al empezar, menos 5).
+    assert 280 <= result["limits"]["max_seconds"] <= 295
     assert result["limits"]["max_cost_usd"] == "0.20"
     purposes = [call["purpose"] for call in result["calls"]]
     assert purposes.count("proposal") == 1
@@ -145,4 +148,5 @@ def test_the_investigation_gives_each_ai_call_the_time_left(
     assert sum(parts) > 10  # hubo más de una parte
     assert result["consumption"]["ai_calls"] == len(result["calls"]) <= 3
     timed = [t for task, t in seen if task.startswith("exploration_")]
-    assert timed and all(t is not None and 0 < t <= 95 for t in timed)
+    # Cada llamada recibe lo que queda del plazo (el proveedor lo acota con su límite, 60 s).
+    assert timed and all(t is not None and 0 < t <= 295 for t in timed)

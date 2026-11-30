@@ -351,7 +351,7 @@ class IngestionService:
         uow: UnitOfWork,
         config: ProcessingConfig,
         quota: int,
-        maximum_upload: int = 5 * 1024 * 1024,
+        maximum_upload: int = 50 * 1024 * 1024,
         inspector: XlsxInspector | None = None,
         attempts: ConnectionAttempts | None = None,
         attempt_limits: AttemptLimits | None = None,

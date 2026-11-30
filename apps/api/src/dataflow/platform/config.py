@@ -25,12 +25,15 @@ class Settings(BaseSettings):
     cookie_name: str = "dataflow_session"
     registration_enabled: bool = True
     storage_path: Path = Path(".data/objects")
-    max_upload_bytes: int = Field(default=5 * 1024 * 1024, ge=1, le=5 * 1024 * 1024)
+    # Fase 34 (ADR-053): 50 MB y 1 000 000 de filas por archivo (antes 5 MB y 100 000).
+    max_upload_bytes: int = Field(default=50 * 1024 * 1024, ge=1, le=50 * 1024 * 1024)
     # Fase 33: 1 GB, para que quepan todas las tablas de una base.
     max_owner_storage_bytes: int = Field(default=1024 * 1024 * 1024, ge=1)
-    max_csv_rows: int = Field(default=100_000, ge=1, le=100_000)
+    max_csv_rows: int = Field(default=1_000_000, ge=1, le=1_000_000)
     max_csv_columns: int = Field(default=128, ge=1, le=128)
-    processing_timeout_seconds: int = Field(default=45, ge=5, le=60)
+    # Fase 34 (ADR-053): 300 s por defecto y hasta 600 (antes 45 y 60) para leer y calcular un
+    # archivo de 50 MB / 1 M filas; la lease del trabajo cubre el plazo más el margen.
+    processing_timeout_seconds: int = Field(default=300, ge=5, le=600)
     # Fase 18B: servidores SQL Server a los que se permite conectar (vacío: desactivado).
     sqlserver_allowed_hosts: list[str] = []
     # Fase 31: servidores PostgreSQL a los que se permite conectar (vacío: desactivado).
@@ -83,7 +86,7 @@ class Settings(BaseSettings):
     # 120 s con margen para publicar. La lectura de archivos sigue con
     # `processing_timeout_seconds`.
     ai_timeout_seconds: int = Field(default=60, ge=5, le=120)
-    ai_job_timeout_seconds: int = Field(default=100, ge=30, le=100)
+    ai_job_timeout_seconds: int = Field(default=100, ge=30, le=600)
     ai_max_output_tokens: int = Field(default=4000, ge=500, le=16000)
     # Fase 33: 1 000 000 (antes 200 000), unas 30 versiones analizadas al día.
     ai_user_daily_tokens: int = Field(default=1_000_000, ge=1)

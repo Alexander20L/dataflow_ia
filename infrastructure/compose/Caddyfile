@@ -11,10 +11,10 @@
 		-Server
 	}
 
-	# El proxy de Next limita cada ruta (hasta 3 × 5 MB en los archivos relacionados); esto
+	# El proxy de Next limita cada ruta (Fase 34: hasta 3 × 50 MB en los archivos relacionados); esto
 	# corta antes lo que no puede ser una petición válida.
 	request_body {
-		max_size 20MB
+		max_size 160MB
 	}
 
 	reverse_proxy web:3000

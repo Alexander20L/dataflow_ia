@@ -37,6 +37,13 @@ import {
   databaseProblem,
   type DatabaseForm,
 } from "./database-fields";
+import {
+  MAX_RELATED_TOTAL_BYTES,
+  MAX_RELATED_TOTAL_LABEL,
+  MAX_UPLOAD_BYTES,
+  MAX_UPLOAD_LABEL,
+} from "@/lib/limits";
+
 import { FILE_ACCEPT, fileProblem } from "./csv-workspace";
 
 const schema = z.object({
@@ -78,7 +85,8 @@ function relatedProblem(file: File) {
   if (!/\.(csv|xlsx)$/i.test(file.name))
     return `«${file.name}»: en esta opción sólo se admiten CSV o Excel (.xlsx).`;
   if (!file.size) return `«${file.name}» está vacío.`;
-  if (file.size > 5 * 1024 * 1024) return `«${file.name}» supera 5 MB.`;
+  if (file.size > MAX_UPLOAD_BYTES)
+    return `«${file.name}» supera ${MAX_UPLOAD_LABEL}.`;
   return null;
 }
 
@@ -148,6 +156,13 @@ export function ImportProject() {
         continue;
       if (next.length >= MAX_RELATED) {
         setError(`Como mucho ${MAX_RELATED} archivos.`);
+        break;
+      }
+      const total = next.reduce((sum, f) => sum + f.size, item.size);
+      if (total > MAX_RELATED_TOTAL_BYTES) {
+        setError(
+          `Los archivos juntos no pueden superar ${MAX_RELATED_TOTAL_LABEL}.`,
+        );
         break;
       }
       next.push(item);
@@ -408,7 +423,9 @@ export function ImportProject() {
                 >
                   Seleccionar archivo
                 </Button>
-                <small>CSV, Excel (.xlsx) o PDF con tablas · hasta 5 MB</small>
+                <small>
+                  CSV, Excel (.xlsx) o PDF con tablas · hasta {MAX_UPLOAD_LABEL}
+                </small>
               </div>
               {file && (
                 <div className="selected-file">
@@ -474,7 +491,10 @@ export function ImportProject() {
                 >
                   Seleccionar archivos
                 </Button>
-                <small>CSV o Excel (.xlsx) · hasta 5 MB cada uno</small>
+                <small>
+                  CSV o Excel (.xlsx) · hasta {MAX_UPLOAD_LABEL} cada uno y{" "}
+                  {MAX_RELATED_TOTAL_LABEL} en total
+                </small>
               </div>
               {related.length > 0 && (
                 <ul

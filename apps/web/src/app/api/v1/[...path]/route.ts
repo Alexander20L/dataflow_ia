@@ -1,4 +1,6 @@
 /** Proxy de transporte same-origin; las reglas y la autorización pertenecen a FastAPI. */
+import { MAX_UPLOAD_BYTES } from "@/lib/limits";
+
 export const runtime = "nodejs";
 
 async function proxy(
@@ -35,16 +37,23 @@ async function proxy(
     (path.length === 3 ||
       (path[3] === "xlsx" &&
         (path.length === 4 || (path.length === 5 && path[4] === "inspect"))));
-  // Fase 31: de 2 a 5 archivos relacionados en base64 (hasta dos veces el límite de uno).
+  // Fase 31: de 2 a 5 archivos relacionados en base64 (hasta dos veces el límite de uno), con
+  // proyecto (…/imports/related y …/inspect) o sin él (imports/related/inspect, «Ver esquema»).
   const isRelatedUpload =
     request.method === "POST" &&
-    path[0] === "projects" &&
-    path[2] === "imports" &&
-    path[3] === "related" &&
-    (path.length === 4 || (path.length === 5 && path[4] === "inspect"));
-  // Copias de una base (Fases 18B y 31) y lectura de archivos relacionados: pueden tardar más.
+    ((path[0] === "projects" &&
+      path[2] === "imports" &&
+      path[3] === "related" &&
+      (path.length === 4 || (path.length === 5 && path[4] === "inspect"))) ||
+      (path.length === 3 &&
+        path[0] === "imports" &&
+        path[1] === "related" &&
+        path[2] === "inspect"));
+  // Copias de una base (Fases 18B y 31), lectura de archivos relacionados y, desde la Fase 34,
+  // archivos de hasta 50 MB: pueden tardar más.
   const isSlowImport =
     isRelatedUpload ||
+    isCsvUpload ||
     (request.method === "POST" &&
       path[0] === "projects" &&
       path[2] === "imports" &&
@@ -55,10 +64,12 @@ async function proxy(
     path.length === 3 &&
     path[0] === "representations" &&
     path[2] === "semantic-contracts";
+  // Fase 34: igual que la API, 50 MB por archivo y, en base64, tres veces eso para los
+  // relacionados (dos veces el límite en total).
   const maximumBody = isRelatedUpload
-    ? 3 * 5 * 1024 * 1024 + 65536
+    ? 3 * MAX_UPLOAD_BYTES + 65536
     : isCsvUpload
-      ? 5 * 1024 * 1024
+      ? MAX_UPLOAD_BYTES
       : isSemanticSave
         ? 2 * 1024 * 1024
         : 65536;

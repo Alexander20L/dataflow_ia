@@ -175,9 +175,10 @@ class ExplorationLimits(ExplorationModel):
     max_depth: int = Field(default=2, ge=0, le=3)
     max_nodes: int = Field(default=20, ge=1, le=40)
     max_children: int = Field(default=3, ge=0, le=5)
-    # Fase 29.1: el plazo real es el del trabajo menos 5 s (100 s con IA); el presupuesto deja
-    # sitio a la propuesta y al juicio de Claude Opus (cada llamada cuesta unos 0,05 USD).
-    max_seconds: int = Field(default=95, ge=5, le=600)
+    # Fase 29.1: el plazo real es el del trabajo menos 5 s; el presupuesto deja sitio a la
+    # propuesta y al juicio de Claude Opus (cada llamada cuesta unos 0,05 USD). Fase 34: 295 s
+    # (antes 95), para que con un archivo grande los cálculos no dejen a la IA sin tiempo.
+    max_seconds: int = Field(default=295, ge=5, le=600)
     max_cost_usd: str = "0.20"
 
 

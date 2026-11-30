@@ -56,11 +56,7 @@ def ai_unavailability(copilot: CopilotService, lease: Lease) -> str | None:
 def ai_job_config(config: ProcessingConfig) -> ProcessingConfig:
     """Plazo de un trabajo con IA (Fase 29.1): el de la configuración de IA, nunca menos que el
     de procesamiento. Queda guardado en el plan como cualquier otro límite."""
-    return config.model_copy(
-        update={
-            "timeout_seconds": max(config.timeout_seconds, get_settings().ai_job_timeout_seconds)
-        }
-    )
+    return config.with_timeout(max(config.timeout_seconds, get_settings().ai_job_timeout_seconds))
 
 
 @lru_cache

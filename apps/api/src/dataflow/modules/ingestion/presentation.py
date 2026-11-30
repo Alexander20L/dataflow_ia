@@ -146,7 +146,9 @@ async def upload_csv(
     async for chunk in request.stream():
         size += len(chunk)
         if size > maximum:
-            raise ApplicationError("FILE_TOO_LARGE", "El CSV supera el límite de 5 MB.", 413)
+            raise ApplicationError(
+                "FILE_TOO_LARGE", f"El CSV supera el límite de {megabytes(maximum)} MB.", 413
+            )
         chunks.append(chunk)
     version = await run_in_threadpool(
         service.submit,
@@ -187,6 +189,10 @@ async def xlsx_body(request: Request) -> bytes:
     return await limited_body(request)
 
 
+def megabytes(size: int) -> int:
+    return size // (1024 * 1024)
+
+
 async def limited_body(request: Request) -> bytes:
     maximum = get_settings().max_upload_bytes
     chunks: list[bytes] = []
@@ -194,7 +200,9 @@ async def limited_body(request: Request) -> bytes:
     async for chunk in request.stream():
         size += len(chunk)
         if size > maximum:
-            raise ApplicationError("FILE_TOO_LARGE", "El libro supera el límite de 5 MB.", 413)
+            raise ApplicationError(
+                "FILE_TOO_LARGE", f"El libro supera el límite de {megabytes(maximum)} MB.", 413
+            )
         chunks.append(chunk)
     return b"".join(chunks)
 

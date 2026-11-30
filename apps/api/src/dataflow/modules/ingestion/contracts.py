@@ -433,7 +433,7 @@ class ConnectorSnapshotRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     connection: PostgresConnection
     policy: ConnectorPolicy
-    max_rows: int = Field(ge=1, le=100_000)
+    max_rows: int = Field(ge=1, le=1_000_000)
     max_columns: int = Field(ge=1, le=128)
     # Fase 33: la copia de una base entera, en segundo plano, puede tardar hasta una hora.
     timeout_seconds: int = Field(ge=5, le=3600)
