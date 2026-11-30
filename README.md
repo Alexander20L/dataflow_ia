@@ -92,7 +92,7 @@ Los proyectos se guardan en PostgreSQL con propietario, revisión y eventos de a
 ### CSV admitidos
 
 - UTF-8 con o sin BOM; coma, punto y coma o tabulador, siempre con detección automática (la API conserva la opción explícita).
-- Hasta 5 MiB, 100.000 registros, 128 columnas y 10.000 caracteres por campo. Cabecera única y no vacía; errores estructurales se muestran sin publicar resultados parciales.
+- Hasta 50 MiB, 1.000.000 de registros (Fase 34), 128 columnas y 10.000 caracteres por campo. Cabecera única y no vacía; errores estructurales se muestran sin publicar resultados parciales.
 - Original byte a byte y SHA-256. Copia Parquet con texto nullable: conserva ceros iniciales y espacios; campos vacíos se representan como nulos. Los tipos sugeridos son heurísticos y no convierten los valores.
 - Reglas: vacíos por columna, duplicados posteriores a su primera aparición y campos sólo con espacios/tabuladores/saltos. Completitud mide celdas no vacías; no una calidad universal.
 - Cuota inicial de 100 MiB de originales por cuenta; una carga activa por proyecto y tres por cuenta. Parquet y conectores se integrarán después.
@@ -130,6 +130,8 @@ Contratos objetivo: [Fase 1](docs/architecture/phase-1/README.md). Separación d
 `npm run contracts:check` verifica sus esquemas, ejemplos y casos negativos sin API ni PostgreSQL. Para regenerar exclusivamente los artefactos de diseño: `npm run contracts:examples`. El contrato HTTP vigente continúa en `contracts/openapi/dataflow.json`.
 
 ## Contenedor y CI
+
+**Actualizar desde 0.42.1:** sin migración. Archivos de hasta 50 MB y 1 000 000 de filas (antes 5 MB y 100 000); los relacionados, hasta 50 MB cada uno y 100 MB en total. `DATAFLOW_PROCESSING_TIMEOUT_SECONDS` pasa a 300 s por defecto (tope 600) y la lease de cada trabajo cubre el plazo más 20 s. El worker necesita **3 GB** de memoria (`mem_limit` en Compose y en producción; el servidor recomendado de 8 GB basta). Caddy acepta peticiones de hasta 160 MB. Los planes guardados conservan sus límites. Desplegar API, worker y web juntos. Detalles en [Fase 34](docs/architecture/phase-34.md).
 
 **Actualizar desde 0.42.0:** sin migración. Ruta nueva `POST /imports/related/inspect`: la foto del modelo de datos de 2 a 5 archivos relacionados sin proyecto, para que «Ver esquema» no cree un proyecto vacío si la persona no continúa (defecto D-02 de las pruebas funcionales). `POST /projects/{id}/imports/related/inspect` se conserva. En bases de datos, «Ver esquema» sigue necesitando el proyecto (la copia se registra en `database_copies`) y la pantalla lo dice. Desplegar API y web juntos.
 

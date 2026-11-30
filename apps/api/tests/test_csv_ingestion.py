@@ -150,9 +150,9 @@ def test_limits_archived_project_and_cross_account_access(
     assert upload(client, headers, project_id, content=b"").status_code == 422
     assert upload(client, headers, project_id, name="../ventas.csv").status_code == 422
     assert upload(client, headers, project_id, name="ventas.xlsx").status_code == 422
-    assert (
-        upload(client, headers, project_id, content=b"a" * (5 * 1024 * 1024 + 1)).status_code == 413
-    )
+    # Fase 34: el límite es el de la configuración (50 MB) y el mensaje lo dice.
+    too_large = upload(client, headers, project_id, content=b"a" * (50 * 1024 * 1024 + 1))
+    assert too_large.status_code == 413 and "50 MB" in too_large.json()["message"]
     version = upload(client, headers, project_id).json()
     # Fase 13C: una segunda carga del mismo proyecto espera en cola en vez de rechazarse.
     assert upload(client, headers, project_id).status_code == 202

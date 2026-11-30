@@ -435,8 +435,20 @@ def dependencies(
     columns: list[AnalyticalColumn], cells: Sequence[Sequence[str | None]]
 ) -> list[ColumnDependency]:
     found: list[ColumnDependency] = []
+    extracted: dict[int, list[str | None]] = {}
+
+    def column_cells(rows: Sequence[Sequence[str | None]], ordinal: int) -> list[str | None]:
+        if ordinal not in extracted:
+            extracted[ordinal] = [row[ordinal] for row in rows]
+        return extracted[ordinal]
+
     for determinant in columns:
         if determinant.role not in {"identifier", "dimension"}:
+            continue
+        # Fase 34: un determinante sin valores repetidos no puede tener dependencias (ningún
+        # valor aparece en más de una fila); se descarta sin recorrer sus pares.
+        present = [x for x in column_cells(cells, determinant.ordinal) if x is not None]
+        if len(set(present)) == len(present):
             continue
         for dependent in columns:
             if dependent is determinant or dependent.role not in {
@@ -449,15 +461,27 @@ def dependencies(
             # Sin nombre compartido sólo se relacionan un código y su atributo (código → x).
             if not related and determinant.role != "identifier":
                 continue
+            # Fase 34: se cuentan los pares de una vez y de ellos salen el mapa y las filas por
+            # valor (mismo orden de aparición que recorriendo fila a fila).
+            counted: Counter[tuple[str | None, str | None]] = Counter(
+                zip(
+                    column_cells(cells, determinant.ordinal),
+                    column_cells(cells, dependent.ordinal),
+                    strict=True,
+                )
+            )
+            pairs: Counter[tuple[str, str]] = Counter(
+                {
+                    (x, y): count
+                    for (x, y), count in counted.items()
+                    if x is not None and y is not None
+                }
+            )
             mapping: dict[str, set[str]] = defaultdict(set)
             rows_by_value: Counter[str] = Counter()
-            pairs: Counter[tuple[str, str]] = Counter()
-            for row in cells:
-                x, y = row[determinant.ordinal], row[dependent.ordinal]
-                if x is not None and y is not None:
-                    mapping[x].add(y)
-                    rows_by_value[x] += 1
-                    pairs[(x, y)] += 1
+            for (x, y), count in pairs.items():
+                mapping[x].add(y)
+                rows_by_value[x] += count
             repeated = [x for x in mapping if rows_by_value[x] > 1]
             if len(mapping) < 2 or not repeated:
                 continue

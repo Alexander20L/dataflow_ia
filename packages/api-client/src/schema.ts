@@ -3316,7 +3316,7 @@ export interface components {
             max_queries: number;
             /**
              * Max Seconds
-             * @default 95
+             * @default 295
              */
             max_seconds: number;
         };

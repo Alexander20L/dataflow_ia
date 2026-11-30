@@ -34,7 +34,8 @@ services:
     logging: *logging
   worker:
     image: ${DATAFLOW_IMAGE_API}:${DATAFLOW_VERSION}
-    mem_limit: 1g
+    # Fase 34 (ADR-053): archivos de hasta 50 MB / 1 M filas (antes 1 GB).
+    mem_limit: 3g
     cpus: 2
     logging: *logging
   web:

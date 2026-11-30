@@ -126,6 +126,14 @@ def sort_component(value: Any) -> tuple[int, Any]:
     return (1, "") if value is None else (0, value)
 
 
+def memo_part(value: Any) -> Any:
+    """Valor de una celda como parte de la clave de memoria: los decimales y reales por su
+    texto exacto (1.0 y 1.00 son iguales en Python, pero no su celda canónica)."""
+    if isinstance(value, Decimal | float):
+        return (type(value), str(value))
+    return value
+
+
 def group_id(components: list[Any]) -> str:
     return json.dumps(components, sort_keys=True)
 
@@ -155,6 +163,8 @@ class Table:
         return self.index[column]
 
     def accepted(self, row: Sequence[Any], filters: list[Filter]) -> bool:
+        if not filters:
+            return True
         return all(
             matches(row[self.position(f.column_id)], f, self.kinds[f.column_id]) for f in filters
         )
@@ -326,28 +336,43 @@ def accumulate(
                 cut = (partition_key(day, parameters.time_grain), number)
                 if cut not in cuts or day > cuts[cut]:
                     cuts[cut] = day
+        by_time = parameters.time_grain is not None and time_position is not None
+        # Fase 34: la clave de grupo (JSON canónico) se calcula una vez por combinación de
+        # valores de la fila, no por fila; el resultado es el mismo.
+        known: dict[tuple[Any, ...], str] = {}
         for row, value in candidates:
-            components: list[Any] = [
-                canonical_key(
-                    row[d],
-                    table.kinds[parameters.dimensions[i]],
-                    table.params[parameters.dimensions[i]],
-                )
-                for i, d in enumerate(dims)
-            ]
-            sort_values: list[Any] = [row[d] for d in dims]
-            if parameters.time_grain is not None and time_position is not None:
-                day = row[time_position]
-                if day is None:
-                    components.append(dict(MISSING))
-                    sort_values.append(None)
-                else:
-                    start, _ = period(day, parameters.time_grain)
-                    components.append({"grain": parameters.time_grain, "start": start.isoformat()})
-                    sort_values.append(start)
-            group = group_id(components)
-            if group not in groups:
-                groups[group] = {"components": components, "sort": sort_values, "row": row}
+            raw = tuple(memo_part(row[d]) for d in dims)
+            if by_time:
+                assert time_position is not None
+                raw += (memo_part(row[time_position]),)
+            group_key = known.get(raw)
+            if group_key is None:
+                components: list[Any] = [
+                    canonical_key(
+                        row[d],
+                        table.kinds[parameters.dimensions[i]],
+                        table.params[parameters.dimensions[i]],
+                    )
+                    for i, d in enumerate(dims)
+                ]
+                sort_values: list[Any] = [row[d] for d in dims]
+                if by_time:
+                    assert parameters.time_grain is not None and time_position is not None
+                    day = row[time_position]
+                    if day is None:
+                        components.append(dict(MISSING))
+                        sort_values.append(None)
+                    else:
+                        start, _ = period(day, parameters.time_grain)
+                        components.append(
+                            {"grain": parameters.time_grain, "start": start.isoformat()}
+                        )
+                        sort_values.append(start)
+                group_key = group_id(components)
+                known[raw] = group_key
+                if group_key not in groups:
+                    groups[group_key] = {"components": components, "sort": sort_values, "row": row}
+            group = group_key
             if snapshot_position is not None:
                 day = row[snapshot_position]
                 if day != cuts[(partition_key(day, parameters.time_grain), number)]:

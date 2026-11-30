@@ -5541,7 +5541,7 @@
             "type": "integer"
           },
           "max_seconds": {
-            "default": 95,
+            "default": 295,
             "maximum": 600.0,
             "minimum": 5.0,
             "title": "Max Seconds",
@@ -14103,7 +14103,7 @@
   "info": {
     "description": "DataFlow AI: análisis automático de archivos propios (sin intervención manual).",
     "title": "DataFlow AI API",
-    "version": "0.42.1"
+    "version": "0.43.0"
   },
   "openapi": "3.1.0",
   "paths": {

@@ -21,7 +21,8 @@ services:
     build:
       context: ../../apps/api
     profiles: ["full"]
-    mem_limit: 768m
+    # Fase 34: los archivos relacionados (hasta 100 MB) llegan en base64 a la API.
+    mem_limit: 1536m
     environment:
       DATAFLOW_DATABASE_URL: postgresql+psycopg://dataflow:${POSTGRES_PASSWORD:-dataflow_local}@postgres:5432/dataflow
       # Explicación con IA (ADR-027): `auto` la activa sólo si el secreto tiene una clave. La
@@ -70,8 +71,10 @@ services:
     command: ["python", "-m", "dataflow.bootstrap.worker"]
     init: true
     restart: unless-stopped
-    mem_limit: 512m
-    cpus: 1
+    # Fase 34 (ADR-053): un archivo de 50 MB / 1 M filas se perfila en memoria (~1 GB en el
+    # subproceso); antes 512 MB y 1 CPU.
+    mem_limit: 3g
+    cpus: 2
     environment:
       DATAFLOW_DATABASE_URL: postgresql+psycopg://dataflow:${POSTGRES_PASSWORD:-dataflow_local}@postgres:5432/dataflow
       POLARS_MAX_THREADS: 2
