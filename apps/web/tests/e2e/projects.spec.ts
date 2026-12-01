@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { verifyOnScreen } from "./helpers";
 
 test("registro, persistencia real, edición, archivo y aislamiento al cambiar de cuenta", async ({
   page,
@@ -11,6 +12,7 @@ test("registro, persistencia real, edición, archivo y aislamiento al cambiar de
   await page.getByLabel("Correo electrónico").fill(ownerEmail);
   await page.getByLabel("Contraseña", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Crear cuenta", exact: true }).click();
+  await verifyOnScreen(page, ownerEmail);
   await expect(
     page.getByRole("heading", { name: "Hola, Carolina" }),
   ).toBeVisible();
@@ -52,11 +54,11 @@ test("registro, persistencia real, edición, archivo y aislamiento al cambiar de
   ).toBeVisible();
   await page.getByRole("button", { name: "Crear cuenta", exact: true }).click();
   await page.getByLabel("Nombre", { exact: true }).fill("Gabriel");
-  await page
-    .getByLabel("Correo electrónico")
-    .fill(`other-${crypto.randomUUID()}@example.com`);
+  const otherEmail = `other-${crypto.randomUUID()}@example.com`;
+  await page.getByLabel("Correo electrónico").fill(otherEmail);
   await page.getByLabel("Contraseña", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Crear cuenta", exact: true }).click();
+  await verifyOnScreen(page, otherEmail);
   await expect(
     page.getByRole("button", { name: "Cerrar sesión", exact: true }),
   ).toBeVisible();

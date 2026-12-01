@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { verifyRegistration } from "./helpers";
 
 // Fase 25: pestaña Investigación. El plan (pregunta, motivo, columnas, método, prioridad y
 // dependencias), el árbol de investigaciones secundarias, la evidencia de cada resultado con su
@@ -16,6 +17,7 @@ test("Investigación: plan, árbol, evidencias e historial", async ({ page }) =>
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const csv = await readFile(
     path.join(__dirname, "fixtures", "ventas_mensuales.csv"),
   );

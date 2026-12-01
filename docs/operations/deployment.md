@@ -27,7 +27,11 @@ nuevas (`on` lo abre) y `-Stop` cierra el túnel.
 
 Límites: el equipo debe seguir encendido con Docker abierto; la dirección cambia cada vez que se
 abre el túnel (para una fija hacen falta una cuenta de Cloudflare y un dominio propio); con el
-registro abierto, cualquiera con el enlace puede crear una cuenta y gastar el saldo de IA.
+registro abierto, cualquiera con el enlace puede crear una cuenta y gastar el saldo de IA. Para
+exigir que verifique su correo, configura el SMTP ([Fase 35](../architecture/phase-35.md)):
+`DATAFLOW_SMTP_HOST=smtp.gmail.com`, `DATAFLOW_SMTP_USERNAME` y
+`DATAFLOW_SMTP_PASSWORD_SECRET_FILE=./secrets/smtp_password.txt` en
+`infrastructure/compose/.env`.
 
 ## 1. Crear el servidor (una vez)
 
@@ -56,6 +60,17 @@ registro abierto, cualquiera con el enlace puede crear una cuenta y gastar el sa
    ssh root@IP
    read -rs KEY && printf %s "$KEY" > /opt/dataflow/secrets/ai_api_key && unset KEY
    ```
+
+5. Opcional, recomendado con el registro abierto: correo para verificar las cuentas nuevas
+   (Fase 35). Con Gmail, crear una contraseña de aplicación y guardarla:
+
+   ```sh
+   read -rs PASS && printf %s "$PASS" > /opt/dataflow/secrets/smtp_password && unset PASS
+   echo DATAFLOW_SMTP_HOST=smtp.gmail.com >> /opt/dataflow/.env
+   echo DATAFLOW_SMTP_USERNAME=tu.cuenta@gmail.com >> /opt/dataflow/.env
+   ```
+
+   Con `DATAFLOW_SMTP_HOST`, una cuenta nueva no entra hasta escribir el código que recibe.
 
 ## 2. Configurar GitHub (una vez)
 

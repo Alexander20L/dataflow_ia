@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { openAnalysis } from "./helpers";
+import { openAnalysis, verifyRegistration } from "./helpers";
 
 // Fase 14: dataset sintético de aceptación (Year + Month, Customer con dos nombres, un mes
 // faltante y sin moneda). Cero clics después de subir.
@@ -20,6 +20,7 @@ test("análisis con criterio: periodo mensual, medidas y clientes limitados", as
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const csv = await readFile(
     path.join(__dirname, "fixtures", "ventas_mensuales.csv"),
   );

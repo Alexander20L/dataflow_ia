@@ -15,6 +15,9 @@ const e2eDatabase =
   "postgresql+psycopg://dataflow:dataflow_local@127.0.0.1:55432/dataflow_e2e";
 if (!new URL(e2eDatabase).pathname.endsWith("_e2e"))
   throw new Error("Las pruebas E2E requieren una base terminada en _e2e.");
+// Fase 35: los correos de verificación van a un buzón en disco que leen las pruebas.
+const outbox = path.join(apiDir, ".data", "e2e-outbox");
+process.env.DATAFLOW_E2E_OUTBOX = outbox;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -36,6 +39,11 @@ export default defineConfig({
         DATAFLOW_STORAGE_PATH: ".data/e2e-objects",
         // Copiloto con el proveedor falso determinista (Fase 10): sin clave ni red.
         DATAFLOW_AI_PROVIDER: "fake",
+        // Fase 35: verificación del correo obligatoria, con el código en el buzón en disco.
+        DATAFLOW_EMAIL_PROVIDER: "outbox",
+        DATAFLOW_EMAIL_VERIFICATION: "required",
+        DATAFLOW_EMAIL_OUTBOX_PATH: outbox,
+        DATAFLOW_EMAIL_RESEND_SECONDS: "1",
       },
       url: "http://127.0.0.1:8001/health/ready",
       reuseExistingServer: false,

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { verifyRegistration } from "./helpers";
 
 // Fase 24: pestaña Comprensión. «promedio» es 0,3·parcial + 0,4·final + 0,3·prácticas y
 // «aprobado» es «Sí» desde 10,5: se muestran como fórmulas, no como hallazgos; el significado de
@@ -16,6 +17,7 @@ test("Comprensión: grano, fórmulas, relaciones por familia y significado propi
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const lines = [
     "estudiante_id,carrera,horas,nota_parcial,nota_final,nota_practicas,promedio,aprobado",
   ];

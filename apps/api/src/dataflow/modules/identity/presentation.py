@@ -4,7 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Request, Response
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
-from dataflow.bootstrap.dependencies import CurrentIdentity, Identity
+from dataflow.bootstrap.dependencies import Identity, SessionOnly
 from dataflow.modules.identity.application import IssuedSession
 from dataflow.modules.identity.contracts import SessionIdentity
 from dataflow.platform.config import get_settings
@@ -40,6 +40,14 @@ class SessionResponse(BaseModel):
     user: UserResponse
     csrf_token: str
     expires_at: datetime
+    # Fase 35 (ADR-054): false mientras la cuenta no verifica su correo; sólo puede verificar,
+    # pedir otro código o salir.
+    email_verified: bool = True
+
+
+class VerifyEmailRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    code: str = Field(pattern=r"^\s*\d{6}\s*$")
 
 
 def session_response(identity: SessionIdentity) -> SessionResponse:
@@ -47,6 +55,7 @@ def session_response(identity: SessionIdentity) -> SessionResponse:
         user=UserResponse.model_validate(identity.user),
         csrf_token=identity.csrf_token,
         expires_at=identity.expires_at,
+        email_verified=identity.email_verified,
     )
 
 
@@ -90,12 +99,28 @@ def login(
 
 
 @router.get("/me", response_model=SessionResponse, operation_id="getSession")
-def me(identity: CurrentIdentity) -> SessionResponse:
+def me(identity: SessionOnly) -> SessionResponse:
     return session_response(identity)
 
 
+@router.post("/email-verification", response_model=SessionResponse, operation_id="verifyEmail")
+def verify_email(
+    body: VerifyEmailRequest, identity: SessionOnly, service: Identity
+) -> SessionResponse:
+    """Fase 35: el código de 6 dígitos enviado al correo. Caduca a los 15 min y admite 5
+    intentos; un código correcto verifica la cuenta en esta y en sus otras sesiones."""
+    return session_response(service.verify_email(identity, body.code.strip()))
+
+
+@router.post("/email-verification/resend", status_code=204, operation_id="resendEmailVerification")
+def resend_email_verification(identity: SessionOnly, service: Identity) -> Response:
+    """Fase 35: envía un código nuevo (el anterior deja de valer), con una espera entre envíos."""
+    service.send_code(identity.user)
+    return Response(status_code=204)
+
+
 @router.post("/logout", status_code=204, operation_id="logout")
-def logout(identity: CurrentIdentity, service: Identity) -> Response:
+def logout(identity: SessionOnly, service: Identity) -> Response:
     service.logout(identity)
     response = Response(status_code=204)
     response.delete_cookie(

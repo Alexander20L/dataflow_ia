@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { openAnalysis } from "./helpers";
+import { openAnalysis, verifyRegistration } from "./helpers";
 
 const csv = Buffer.from(
   "﻿id,importe,region,unidades\r\n001,10.50,Norte,1\r\n002,,Sur,2\r\n001,10.50,Norte,1\r\n003, ,Sur,4\r\n",
@@ -15,6 +15,7 @@ test.beforeEach(async ({ page }) => {
     },
   });
   expect(result.status()).toBe(201);
+  await verifyRegistration(page, result);
 });
 
 test("CSV real: dashboard automático, descarga íntegra y versiones independientes", async ({

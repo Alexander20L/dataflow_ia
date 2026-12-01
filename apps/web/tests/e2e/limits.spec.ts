@@ -1,5 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { verifyRegistration } from "./helpers";
 
 // Fase 34 (ADR-053): archivos de hasta 50 MB y 1 000 000 de filas. La interfaz anuncia el
 // límite, rechaza antes de enviar lo que lo supera y la API ya no corta en 100 000 filas.
@@ -16,6 +17,7 @@ async function register(page: import("@playwright/test").Page) {
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   return (await registration.json()).csrf_token as string;
 }
 

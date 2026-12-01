@@ -8,6 +8,7 @@ import { ArrowRight, LockKeyhole, Workflow } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { api, errorMessage, requireData } from "@/lib/api";
 import { useAuth } from "./auth-provider";
+import { VerifyEmailScreen } from "./verify-email";
 
 // Direcciones que sólo sirven para entrar: con la sesión abierta no son una página de la
 // aplicación, así que se cambian por el inicio en vez de mostrar «Página no encontrada».
@@ -38,6 +39,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
         </section>
       </main>
     );
+  // Fase 35: una cuenta sin verificar sólo ve la pantalla del código.
+  if (session && !session.email_verified) return <VerifyEmailScreen />;
   if (session) return children;
   return <AuthScreen startInRegister={path === "/register"} />;
 }

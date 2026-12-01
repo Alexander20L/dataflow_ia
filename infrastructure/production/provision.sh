@@ -102,6 +102,8 @@ random() { od -An -N32 -tx1 /dev/urandom | tr -d ' \n'; }
 # Los secretos los lee el usuario sin privilegios de los contenedores: 644 dentro de un
 # directorio de root al que sólo entra `deploy` (que ya es administrador de Docker).
 [ -f "$ROOT/secrets/ai_api_key" ] || install -m 644 /dev/null "$ROOT/secrets/ai_api_key"
+# Fase 35: contraseña SMTP (vacía hasta configurar el correo; sin ella no se verifican correos).
+[ -f "$ROOT/secrets/smtp_password" ] || install -m 644 /dev/null "$ROOT/secrets/smtp_password"
 if [ ! -s "$ROOT/secrets/connector_token" ]; then
   random > "$ROOT/secrets/connector_token"
   chmod 644 "$ROOT/secrets/connector_token"
@@ -120,6 +122,7 @@ DATAFLOW_AI_PROVIDER=auto
 DATAFLOW_AI_REQUIRED=true
 DATAFLOW_REGISTRATION_ENABLED=true
 DATAFLOW_CONNECTOR_TOKEN_SECRET_FILE=$ROOT/secrets/connector_token
+DATAFLOW_SMTP_PASSWORD_SECRET_FILE=$ROOT/secrets/smtp_password
 DATAFLOW_DATABASE_PUBLIC_ACCESS=true
 DATAFLOW_DATABASE_EGRESS_IPS=["$PUBLIC_IP"]
 DATAFLOW_IMAGE_API=

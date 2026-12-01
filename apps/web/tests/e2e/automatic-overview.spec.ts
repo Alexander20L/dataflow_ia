@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openAnalysis } from "./helpers";
+import { openAnalysis, verifyRegistration } from "./helpers";
 
 test("subir CSV muestra el dashboard guardado sin ningún paso manual", async ({
   page,
@@ -13,6 +13,7 @@ test("subir CSV muestra el dashboard guardado sin ningún paso manual", async ({
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const failedRequests: string[] = [];
   page.on("response", (response) => {
     if (response.url().includes("/api/v1/") && response.status() >= 400)

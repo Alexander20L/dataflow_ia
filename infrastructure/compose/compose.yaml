@@ -40,9 +40,20 @@ services:
       DATAFLOW_DATABASE_EGRESS_IPS: ${DATAFLOW_DATABASE_EGRESS_IPS:-[]}
       DATAFLOW_CONNECTOR_URL: http://connector:8100
       DATAFLOW_CONNECTOR_TOKEN_FILE: /run/secrets/connector_token
+      # Fase 35 (ADR-054): verificación del correo. `auto` la activa sólo si hay servidor SMTP
+      # (con Gmail: smtp.gmail.com, el correo como usuario y una contraseña de aplicación en el
+      # secreto `smtp_password`).
+      DATAFLOW_EMAIL_VERIFICATION: ${DATAFLOW_EMAIL_VERIFICATION:-auto}
+      DATAFLOW_SMTP_HOST: ${DATAFLOW_SMTP_HOST:-}
+      DATAFLOW_SMTP_PORT: ${DATAFLOW_SMTP_PORT:-587}
+      DATAFLOW_SMTP_SECURITY: ${DATAFLOW_SMTP_SECURITY:-starttls}
+      DATAFLOW_SMTP_USERNAME: ${DATAFLOW_SMTP_USERNAME:-}
+      DATAFLOW_EMAIL_FROM: ${DATAFLOW_EMAIL_FROM:-}
+      DATAFLOW_SMTP_PASSWORD_FILE: /run/secrets/smtp_password
     secrets:
       - ai_api_key
       - connector_token
+      - smtp_password
     networks:
       - backend
       - connector
@@ -169,3 +180,7 @@ secrets:
   # vacío), el modo público no arranca y todo lo demás funciona igual.
   connector_token:
     file: ${DATAFLOW_CONNECTOR_TOKEN_SECRET_FILE:-./secrets/connector_token.empty}
+  # Fase 35: contraseña del servidor SMTP (con Gmail, una contraseña de aplicación). Sin ella,
+  # el marcador vacío.
+  smtp_password:
+    file: ${DATAFLOW_SMTP_PASSWORD_SECRET_FILE:-./secrets/smtp_password.empty}
