@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { verifyRegistration } from "./helpers";
 
 // Fase 28: criterio analítico. En un padrón de empleados la fecha de ingreso describe a cada
 // persona (no es una línea de tiempo) y la columna «activo» se analiza como tasa: 9 bajas de 100.
@@ -15,6 +16,7 @@ test("Criterio: fecha que describe al registro, sin evolución mensual", async (
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const lines = [
     "empleado_id,area,cargo,fecha_ingreso,salario,evaluacion,dias_ausencia,activo",
   ];

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { verifyRegistration } from "./helpers";
 
 // Fase 22: la pestaña Dataset se abre primero y todo viene del servidor: indicadores sobre el
 // archivo completo, registros paginados, perfil por columna, diccionario editable, calidad y
@@ -15,6 +16,7 @@ test("Dataset: inspección completa y corrección manual persistente", async ({
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   await page.goto("/new");
   await page.locator('input[type="file"]').setInputFiles({
     name: "conocido.csv",
@@ -115,6 +117,7 @@ test("Dataset: las correcciones cuentan y los textos sin dato crean una versión
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const lines = ["estudiante_id,nombre,ciclo,asistencia_pct,estado"];
   for (let i = 1; i <= 20; i++)
     lines.push(

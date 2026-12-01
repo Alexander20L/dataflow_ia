@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { openAnalysis } from "./helpers";
+import { openAnalysis, verifyRegistration } from "./helpers";
 
 // Fase 18: un CSV guardado por Excel en Windows (ANSI, punto y coma, coma decimal y fechas
 // día/mes/año) se lee sin preguntar nada y la lectura se explica.
@@ -15,6 +15,7 @@ test("CSV regional: se lee solo y se explica cómo", async ({ page }) => {
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const rows = [
     "Región;Fecha;Importe;Unidades",
     "Bogotá;31/01/2024;1.234,50;3",
@@ -55,6 +56,7 @@ test("PDF con tablas: cada tabla se analiza sola", async ({ page }) => {
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const pdf = await readFile(
     path.join(__dirname, "fixtures", "ventas_tablas.pdf"),
   );
@@ -92,6 +94,7 @@ test("SQL Server desactivado: se explica sin guardar nada", async ({
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   await page.goto("/new");
   // Fase 31: la conexión es una de las tres opciones de la pantalla de carga.
   await page

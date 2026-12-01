@@ -9,6 +9,7 @@ from dataflow.bootstrap.comprehension_job import ComprehensionAccess
 from dataflow.bootstrap.dashboard_job import DashboardAccess
 from dataflow.bootstrap.database_copies import CopyRunner, thread_runner
 from dataflow.bootstrap.delivery_job import DeliveryAccess
+from dataflow.bootstrap.email import code_sender, verification_policy
 from dataflow.bootstrap.exploration_job import ExplorationAccess
 from dataflow.bootstrap.inspection_job import InspectionAccess
 from dataflow.bootstrap.investigation_job import InvestigationAccess
@@ -45,13 +46,19 @@ passwords = ArgonPasswords()
 
 
 def identity_service(db: Db) -> IdentityService:
-    return IdentityService(SQLIdentityRepository(db), passwords, get_settings().session_hours)
+    return IdentityService(
+        SQLIdentityRepository(db),
+        passwords,
+        get_settings().session_hours,
+        verification_policy(),
+        code_sender(),
+    )
 
 
 Identity = Annotated[IdentityService, Depends(identity_service)]
 
 
-def current_identity(
+def session_identity(
     request: Request,
     service: Identity,
     token: Annotated[str | None, Security(cookie_scheme)],
@@ -63,6 +70,17 @@ def current_identity(
             raise ApplicationError(
                 "CSRF_INVALID", "La sesión debe actualizarse. Recarga la página.", 403
             )
+    return identity
+
+
+# Fase 35 (ADR-054): la sesión de una cuenta sin verificar sólo sirve para verificar el correo,
+# pedir otro código, consultar la sesión o salir (rutas de `identity`).
+SessionOnly = Annotated[SessionIdentity, Depends(session_identity)]
+
+
+def current_identity(identity: SessionOnly) -> SessionIdentity:
+    if not identity.email_verified:
+        raise ApplicationError("EMAIL_NOT_VERIFIED", "Verifica tu correo para continuar.", 403)
     return identity
 
 

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { verifyRegistration } from "./helpers";
 
 const FILES = [
   {
@@ -51,6 +52,7 @@ test("Archivos relacionados: foto del esquema y vista general de todas las tabla
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   await page.goto("/new");
   const modes = page.getByRole("radiogroup", { name: "Cómo traer los datos" });
   await expect(

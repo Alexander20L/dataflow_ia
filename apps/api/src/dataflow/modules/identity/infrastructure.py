@@ -4,11 +4,11 @@ from uuid import UUID, uuid4
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
-from sqlalchemy import DateTime, ForeignKey, String, Uuid, delete, func, select
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Uuid, delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
-from dataflow.modules.identity.contracts import SessionIdentity, User
+from dataflow.modules.identity.contracts import EmailVerification, SessionIdentity, User
 from dataflow.platform.database import Base
 from dataflow.platform.errors import ApplicationError
 
@@ -27,6 +27,20 @@ class SessionRecord(Base):
     user_id: Mapped[UUID] = mapped_column(ForeignKey("identity_users.id"), index=True)
     csrf_token: Mapped[str] = mapped_column(String(64))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+
+class EmailVerificationRecord(Base):
+    """Fase 35 (ADR-054, migración 0031): verificación del correo de cada cuenta. Del código
+    sólo se guarda su huella; una cuenta sin fila (anterior a 0031) cuenta como verificada."""
+
+    __tablename__ = "identity_email_verifications"
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("identity_users.id"), primary_key=True)
+    code_hash: Mapped[str | None] = mapped_column(String(64))
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class AttemptRecord(Base):
@@ -88,16 +102,55 @@ class SQLIdentityRepository:
 
     def find_session(self, token_hash: str) -> SessionIdentity | None:
         row = self.db.execute(
-            select(SessionRecord, UserRecord)
-            .join(UserRecord)
+            select(
+                SessionRecord,
+                UserRecord,
+                EmailVerificationRecord.user_id,
+                EmailVerificationRecord.verified_at,
+            )
+            .select_from(SessionRecord)
+            .join(UserRecord, UserRecord.id == SessionRecord.user_id)
+            .outerjoin(EmailVerificationRecord, EmailVerificationRecord.user_id == UserRecord.id)
             .where(SessionRecord.token_hash == token_hash)
         ).first()
         if not row:
             return None
-        record, user = row
+        record, user, pending_user, verified_at = row
+        verified = pending_user is None or verified_at is not None
         return SessionIdentity(
-            self.user(user), record.token_hash, record.csrf_token, record.expires_at
+            self.user(user), record.token_hash, record.csrf_token, record.expires_at, verified
         )
+
+    def verification(self, user_id: UUID) -> EmailVerification | None:
+        record = self.db.scalar(
+            select(EmailVerificationRecord)
+            .where(EmailVerificationRecord.user_id == user_id)
+            .with_for_update()
+        )
+        if record is None:
+            return None
+        return EmailVerification(
+            record.user_id,
+            record.code_hash,
+            record.expires_at,
+            record.attempts,
+            record.sent_at,
+            record.verified_at,
+        )
+
+    def save_verification(self, verification: EmailVerification) -> None:
+        record = self.db.get(EmailVerificationRecord, verification.user_id)
+        if record is None:
+            record = EmailVerificationRecord(
+                user_id=verification.user_id, created_at=datetime.now(UTC)
+            )
+            self.db.add(record)
+        record.code_hash = verification.code_hash
+        record.expires_at = verification.expires_at
+        record.attempts = verification.attempts
+        record.sent_at = verification.sent_at
+        record.verified_at = verification.verified_at
+        self.db.commit()
 
     def delete_session(self, token_hash: str) -> None:
         self.db.execute(delete(SessionRecord).where(SessionRecord.token_hash == token_hash))

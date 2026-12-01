@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { verifyRegistration } from "./helpers";
 
 // Fase 26: pestaña Dashboard. Indicadores con su origen, filtros que recalculan lo que depende
 // de ellos y una versión personalizada que no destruye la automática.
@@ -17,6 +18,7 @@ test("Dashboard: indicadores con origen, filtros y versión personalizada", asyn
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const csv = await readFile(
     path.join(__dirname, "fixtures", "ventas_mensuales.csv"),
   );
