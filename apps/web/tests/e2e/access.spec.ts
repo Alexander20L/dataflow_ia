@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { emailCode, verifyOnScreen } from "./helpers";
+import { emailCode, verifyOnScreen, verifyRegistration } from "./helpers";
 
 // Entrar desde /login o /register lleva al inicio, no a «Página no encontrada».
 test("registro desde /register e inicio de sesión desde /login terminan en el inicio", async ({
@@ -84,4 +84,60 @@ test("una cuenta nueva verifica su correo antes de usar la aplicación", async (
     page.getByRole("heading", { name: "Hola, Mateo" }),
   ).toBeVisible();
   expect((await page.request.get("/api/v1/projects")).status()).toBe(200);
+});
+
+// Fase 36 (ADR-055): ver la contraseña al escribirla y recuperarla con un código por correo.
+test("la contraseña se puede mostrar y recuperar con un código por correo", async ({
+  page,
+}) => {
+  const email = `recuperar-${crypto.randomUUID()}@example.com`;
+  const registration = await page.request.post("/api/v1/auth/register", {
+    headers: { Origin: "http://127.0.0.1:3100" },
+    data: { name: "Irene", email, password: "Contrasena-antigua-123" },
+  });
+  expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
+  await page.context().clearCookies();
+
+  await page.goto("/login");
+  const password = page.getByLabel("Contraseña", { exact: true });
+  await password.fill("Se-ve-mientras-escribo");
+  await expect(password).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Mostrar contraseña" }).click();
+  await expect(password).toHaveAttribute("type", "text");
+  await page.getByRole("button", { name: "Ocultar contraseña" }).click();
+  await expect(password).toHaveAttribute("type", "password");
+
+  await page.getByRole("button", { name: "¿Olvidaste tu contraseña?" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Recupera tu contraseña" }),
+  ).toBeVisible();
+  await page.getByLabel("Correo electrónico").fill(email);
+  await page.getByRole("button", { name: "Enviar código" }).click();
+  await expect(
+    page.getByText("Si el correo tiene una cuenta, te enviamos un código."),
+  ).toBeVisible();
+  await page
+    .getByLabel("Código de 6 dígitos")
+    .fill(await emailCode(email, "cambiar la contraseña"));
+  await page
+    .getByLabel("Contraseña nueva", { exact: true })
+    .fill("Contrasena-nueva-456789");
+  await page.getByRole("button", { name: "Cambiar contraseña" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Hola, Irene" }),
+  ).toBeVisible();
+
+  // Con la contraseña anterior ya no entra; con la nueva, sí.
+  await page.context().clearCookies();
+  const old = await page.request.post("/api/v1/auth/login", {
+    headers: { Origin: "http://127.0.0.1:3100" },
+    data: { email, password: "Contrasena-antigua-123" },
+  });
+  expect(old.status()).toBe(401);
+  const fresh = await page.request.post("/api/v1/auth/login", {
+    headers: { Origin: "http://127.0.0.1:3100" },
+    data: { email, password: "Contrasena-nueva-456789" },
+  });
+  expect(fresh.status()).toBe(200);
 });

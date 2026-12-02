@@ -3,7 +3,10 @@ import path from "node:path";
 import { expect, type APIResponse, type Page } from "@playwright/test";
 
 /** Fase 35: el último código enviado a una dirección (buzón en disco de la API de pruebas). */
-export async function emailCode(address: string): Promise<string> {
+export async function emailCode(
+  address: string,
+  subject?: string,
+): Promise<string> {
   const outbox = process.env.DATAFLOW_E2E_OUTBOX;
   if (!outbox)
     throw new Error("Falta DATAFLOW_E2E_OUTBOX (playwright.config.ts).");
@@ -17,8 +20,9 @@ export async function emailCode(address: string): Promise<string> {
     for (const name of names.reverse()) {
       const message = JSON.parse(
         await readFile(path.join(outbox, name), "utf8"),
-      ) as { to: string; text: string };
+      ) as { to: string; subject: string; text: string };
       if (message.to.toLowerCase() !== address.toLowerCase()) continue;
+      if (subject && !message.subject.includes(subject)) continue;
       const code = /\b(\d{6})\b/.exec(message.text)?.[1];
       if (code) return code;
     }

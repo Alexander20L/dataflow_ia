@@ -9,7 +9,7 @@ from dataflow.bootstrap.comprehension_job import ComprehensionAccess
 from dataflow.bootstrap.dashboard_job import DashboardAccess
 from dataflow.bootstrap.database_copies import CopyRunner, thread_runner
 from dataflow.bootstrap.delivery_job import DeliveryAccess
-from dataflow.bootstrap.email import code_sender, verification_policy
+from dataflow.bootstrap.email import code_sender, reset_sender, verification_policy
 from dataflow.bootstrap.exploration_job import ExplorationAccess
 from dataflow.bootstrap.inspection_job import InspectionAccess
 from dataflow.bootstrap.investigation_job import InvestigationAccess
@@ -52,6 +52,7 @@ def identity_service(db: Db) -> IdentityService:
         get_settings().session_hours,
         verification_policy(),
         code_sender(),
+        reset_sender(),
     )
 
 

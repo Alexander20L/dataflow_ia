@@ -45,6 +45,18 @@ class SessionResponse(BaseModel):
     email_verified: bool = True
 
 
+class PasswordResetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    email: EmailStr = Field(max_length=254)
+
+
+class PasswordResetConfirm(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    email: EmailStr = Field(max_length=254)
+    code: str = Field(pattern=r"^\s*\d{6}\s*$")
+    password: str = Field(min_length=12, max_length=128)
+
+
 class VerifyEmailRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     code: str = Field(pattern=r"^\s*\d{6}\s*$")
@@ -94,6 +106,35 @@ def login(
 ) -> SessionResponse:
     issued = service.authenticate(
         str(body.email), body.password, request.client.host if request.client else "unknown"
+    )
+    return issue_cookie(response, issued)
+
+
+@router.post("/password-reset", status_code=202, operation_id="requestPasswordReset")
+def request_password_reset(
+    body: PasswordResetRequest, request: Request, service: Identity
+) -> Response:
+    """Fase 36: envía un código para cambiar la contraseña. Responde igual exista o no la
+    cuenta (no revela qué correos están registrados)."""
+    service.request_password_reset(
+        str(body.email), request.client.host if request.client else "unknown"
+    )
+    return Response(status_code=202)
+
+
+@router.post(
+    "/password-reset/confirm", response_model=SessionResponse, operation_id="confirmPasswordReset"
+)
+def confirm_password_reset(
+    body: PasswordResetConfirm, request: Request, response: Response, service: Identity
+) -> SessionResponse:
+    """Fase 36: el código y la contraseña nueva. Cierra todas las sesiones de la cuenta y abre
+    una nueva."""
+    issued = service.reset_password(
+        str(body.email),
+        body.code.strip(),
+        body.password,
+        request.client.host if request.client else "unknown",
     )
     return issue_cookie(response, issued)
 

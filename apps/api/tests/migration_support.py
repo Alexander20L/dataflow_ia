@@ -24,11 +24,17 @@ from dataflow.modules.reports.infrastructure import (
     ReportSaveRequest,
 )
 
+# Tablas creadas después de 0031 (Fase 36 en adelante).
+TABLES_AFTER_0031 = {
+    # 0032: cambio de contraseña con un código (Fase 36)
+    "identity_password_resets",
+}
+
 # Tablas creadas después de 0030 (Fase 35 en adelante).
 TABLES_AFTER_0030 = {
     # 0031: verificación del correo (Fase 35)
     "identity_email_verifications",
-}
+} | TABLES_AFTER_0031
 
 # Tablas creadas después de 0029 (Fase 33 en adelante).
 TABLES_AFTER_0029 = {
@@ -290,3 +296,9 @@ def modelled_at_0030(
     obj: object, name: str | None, type_: str, reflected: bool, other: object
 ) -> bool:
     return table_of(obj, name, type_) not in TABLES_AFTER_0030
+
+
+def modelled_at_0031(
+    obj: object, name: str | None, type_: str, reflected: bool, other: object
+) -> bool:
+    return table_of(obj, name, type_) not in TABLES_AFTER_0031
