@@ -7,7 +7,12 @@ from datetime import UTC, datetime, timedelta
 from typing import Protocol
 from uuid import UUID, uuid4
 
-from dataflow.modules.identity.contracts import EmailVerification, SessionIdentity, User
+from dataflow.modules.identity.contracts import (
+    EmailVerification,
+    PasswordReset,
+    SessionIdentity,
+    User,
+)
 from dataflow.platform.errors import ApplicationError
 
 
@@ -28,6 +33,16 @@ class IdentityRepository(Protocol):
         """Con bloqueo de la fila hasta que se guarda."""
         ...
 
+    def password_reset(self, user_id: UUID) -> PasswordReset | None:
+        """Con bloqueo de la fila hasta que se guarda o se borra."""
+        ...
+
+    def save_password_reset(self, reset: PasswordReset) -> None: ...
+    def replace_password(self, user_id: UUID, password_hash: str) -> None:
+        """Nueva contraseña: borra la petición y todas las sesiones de la cuenta y da su
+        correo por verificado, en una sola transacción."""
+        ...
+
 
 class DeliveryFailed(Exception):
     """El correo con el código no salió."""
@@ -35,6 +50,8 @@ class DeliveryFailed(Exception):
 
 # Envía el código (persona, código, minutos de validez); lanza `DeliveryFailed` si no sale.
 CodeSender = Callable[[User, str, int], None]
+# Fase 36: el mensaje del código de cambio de contraseña (mismo contrato).
+ResetSender = CodeSender
 
 
 @dataclass(frozen=True)
@@ -61,6 +78,13 @@ def code_hash(user_id: UUID, code: str) -> str:
     return hashlib.sha256(f"email-code:{user_id}:{code}".encode()).hexdigest()
 
 
+def reset_hash(user_id: UUID, code: str) -> str:
+    return hashlib.sha256(f"password-reset:{user_id}:{code}".encode()).hexdigest()
+
+
+RESET_INVALID = "El código no es correcto o ya caducó. Pide uno nuevo si hace falta."
+
+
 logger = logging.getLogger(__name__)
 
 
@@ -72,12 +96,14 @@ class IdentityService:
         hours: int,
         policy: VerificationPolicy | None = None,
         sender: CodeSender | None = None,
+        reset_sender: ResetSender | None = None,
     ) -> None:
         self.repository = repository
         self.passwords = passwords
         self.hours = hours
         self.policy = policy or VerificationPolicy()
         self.sender = sender
+        self.reset_sender = reset_sender
 
     def authenticate(
         self, email: str, password: str, ip: str, name: str | None = None
@@ -106,13 +132,8 @@ class IdentityService:
                     "INVALID_CREDENTIALS", "Correo o contraseña incorrectos.", 401
                 )
             user = credentials[0]
-        token = secrets.token_urlsafe(48)
-        identity = SessionIdentity(
-            user,
-            token_hash(token),
-            secrets.token_urlsafe(32),
-            datetime.now(UTC) + timedelta(hours=self.hours),
-        )
+        issued = self.new_session(user)
+        identity, token = issued.identity, issued.token
         pending = name is not None and self.policy.required
         if pending:
             identity = SessionIdentity(
@@ -126,6 +147,89 @@ class IdentityService:
             except ApplicationError:
                 logger.warning("identity.verification_not_sent")
         return IssuedSession(identity, token)
+
+    def new_session(self, user: User) -> IssuedSession:
+        token = secrets.token_urlsafe(48)
+        identity = SessionIdentity(
+            user,
+            token_hash(token),
+            secrets.token_urlsafe(32),
+            datetime.now(UTC) + timedelta(hours=self.hours),
+        )
+        return IssuedSession(identity, token)
+
+    def request_password_reset(self, email: str, ip: str) -> None:
+        """Fase 36 (ADR-055): envía un código para cambiar la contraseña. La respuesta es la
+        misma exista o no la cuenta, y aunque el correo no salga o haya que esperar: así no se
+        puede averiguar qué correos están registrados."""
+        email = email.strip().lower()
+        if self.reset_sender is None:
+            raise ApplicationError(
+                "EMAIL_UNAVAILABLE", "El envío de correos no está configurado.", 503
+            )
+        if not self.repository.record_attempt(email, ip):
+            raise ApplicationError("RATE_LIMITED", "Demasiados intentos. Inténtalo más tarde.", 429)
+        credentials = self.repository.find_credentials(email)
+        if credentials is None:
+            return
+        user = credentials[0]
+        now = datetime.now(UTC)
+        reset = self.repository.password_reset(user.id) or PasswordReset(
+            user.id, None, None, 0, None
+        )
+        if reset.sent_at is not None and now < reset.sent_at + timedelta(
+            seconds=self.policy.resend_seconds
+        ):
+            self.repository.save_password_reset(reset)
+            return
+        code = f"{secrets.randbelow(10**6):06d}"
+        try:
+            self.reset_sender(user, code, self.policy.minutes)
+        except DeliveryFailed:
+            self.repository.save_password_reset(reset)
+            logger.warning("identity.password_reset_not_sent")
+            return
+        reset.code_hash = reset_hash(user.id, code)
+        reset.expires_at = now + timedelta(minutes=self.policy.minutes)
+        reset.attempts = 0
+        reset.sent_at = now
+        self.repository.save_password_reset(reset)
+
+    def reset_password(self, email: str, code: str, password: str, ip: str) -> IssuedSession:
+        """Fase 36: con el código, una contraseña nueva. Cierra todas las sesiones de la
+        cuenta, da su correo por verificado (recibió el código) y abre una sesión nueva."""
+        email = email.strip().lower()
+        if not self.repository.record_attempt(email, ip):
+            raise ApplicationError("RATE_LIMITED", "Demasiados intentos. Inténtalo más tarde.", 429)
+        credentials = self.repository.find_credentials(email)
+        reset = self.repository.password_reset(credentials[0].id) if credentials else None
+        if credentials is None or reset is None:
+            raise ApplicationError("RESET_CODE_INVALID", RESET_INVALID, 422)
+        user = credentials[0]
+        now = datetime.now(UTC)
+        if (
+            reset.code_hash is None
+            or reset.expires_at is None
+            or reset.expires_at <= now
+            or reset.attempts >= self.policy.attempts
+        ):
+            self.repository.save_password_reset(reset)
+            raise ApplicationError("RESET_CODE_INVALID", RESET_INVALID, 422)
+        if not secrets.compare_digest(reset.code_hash, reset_hash(user.id, code)):
+            reset.attempts += 1
+            self.repository.save_password_reset(reset)
+            left = self.policy.attempts - reset.attempts
+            raise ApplicationError(
+                "RESET_CODE_INVALID",
+                f"El código no es correcto. Te quedan {left} intentos."
+                if left
+                else "El código no es correcto. Pide uno nuevo.",
+                422,
+            )
+        self.repository.replace_password(user.id, self.passwords.hash(password))
+        issued = self.new_session(user)
+        self.repository.save_session(issued.identity)
+        return issued
 
     def send_code(self, user: User) -> None:
         """Genera un código nuevo, lo envía y guarda su huella (el anterior deja de valer)."""

@@ -10,6 +10,7 @@ from alembic import command
 from alembic.autogenerate import compare_metadata
 from alembic.config import Config
 from alembic.migration import MigrationContext
+from migration_support import modelled_at_0031
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
@@ -52,7 +53,9 @@ def test_0031_is_additive_and_blocks_downgrade_with_pending_accounts(
 
         with Session(engine, expire_on_commit=False) as db:
             with engine.connect() as connection:
-                context = MigrationContext.configure(connection)
+                context = MigrationContext.configure(
+                    connection, opts={"include_object": modelled_at_0031}
+                )
                 diff = compare_metadata(context, Base.metadata)
             assert diff == [], diff
             # Sin datos: la cuenta antigua no tiene fila y cuenta como verificada.

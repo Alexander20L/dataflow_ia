@@ -5,10 +5,17 @@ código de verificación que usa `identity`.
 `disabled`, `smtp` u `outbox` (pruebas: un JSON por mensaje en `DATAFLOW_EMAIL_OUTBOX_PATH`).
 """
 
+from collections.abc import Callable
+
 from dataflow.integrations.email import EmailMessage, Mailer, MailerError
 from dataflow.integrations.email.outbox import OutboxMailer
 from dataflow.integrations.email.smtp import SmtpMailer
-from dataflow.modules.identity.application import CodeSender, DeliveryFailed, VerificationPolicy
+from dataflow.modules.identity.application import (
+    CodeSender,
+    DeliveryFailed,
+    ResetSender,
+    VerificationPolicy,
+)
 from dataflow.modules.identity.contracts import User
 from dataflow.platform.config import Settings, get_settings
 
@@ -45,7 +52,23 @@ def verification_message(user: User, code: str, minutes: int) -> EmailMessage:
     )
 
 
-def code_sender(settings: Settings | None = None) -> CodeSender | None:
+def reset_message(user: User, code: str, minutes: int) -> EmailMessage:
+    return EmailMessage(
+        to=user.email,
+        subject=f"{code} es tu código para cambiar la contraseña de DataFlow AI",
+        text=(
+            f"Hola, {user.name}:\n\n"
+            "Pediste cambiar la contraseña de tu cuenta de DataFlow AI. Tu código es:\n\n"
+            f"    {code}\n\n"
+            f"Caduca en {minutes} minutos. Si no lo pediste tú, ignora este mensaje: tu "
+            "contraseña no cambia sin el código.\n"
+        ),
+    )
+
+
+def sender_for(
+    compose: Callable[[User, str, int], EmailMessage], settings: Settings | None = None
+) -> CodeSender | None:
     chosen = mailer(settings)
     if chosen is None:
         return None
@@ -53,11 +76,20 @@ def code_sender(settings: Settings | None = None) -> CodeSender | None:
 
     def send(user: User, code: str, minutes: int) -> None:
         try:
-            outgoing.send(verification_message(user, code, minutes))
+            outgoing.send(compose(user, code, minutes))
         except MailerError as exc:
             raise DeliveryFailed(str(exc)) from exc
 
     return send
+
+
+def code_sender(settings: Settings | None = None) -> CodeSender | None:
+    return sender_for(verification_message, settings)
+
+
+def reset_sender(settings: Settings | None = None) -> ResetSender | None:
+    """Fase 36: el código para cambiar la contraseña."""
+    return sender_for(reset_message, settings)
 
 
 def verification_policy(settings: Settings | None = None) -> VerificationPolicy:

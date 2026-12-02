@@ -4,11 +4,26 @@ from uuid import UUID, uuid4
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Uuid, delete, func, select
+from sqlalchemy import (
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Uuid,
+    delete,
+    func,
+    select,
+    update,
+)
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
-from dataflow.modules.identity.contracts import EmailVerification, SessionIdentity, User
+from dataflow.modules.identity.contracts import (
+    EmailVerification,
+    PasswordReset,
+    SessionIdentity,
+    User,
+)
 from dataflow.platform.database import Base
 from dataflow.platform.errors import ApplicationError
 
@@ -40,6 +55,19 @@ class EmailVerificationRecord(Base):
     attempts: Mapped[int] = mapped_column(Integer, default=0)
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class PasswordResetRecord(Base):
+    """Fase 36 (ADR-055, migración 0032): petición de cambio de contraseña de una cuenta. Del
+    código sólo se guarda su huella; se borra al cambiar la contraseña."""
+
+    __tablename__ = "identity_password_resets"
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("identity_users.id"), primary_key=True)
+    code_hash: Mapped[str | None] = mapped_column(String(64))
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
@@ -150,6 +178,49 @@ class SQLIdentityRepository:
         record.attempts = verification.attempts
         record.sent_at = verification.sent_at
         record.verified_at = verification.verified_at
+        self.db.commit()
+
+    def password_reset(self, user_id: UUID) -> PasswordReset | None:
+        record = self.db.scalar(
+            select(PasswordResetRecord)
+            .where(PasswordResetRecord.user_id == user_id)
+            .with_for_update()
+        )
+        if record is None:
+            return None
+        return PasswordReset(
+            record.user_id, record.code_hash, record.expires_at, record.attempts, record.sent_at
+        )
+
+    def save_password_reset(self, reset: PasswordReset) -> None:
+        record = self.db.get(PasswordResetRecord, reset.user_id)
+        if record is None:
+            if reset.sent_at is None:
+                self.db.commit()
+                return
+            record = PasswordResetRecord(user_id=reset.user_id, created_at=datetime.now(UTC))
+            self.db.add(record)
+        record.code_hash = reset.code_hash
+        record.expires_at = reset.expires_at
+        record.attempts = reset.attempts
+        record.sent_at = reset.sent_at
+        self.db.commit()
+
+    def replace_password(self, user_id: UUID, password_hash: str) -> None:
+        now = datetime.now(UTC)
+        self.db.execute(
+            update(UserRecord).where(UserRecord.id == user_id).values(password_hash=password_hash)
+        )
+        self.db.execute(delete(PasswordResetRecord).where(PasswordResetRecord.user_id == user_id))
+        self.db.execute(delete(SessionRecord).where(SessionRecord.user_id == user_id))
+        self.db.execute(
+            update(EmailVerificationRecord)
+            .where(
+                EmailVerificationRecord.user_id == user_id,
+                EmailVerificationRecord.verified_at.is_(None),
+            )
+            .values(verified_at=now, code_hash=None)
+        )
         self.db.commit()
 
     def delete_session(self, token_hash: str) -> None:
