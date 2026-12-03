@@ -25,6 +25,11 @@ app.include_router(service_routes)
 # (los casos reales opcionales viven en tests/ai/test_ai_live.py).
 if get_settings().ai_provider == "auto":
     get_settings().ai_provider = "disabled"
+# Fase 35: nunca se envían correos reales; las pruebas de la verificación usan el buzón en disco.
+if get_settings().email_provider == "auto":
+    get_settings().email_provider = "disabled"
+if get_settings().email_verification == "auto":
+    get_settings().email_verification = "off"
 
 
 @pytest.fixture(scope="session")

@@ -3,7 +3,7 @@ from datetime import datetime
 from typing import Any, Literal, Protocol
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from dataflow.modules.datasets.contracts import StoredObject
 
@@ -50,6 +50,9 @@ ArtifactKind = Literal[
 ]
 
 
+LEASE_MARGIN_SECONDS = 20
+
+
 class ProcessingConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     # analysis-v1: Fase 4 (lectura, perfil, calidad); analysis-v2: añade cleaning.* (Fase 5);
@@ -83,17 +86,49 @@ class ProcessingConfig(BaseModel):
         "analysis-v13",
     ] = "analysis-v13"
     rule_catalog: Literal["csv-quality-v1"] = "csv-quality-v1"
-    max_rows: int = Field(ge=1, le=100000)
+    # Fase 34 (ADR-053): hasta 1 000 000 de filas (antes 100 000).
+    max_rows: int = Field(ge=1, le=1_000_000)
     max_columns: int = Field(ge=1, le=128)
     max_field_chars: Literal[10000] = 10000
     max_attempts: int = Field(default=3, ge=1, le=3)
-    # Hasta 60 s para leer y calcular; hasta 100 s para los trabajos con IA (Fase 29.1). La lease
-    # de 120 s cubre el plazo más el margen de publicación.
-    timeout_seconds: int = Field(ge=5, le=100)
-    lease_seconds: Literal[120] = 120
+    # Plazo de leer y calcular (y de los trabajos con IA, Fase 29.1). Fase 34: hasta 600 s para
+    # los archivos grandes. La lease cubre el plazo más el margen de publicación
+    # (`LEASE_MARGIN_SECONDS`); los planes anteriores conservan sus 120 s.
+    timeout_seconds: int = Field(ge=5, le=600)
+    lease_seconds: int = Field(default=120, ge=120, le=600 + LEASE_MARGIN_SECONDS)
     decimal_precision: Literal[50] = 50
     rounding: Literal["HALF_EVEN"] = "HALF_EVEN"
     order: Literal["preserve_input"] = "preserve_input"
+
+    @model_validator(mode="before")
+    @classmethod
+    def default_lease(cls, data: Any) -> Any:
+        """Sin lease explícita, la que cubre el plazo (los planes guardados traen la suya)."""
+        if isinstance(data, dict) and "lease_seconds" not in data and "timeout_seconds" in data:
+            timeout = data["timeout_seconds"]
+            if isinstance(timeout, int) and not isinstance(timeout, bool):
+                return {**data, "lease_seconds": lease_for(timeout)}
+        return data
+
+    @model_validator(mode="after")
+    def lease_covers_timeout(self) -> "ProcessingConfig":
+        if self.lease_seconds < self.timeout_seconds + LEASE_MARGIN_SECONDS:
+            raise ValueError("lease_seconds debe cubrir timeout_seconds más el margen.")
+        return self
+
+    def with_timeout(self, timeout_seconds: int) -> "ProcessingConfig":
+        """La misma configuración con otro plazo y la lease que lo cubre (nunca menos de 120 s)."""
+        return ProcessingConfig.model_validate(
+            {
+                **self.model_dump(),
+                "timeout_seconds": timeout_seconds,
+                "lease_seconds": lease_for(timeout_seconds),
+            }
+        )
+
+
+def lease_for(timeout_seconds: int) -> int:
+    return max(120, timeout_seconds + LEASE_MARGIN_SECONDS)
 
 
 @dataclass(frozen=True)

@@ -618,6 +618,10 @@ def make_runner(
                 "exploration.explore@4": InvestigationTreeStep(
                     objects, make_copilot(db, provider, ai_config), SQLInvestigationControls(db)
                 ),
+                # Fase 37: investigation-v5 (escalas como factores, 10 factores, 30 nodos).
+                "exploration.explore@5": InvestigationTreeStep(
+                    objects, make_copilot(db, provider, ai_config), SQLInvestigationControls(db)
+                ),
                 "inspection.inspect@1": InspectionStep(
                     objects, engine if isinstance(engine, IsolatedAnalyzer) else None
                 ),

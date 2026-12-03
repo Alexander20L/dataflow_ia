@@ -16,8 +16,15 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from dataflow.modules.ingestion.contracts import ConvertedColumn, KeptColumn, SheetFacts
 
-INSPECTION_RULES = "dataset-inspection-v3"
-RulesVersion = Literal["dataset-inspection-v1", "dataset-inspection-v2", "dataset-inspection-v3"]
+# Fase 37 (`dataset-inspection-v4`, ADR-056): el aviso de identificadores repetidos sólo en la clave
+# de la tabla (casi todos sus valores distintos); una referencia a otra tabla se repite por diseño.
+INSPECTION_RULES = "dataset-inspection-v4"
+RulesVersion = Literal[
+    "dataset-inspection-v1",
+    "dataset-inspection-v2",
+    "dataset-inspection-v3",
+    "dataset-inspection-v4",
+]
 
 # Tipo técnico: cómo están escritos los valores (lo que el motor puede leer sin perder nada).
 TechnicalType = Literal["string", "integer", "decimal", "boolean", "date", "datetime", "empty"]
@@ -195,6 +202,7 @@ class Finding(BaseModel):
         "dataset-inspection-v1",
         "dataset-inspection-v2",
         "dataset-inspection-v3",
+        "dataset-inspection-v4",
         "automatic-quality-v1",
     ]
 
@@ -259,7 +267,7 @@ class InspectionScope(BaseModel):
     version_id: UUID
     table_sha256: str
     profile_sha256: str
-    rules: RulesVersion = "dataset-inspection-v3"
+    rules: RulesVersion = "dataset-inspection-v4"
     computed_at: datetime
 
 

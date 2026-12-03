@@ -57,6 +57,10 @@ OPERATION_V3 = "exploration.explore@3"
 # `relevance-v3` (significancia con corrección por comparaciones múltiples).
 RULES_V4 = "investigation-v4"
 OPERATION_V4 = "exploration.explore@4"
+# Fase 37 (ADR-056): más factores (escalas y medidas con pocos valores) y la IA ya no deja su texto
+# cuando las reglas no le dan la razón.
+RULES_V5 = "investigation-v5"
+OPERATION_V5 = "exploration.explore@5"
 MAX_GROUPS = 500  # filas de resultado que se guardan
 AI_ROWS = 100  # filas de cada resultado que ve la IA
 
@@ -173,11 +177,13 @@ class ExplorationLimits(ExplorationModel):
     ai_rows: int = Field(default=AI_ROWS, ge=1, le=AI_ROWS)
     # Fase 25: límites del árbol de investigación (`investigation-v2`).
     max_depth: int = Field(default=2, ge=0, le=3)
-    max_nodes: int = Field(default=20, ge=1, le=40)
+    # Fase 37: 30 nodos (antes 20), para que los factores nuevos no dejen fuera las comprobaciones.
+    max_nodes: int = Field(default=30, ge=1, le=40)
     max_children: int = Field(default=3, ge=0, le=5)
-    # Fase 29.1: el plazo real es el del trabajo menos 5 s (100 s con IA); el presupuesto deja
-    # sitio a la propuesta y al juicio de Claude Opus (cada llamada cuesta unos 0,05 USD).
-    max_seconds: int = Field(default=95, ge=5, le=600)
+    # Fase 29.1: el plazo real es el del trabajo menos 5 s; el presupuesto deja sitio a la
+    # propuesta y al juicio de Claude Opus (cada llamada cuesta unos 0,05 USD). Fase 34: 295 s
+    # (antes 95), para que con un archivo grande los cálculos no dejen a la IA sin tiempo.
+    max_seconds: int = Field(default=295, ge=5, le=600)
     max_cost_usd: str = "0.20"
 
 
@@ -253,13 +259,14 @@ class InvestigationConsumption(ExplorationModel):
 
 class Exploration(ExplorationModel):
     rules_version: Literal[
-        "explore-v1", "investigation-v2", "investigation-v3", "investigation-v4"
+        "explore-v1", "investigation-v2", "investigation-v3", "investigation-v4", "investigation-v5"
     ] = "explore-v1"
     operation: Literal[
         "exploration.explore@1",
         "exploration.explore@2",
         "exploration.explore@3",
         "exploration.explore@4",
+        "exploration.explore@5",
     ] = "exploration.explore@1"
     scope: ExplorationScope
     limits: ExplorationLimits

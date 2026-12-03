@@ -8,6 +8,9 @@ import { ArrowRight, LockKeyhole, Workflow } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { api, errorMessage, requireData } from "@/lib/api";
 import { useAuth } from "./auth-provider";
+import { VerifyEmailScreen } from "./verify-email";
+import { PasswordField } from "./password-field";
+import { PasswordResetForm } from "./password-reset";
 
 // Direcciones que sólo sirven para entrar: con la sesión abierta no son una página de la
 // aplicación, así que se cambian por el inicio en vez de mostrar «Página no encontrada».
@@ -38,12 +41,16 @@ export function AuthGate({ children }: { children: ReactNode }) {
         </section>
       </main>
     );
+  // Fase 35: una cuenta sin verificar sólo ve la pantalla del código.
+  if (session && !session.email_verified) return <VerifyEmailScreen />;
   if (session) return children;
   return <AuthScreen startInRegister={path === "/register"} />;
 }
 
 function AuthScreen({ startInRegister }: { startInRegister: boolean }) {
   const [register, setRegister] = useState(startInRegister);
+  // Fase 36: «¿Olvidaste tu contraseña?» abre el cambio con un código por correo.
+  const [resetting, setResetting] = useState(false);
   return (
     <main className="auth-page">
       <div className="auth-intro">
@@ -69,25 +76,52 @@ function AuthScreen({ startInRegister }: { startInRegister: boolean }) {
         </div>
       </div>
       <section className="panel auth-card">
-        <h2>{register ? "Crea tu cuenta" : "Bienvenido de nuevo"}</h2>
+        <h2>
+          {resetting
+            ? "Recupera tu contraseña"
+            : register
+              ? "Crea tu cuenta"
+              : "Bienvenido de nuevo"}
+        </h2>
         <p>
-          {register
-            ? "Comienza con tu espacio personal de trabajo."
-            : "Inicia sesión para acceder a tus proyectos."}
+          {resetting
+            ? "Te enviaremos un código a tu correo para elegir una contraseña nueva."
+            : register
+              ? "Comienza con tu espacio personal de trabajo."
+              : "Inicia sesión para acceder a tus proyectos."}
         </p>
-        <AuthForm key={String(register)} registerMode={register} />
-        <p className="auth-toggle">
-          {register ? "¿Ya tienes cuenta?" : "¿Es tu primera vez?"}{" "}
-          <button className="text-link" onClick={() => setRegister(!register)}>
-            {register ? "Inicia sesión" : "Crear cuenta"}
-          </button>
-        </p>
+        {resetting ? (
+          <PasswordResetForm onBack={() => setResetting(false)} />
+        ) : (
+          <>
+            <AuthForm
+              key={String(register)}
+              registerMode={register}
+              onForgot={() => setResetting(true)}
+            />
+            <p className="auth-toggle">
+              {register ? "¿Ya tienes cuenta?" : "¿Es tu primera vez?"}{" "}
+              <button
+                className="text-link"
+                onClick={() => setRegister(!register)}
+              >
+                {register ? "Inicia sesión" : "Crear cuenta"}
+              </button>
+            </p>
+          </>
+        )}
       </section>
     </main>
   );
 }
 
-function AuthForm({ registerMode }: { registerMode: boolean }) {
+function AuthForm({
+  registerMode,
+  onForgot,
+}: {
+  registerMode: boolean;
+  onForgot: () => void;
+}) {
   const { acceptSession } = useAuth();
   const [error, setError] = useState("");
   const schema = z
@@ -153,15 +187,23 @@ function AuthForm({ registerMode }: { registerMode: boolean }) {
       />
       {errors.email && <p className="field-error">{errors.email.message}</p>}
       <label htmlFor="auth-password">Contraseña</label>
-      <input
+      <PasswordField
         id="auth-password"
-        type="password"
         autoComplete={registerMode ? "new-password" : "current-password"}
         {...register("password")}
         aria-invalid={!!errors.password}
       />
       {errors.password && (
         <p className="field-error">{errors.password.message}</p>
+      )}
+      {!registerMode && (
+        <button
+          type="button"
+          className="text-link forgot-link"
+          onClick={onForgot}
+        >
+          ¿Olvidaste tu contraseña?
+        </button>
       )}
       {registerMode && (
         <small className="muted">

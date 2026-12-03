@@ -47,6 +47,7 @@ import {
   type DatasetVersion,
   type Diagnostic,
 } from "./api";
+import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL } from "@/lib/limits";
 
 const states = {
   queued: "En cola",
@@ -204,9 +205,9 @@ export function CsvWorkspace({
           <FileSpreadsheet size={40} />
           <h3>Tu primer dataset empieza aquí</h3>
           <p>
-            Sube un CSV, un libro de Excel (.xlsx) o un PDF con tablas de hasta
-            5 MB. El sistema comprobará su estructura y preparará tu dashboard
-            automáticamente.
+            Sube un CSV, un libro de Excel (.xlsx) o un PDF con tablas de hasta{" "}
+            {MAX_UPLOAD_LABEL}. El sistema comprobará su estructura y preparará
+            tu dashboard automáticamente.
           </p>
           {!archived && (
             <CsvUpload
@@ -611,8 +612,8 @@ export function CsvUpload({
         <UploadCloud size={25} />
         <h3>{file?.name ?? "Arrastra tu CSV, Excel o PDF aquí"}</h3>
         <p>
-          CSV, .xlsx o PDF con tablas · hasta 5 MB · el original se conserva sin
-          cambios
+          CSV, .xlsx o PDF con tablas · hasta {MAX_UPLOAD_LABEL} · el original
+          se conserva sin cambios
         </p>
         <Button
           variant="outline"
@@ -672,8 +673,8 @@ export function fileProblem(file: File): string | null {
   if (!/\.(csv|xlsx|pdf)$/.test(name))
     return "Selecciona un archivo CSV, un libro de Excel (.xlsx) o un PDF con tablas.";
   if (!file.size) return "El archivo está vacío.";
-  if (file.size > 5 * 1024 * 1024)
-    return "El archivo debe tener como máximo 5 MB.";
+  if (file.size > MAX_UPLOAD_BYTES)
+    return `El archivo debe tener como máximo ${MAX_UPLOAD_LABEL}.`;
   return null;
 }
 

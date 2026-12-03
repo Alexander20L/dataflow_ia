@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { verifyRegistration } from "./helpers";
 
 // Fase 27: pestaña Informe. Vista previa con las secciones del documento, revisión humana de
 // los hallazgos, versión nueva con la selección e historial que conserva la anterior.
@@ -17,6 +18,7 @@ test("Informe: vista previa, revisión, versión nueva e historial", async ({
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const csv = await readFile(
     path.join(__dirname, "fixtures", "ventas_mensuales.csv"),
   );

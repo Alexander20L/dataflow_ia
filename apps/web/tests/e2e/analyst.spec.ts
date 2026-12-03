@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { verifyRegistration } from "./helpers";
 
 // Fase 29: analista con objetivo. En una plantilla de 300 personas, las bajas («activo» = No) se
 // concentran en el primer año y en Marketing: el análisis lo dice con su prueba estadística, lo
@@ -16,6 +17,7 @@ test("Analista: objetivo, factores con significancia y cambio de objetivo", asyn
     },
   });
   expect(registration.status()).toBe(201);
+  await verifyRegistration(page, registration);
   const areas = ["Comercial", "Finanzas", "Logística", "Marketing", "Ventas"];
   const reference = Date.UTC(2025, 11, 31);
   const lines = ["empleado_id,area,fecha_ingreso,salario,activo"];

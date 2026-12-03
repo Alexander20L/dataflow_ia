@@ -25,12 +25,15 @@ class Settings(BaseSettings):
     cookie_name: str = "dataflow_session"
     registration_enabled: bool = True
     storage_path: Path = Path(".data/objects")
-    max_upload_bytes: int = Field(default=5 * 1024 * 1024, ge=1, le=5 * 1024 * 1024)
+    # Fase 34 (ADR-053): 50 MB y 1 000 000 de filas por archivo (antes 5 MB y 100 000).
+    max_upload_bytes: int = Field(default=50 * 1024 * 1024, ge=1, le=50 * 1024 * 1024)
     # Fase 33: 1 GB, para que quepan todas las tablas de una base.
     max_owner_storage_bytes: int = Field(default=1024 * 1024 * 1024, ge=1)
-    max_csv_rows: int = Field(default=100_000, ge=1, le=100_000)
+    max_csv_rows: int = Field(default=1_000_000, ge=1, le=1_000_000)
     max_csv_columns: int = Field(default=128, ge=1, le=128)
-    processing_timeout_seconds: int = Field(default=45, ge=5, le=60)
+    # Fase 34 (ADR-053): 300 s por defecto y hasta 600 (antes 45 y 60) para leer y calcular un
+    # archivo de 50 MB / 1 M filas; la lease del trabajo cubre el plazo más el margen.
+    processing_timeout_seconds: int = Field(default=300, ge=5, le=600)
     # Fase 18B: servidores SQL Server a los que se permite conectar (vacío: desactivado).
     sqlserver_allowed_hosts: list[str] = []
     # Fase 31: servidores PostgreSQL a los que se permite conectar (vacío: desactivado).
@@ -83,7 +86,7 @@ class Settings(BaseSettings):
     # 120 s con margen para publicar. La lectura de archivos sigue con
     # `processing_timeout_seconds`.
     ai_timeout_seconds: int = Field(default=60, ge=5, le=120)
-    ai_job_timeout_seconds: int = Field(default=100, ge=30, le=100)
+    ai_job_timeout_seconds: int = Field(default=100, ge=30, le=600)
     ai_max_output_tokens: int = Field(default=4000, ge=500, le=16000)
     # Fase 33: 1 000 000 (antes 200 000), unas 30 versiones analizadas al día.
     ai_user_daily_tokens: int = Field(default=1_000_000, ge=1)
@@ -93,6 +96,25 @@ class Settings(BaseSettings):
     # arrancan sin un proveedor activo (clave configurada); por defecto, `false` (sin IA todo
     # sigue funcionando y la interfaz avisa de que el análisis se hizo sin IA).
     ai_required: bool = False
+    # Fase 35 (ADR-054): verificación del correo con un código de 6 dígitos. `auto` (por
+    # defecto): obligatoria si hay un servidor de correo configurado; `required` no arranca sin
+    # él; `off` la desactiva. El correo sale por SMTP (`smtp_host`; Gmail con una contraseña de
+    # aplicación) o, en pruebas, a un buzón en disco (`outbox`). La contraseña nunca se registra:
+    # DATAFLOW_SMTP_PASSWORD (local, en un .env ignorado) o DATAFLOW_SMTP_PASSWORD_FILE (secreto).
+    email_verification: Literal["auto", "required", "off"] = "auto"
+    email_provider: Literal["auto", "disabled", "smtp", "outbox"] = "auto"
+    smtp_host: str | None = None
+    smtp_port: int = Field(default=587, ge=1, le=65535)
+    smtp_security: Literal["starttls", "ssl"] = "starttls"
+    smtp_username: str | None = None
+    smtp_password: SecretStr | None = None
+    smtp_password_file: Path | None = None
+    email_from: str | None = None
+    email_outbox_path: Path = Path(".data/outbox")
+    email_code_minutes: int = Field(default=15, ge=1, le=60)
+    email_code_attempts: int = Field(default=5, ge=1, le=10)
+    email_resend_seconds: int = Field(default=60, ge=0, le=3600)
+
     # Fase 16: límites de cada investigación automática (ADR-033).
     investigation_max_iterations: int = Field(default=3, ge=1, le=10)
     investigation_max_ai_calls: int = Field(default=4, ge=0, le=20)
@@ -115,6 +137,47 @@ class Settings(BaseSettings):
                 "DATAFLOW_AI_REQUIRED=true pero la IA no está activa: configura la clave "
                 "(DATAFLOW_AI_API_KEY o DATAFLOW_AI_API_KEY_FILE) o desactiva el requisito."
             )
+
+    def effective_email_provider(self) -> Literal["disabled", "smtp", "outbox"]:
+        """`auto`: SMTP si hay servidor configurado; si no, sin correo."""
+        if self.email_provider == "auto":
+            return "smtp" if self.smtp_host else "disabled"
+        return self.email_provider
+
+    def email_verification_required(self) -> bool:
+        if self.email_verification == "off":
+            return False
+        if self.email_verification == "required":
+            return True
+        return self.effective_email_provider() != "disabled"
+
+    def require_email(self) -> None:
+        """Fase 35: con la verificación obligatoria hace falta un correo que pueda salir."""
+        if not self.email_verification_required():
+            return
+        provider = self.effective_email_provider()
+        if provider == "disabled":
+            raise RuntimeError(
+                "DATAFLOW_EMAIL_VERIFICATION=required necesita un servidor de correo: configura "
+                "DATAFLOW_SMTP_HOST (y su usuario y contraseña) o desactiva la verificación."
+            )
+        if provider == "smtp" and not (self.email_from or self.smtp_username):
+            raise RuntimeError(
+                "El correo por SMTP necesita un remitente: DATAFLOW_EMAIL_FROM o "
+                "DATAFLOW_SMTP_USERNAME."
+            )
+
+    def smtp_secret(self) -> str | None:
+        """Contraseña SMTP: el archivo (secreto de Docker) tiene prioridad. Vacía: ninguna."""
+        if self.smtp_password_file is not None:
+            try:
+                value = self.smtp_password_file.read_text(encoding="utf-8").strip()
+            except OSError:
+                return None
+            return value or None
+        if self.smtp_password is not None:
+            return self.smtp_password.get_secret_value().strip() or None
+        return None
 
     def require_database_isolation(self) -> None:
         """Fase 32: el modo público de bases de datos no arranca sin el servicio `connector`
