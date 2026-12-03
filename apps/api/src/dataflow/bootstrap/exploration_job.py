@@ -97,9 +97,11 @@ RULES_BY_VERSION = {
     3: "investigation-v3",
     4: "investigation-v4",
     5: "investigation-v5",
+    6: "investigation-v6",
 }
-# Fase 37: las cargas nuevas se investigan con `investigation-v5` (más factores; ADR-056).
-VERSION = 5
+# Fase 38: las cargas nuevas se investigan con `investigation-v6` (comparación de periodos sin
+# rebaja por las filas fuera de sus ventanas; ADR-057).
+VERSION = 6
 # Fase 29.1: margen entre la respuesta de la IA y el plazo, y el mínimo que vale la pena esperar.
 AI_MARGIN_SECONDS = 3
 MIN_AI_SECONDS = 10
@@ -752,6 +754,7 @@ class InvestigationTreeStep:
             lease.execution_id,
             ai_calls=len(calls),
             cost=cost,
+            version=min(step.version, VERSION),
         )
         outcome = investigator.run(nodes, results)
         final = [

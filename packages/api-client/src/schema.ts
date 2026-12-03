@@ -2387,10 +2387,10 @@ export interface components {
             relationships: components["schemas"]["Relationship"][];
             /**
              * Rules Version
-             * @default business-comprehension-v7
+             * @default business-comprehension-v8
              * @enum {string}
              */
-            rules_version: "business-comprehension-v1" | "business-comprehension-v2" | "business-comprehension-v3" | "business-comprehension-v4" | "business-comprehension-v5" | "business-comprehension-v6" | "business-comprehension-v7";
+            rules_version: "business-comprehension-v1" | "business-comprehension-v2" | "business-comprehension-v3" | "business-comprehension-v4" | "business-comprehension-v5" | "business-comprehension-v6" | "business-comprehension-v7" | "business-comprehension-v8";
             /** Scales */
             scales: components["schemas"]["ColumnScale"][];
             scope: components["schemas"]["ComprehensionScope"];
@@ -3336,7 +3336,7 @@ export interface components {
              * @default exploration.explore@1
              * @enum {string}
              */
-            operation: "exploration.explore@1" | "exploration.explore@2" | "exploration.explore@3" | "exploration.explore@4" | "exploration.explore@5";
+            operation: "exploration.explore@1" | "exploration.explore@2" | "exploration.explore@3" | "exploration.explore@4" | "exploration.explore@5" | "exploration.explore@6";
             /** Proposals */
             proposals: components["schemas"]["ExploreProposal"][];
             /** Results */
@@ -3348,7 +3348,7 @@ export interface components {
              * @default explore-v1
              * @enum {string}
              */
-            rules_version: "explore-v1" | "investigation-v2" | "investigation-v3" | "investigation-v4" | "investigation-v5";
+            rules_version: "explore-v1" | "investigation-v2" | "investigation-v3" | "investigation-v4" | "investigation-v5" | "investigation-v6";
             scope: components["schemas"]["ExplorationScope"];
             /** Stopped */
             stopped?: ("completed" | "max_nodes" | "max_seconds" | "paused" | "cancelled") | null;

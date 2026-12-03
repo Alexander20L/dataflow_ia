@@ -54,6 +54,8 @@ from dataflow.modules.comprehension.domain import (
     MAX_LEVELS,
     MAX_QUARTILES,
     MAX_QUARTILES_V7,
+    OUTCOME_WORDS,
+    OUTCOME_WORDS_V8,
     accept_ai,
     analysis_target,
     classified_roles,
@@ -121,15 +123,18 @@ from dataflow.platform.timing import date_role, explain
 STEP = "comprehension.understand"
 # Fase 37 (ADR-056): la fecha del periodo es la primera que es una línea de tiempo (no la última),
 # las medidas con pocos valores enteros también agrupan y hay cuartiles de hasta cuatro medidas.
-RULES = "business-comprehension-v7"
+# Fase 38 (ADR-057): las devoluciones y reembolsos son un resultado para el objetivo por reglas.
+RULES = "business-comprehension-v8"
+V7 = "business-comprehension-v7"
 V6 = "business-comprehension-v6"
 V5 = "business-comprehension-v5"
 V4 = "business-comprehension-v4"
 V3 = "business-comprehension-v3"
-GROUNDED = {V3, V4, V5, V6, RULES}  # versiones con grano, fórmulas y significados (Fase 24)
-DATED = {V4, V5, V6, RULES}  # versiones con papel de las fechas (Fase 28)
-TARGETED = {V5, V6, RULES}  # versiones con objetivo y variables derivadas (Fase 29)
-NAMED = {V6, RULES}  # versiones con tema y nombres de negocio (Fase 30)
+GROUNDED = {V3, V4, V5, V6, V7, RULES}  # versiones con grano, fórmulas y significados (Fase 24)
+DATED = {V4, V5, V6, V7, RULES}  # versiones con papel de las fechas (Fase 28)
+TARGETED = {V5, V6, V7, RULES}  # versiones con objetivo y variables derivadas (Fase 29)
+NAMED = {V6, V7, RULES}  # versiones con tema y nombres de negocio (Fase 30)
+LEVELED = {V7, RULES}  # versiones con niveles, periodo por línea de tiempo y 4 cuartiles (Fase 37)
 
 
 def source_key(file_name: str, plan: dict[str, Any]) -> str:
@@ -788,7 +793,7 @@ class ComprehensionStep:
                 hidden,
                 verdicts,
                 rules_asked in DATED,
-                rules_asked == RULES,
+                rules_asked in LEVELED,
             )
             if understood.formulas:
                 limitations.append(
@@ -810,6 +815,7 @@ class ComprehensionStep:
                 understood.measures,
                 accepted.target if accepted else None,
                 chosen,
+                OUTCOME_WORDS_V8 if rules_asked == RULES else OUTCOME_WORDS,
             )
             derived = derived_variables(
                 understood.dated,
@@ -818,7 +824,7 @@ class ComprehensionStep:
                 accepted.derived if accepted else [],
                 understood.formulas,
                 understood.levels,
-                MAX_QUARTILES_V7 if rules_asked == RULES else MAX_QUARTILES,
+                MAX_QUARTILES_V7 if rules_asked in LEVELED else MAX_QUARTILES,
             )
             candidates = target_candidates(understood.dimensions, understood.measures)
             if target is not None and rules_asked in NAMED:

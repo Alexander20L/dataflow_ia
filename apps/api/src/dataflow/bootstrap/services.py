@@ -622,6 +622,10 @@ def make_runner(
                 "exploration.explore@5": InvestigationTreeStep(
                     objects, make_copilot(db, provider, ai_config), SQLInvestigationControls(db)
                 ),
+                # Fase 38: investigation-v6 (comparación de periodos por sus ventanas).
+                "exploration.explore@6": InvestigationTreeStep(
+                    objects, make_copilot(db, provider, ai_config), SQLInvestigationControls(db)
+                ),
                 "inspection.inspect@1": InspectionStep(
                     objects, engine if isinstance(engine, IsolatedAnalyzer) else None
                 ),

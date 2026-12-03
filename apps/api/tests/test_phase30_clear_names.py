@@ -93,7 +93,7 @@ def test_comprehension_publishes_business_names(
     version = upload(client, headers, pid, roster(), name="plantilla.csv").json()["id"]
     run_all(db, objects)
     understood = get(client, f"/api/v1/versions/{version}/comprehension")["comprehension"]
-    assert understood["rules_version"] == "business-comprehension-v7"
+    assert understood["rules_version"] == "business-comprehension-v8"
     assert understood["theme"] == "Actividad"
     target = understood["target"]
     assert target["column"] == "activo" and target["origin"] == "ai"

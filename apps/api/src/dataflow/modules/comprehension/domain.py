@@ -928,6 +928,19 @@ OUTCOME_WORDS = frozenset(
         "reclamo",
     }
 )
+# Fase 38 (`business-comprehension-v8`, ADR-057): las devoluciones y reembolsos también son un
+# resultado (hallado con el banco de aciertos del analista: «devuelto» no se reconocía).
+OUTCOME_WORDS_V8 = OUTCOME_WORDS | frozenset(
+    {
+        "devuelto",
+        "devuelta",
+        "devolucion",
+        "devolvio",
+        "reembolso",
+        "reembolsado",
+        "reembolsada",
+    }
+)
 MAX_QUARTILES = 2
 # Fase 37 (`business-comprehension-v7`, ADR-056): cuartiles de hasta cuatro medidas (antes las dos
 # primeras por orden de columna, lo que dejaba fuera factores fuertes) y, en lugar de cuartiles, sus
@@ -938,8 +951,8 @@ TENURE_PREFIX = "antigüedad de "  # el motor de la exploración reconoce estos 
 QUARTILE_PREFIX = "cuartil de "
 
 
-def outcome_like(name: str) -> bool:
-    return any(word in OUTCOME_WORDS for word in words(name))
+def outcome_like(name: str, vocabulary: frozenset[str] = OUTCOME_WORDS) -> bool:
+    return any(word in vocabulary for word in words(name))
 
 
 def target_candidates(
@@ -955,6 +968,7 @@ def analysis_target(
     measures: Sequence[MeasureInfo],
     proposed: tuple[str, str] | None,
     chosen: TargetChoice | None,
+    vocabulary: frozenset[str] = OUTCOME_WORDS,
 ) -> AnalysisTarget | None:
     """El objetivo del análisis: el del usuario si es válido; si no, el de la IA si es válido;
     si no, por reglas una columna de dos valores con nombre de resultado (activo, baja,
@@ -990,7 +1004,7 @@ def analysis_target(
         if found is not None:
             return found
     for item in dimensions:
-        if item.column in binary and outcome_like(item.column):
+        if item.column in binary and outcome_like(item.column, vocabulary):
             return build(
                 item.column,
                 None,
