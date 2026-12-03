@@ -269,17 +269,27 @@ class Investigator:
                 classification = item.classification
                 if not verdict.relevant and classification in {"relevant", "secondary"}:
                     classification = lower(classification)
+                # Fase 37 (`investigation-v5`): la IA sólo rebaja. Si la considera relevante pero
+                # las reglas no (magnitud o significancia), manda la clase de las reglas y su texto:
+                # el de la IA contradiría la clase que se muestra.
+                overruled = verdict.relevant and classification not in {"relevant", "secondary"}
                 criteria.append(
                     Criterion(
                         name="business",
                         assessment=(
-                            "La IA lo considera relevante para el negocio."
+                            "La IA la consideraba relevante, pero no cumple las reglas de magnitud "
+                            "o significancia, que son las que deciden."
+                            if overruled
+                            else "La IA lo considera relevante para el negocio."
                             if verdict.relevant
                             else "La IA no lo considera relevante para el negocio."
                         ),
                     )
                 )
-                update |= {"classification": classification, "interpretation": verdict.reason}
+                update |= {
+                    "classification": classification,
+                    "interpretation": None if overruled else verdict.reason,
+                }
                 children[item.id] = verdict.children
             update["criteria"] = criteria
             state[item.id] = item.model_copy(update=update)

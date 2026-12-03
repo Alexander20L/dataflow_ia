@@ -96,8 +96,10 @@ RULES_BY_VERSION = {
     2: "investigation-v2",
     3: "investigation-v3",
     4: "investigation-v4",
+    5: "investigation-v5",
 }
-VERSION = 4  # Fase 29: las cargas nuevas se investigan con `investigation-v4` (explore-v4)
+# Fase 37: las cargas nuevas se investigan con `investigation-v5` (más factores; ADR-056).
+VERSION = 5
 # Fase 29.1: margen entre la respuesta de la IA y el plazo, y el mínimo que vale la pena esperar.
 AI_MARGIN_SECONDS = 3
 MIN_AI_SECONDS = 10
@@ -758,8 +760,8 @@ class InvestigationTreeStep:
             if item.status == "computed" and item.key in outcome.results
         ]
         exploration = Exploration(
-            rules_version=RULES_BY_VERSION[min(step.version, 4)],
-            operation=f"{STEP}@{min(step.version, 4)}",
+            rules_version=RULES_BY_VERSION[min(step.version, VERSION)],
+            operation=f"{STEP}@{min(step.version, VERSION)}",
             scope=ExplorationScope(
                 execution_id=lease.execution_id,
                 version_id=lease.version_id,

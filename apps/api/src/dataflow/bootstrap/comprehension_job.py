@@ -51,6 +51,9 @@ from dataflow.modules.comprehension.contracts import (
     Verdict,
 )
 from dataflow.modules.comprehension.domain import (
+    MAX_LEVELS,
+    MAX_QUARTILES,
+    MAX_QUARTILES_V7,
     accept_ai,
     analysis_target,
     classified_roles,
@@ -59,7 +62,9 @@ from dataflow.modules.comprehension.domain import (
     derived_variables,
     dimension_infos,
     grain,
+    level_infos,
     measure_infos,
+    month_span,
     period_of,
     relationships,
     scales,
@@ -77,6 +82,7 @@ from dataflow.modules.comprehension.measures import (
     dependencies,
     distinct_counts,
     distinct_values,
+    integer_levels,
     least_frequent,
     month_counts,
     per_year,
@@ -113,13 +119,17 @@ from dataflow.platform.errors import ApplicationError
 from dataflow.platform.timing import date_role, explain
 
 STEP = "comprehension.understand"
-RULES = "business-comprehension-v6"
+# Fase 37 (ADR-056): la fecha del periodo es la primera que es una línea de tiempo (no la última),
+# las medidas con pocos valores enteros también agrupan y hay cuartiles de hasta cuatro medidas.
+RULES = "business-comprehension-v7"
+V6 = "business-comprehension-v6"
 V5 = "business-comprehension-v5"
 V4 = "business-comprehension-v4"
 V3 = "business-comprehension-v3"
-GROUNDED = {V3, V4, V5, RULES}  # versiones con grano, fórmulas y significados (Fase 24)
-DATED = {V4, V5, RULES}  # versiones con papel de las fechas (Fase 28)
-TARGETED = {V5, RULES}  # versiones con objetivo y variables derivadas (Fase 29)
+GROUNDED = {V3, V4, V5, V6, RULES}  # versiones con grano, fórmulas y significados (Fase 24)
+DATED = {V4, V5, V6, RULES}  # versiones con papel de las fechas (Fase 28)
+TARGETED = {V5, V6, RULES}  # versiones con objetivo y variables derivadas (Fase 29)
+NAMED = {V6, RULES}  # versiones con tema y nombres de negocio (Fase 30)
 
 
 def source_key(file_name: str, plan: dict[str, Any]) -> str:
@@ -426,6 +436,7 @@ class Understood:
     structural: list[Relationship] = field(default_factory=list)
     dated: list[DatedAttribute] = field(default_factory=list)
     pairs: set[frozenset[str]] = field(default_factory=set)
+    levels: dict[str, int] = field(default_factory=dict)  # Fase 37
 
 
 def understand(
@@ -436,6 +447,7 @@ def understand(
     hidden: set[str],
     verdicts: dict[str, Verdict],
     v4: bool = False,
+    v7: bool = False,
 ) -> Understood:
     """Grano, columnas calculadas (sumas ponderadas, productos ya comprobados por la
     interpretación y umbrales), misma entidad 1:1, periodo, medidas y dimensiones."""
@@ -483,7 +495,38 @@ def understand(
     period = None
     dated: list[DatedAttribute] = []
     found_grain = grain([(k.columns, k.unique) for k in analysis.keys]) if analysis else grain([])
-    if analysis is not None and analysis.time is not None:
+    current_roles = dict(roles)
+    dates = (
+        [
+            c.name
+            for c in sorted(analysis.columns, key=lambda c: c.ordinal)
+            if c.time_part == "date" and current_roles.get(c.name, c.role) == "time"
+        ]
+        if analysis is not None and analysis.time is not None and analysis.time.kind == "date"
+        else []
+    )
+    if v7 and analysis is not None and dates:
+        # Fase 37: con varias fechas, la del periodo es la primera que es una línea de tiempo (en
+        # una vista de tablas unidas, la de la tabla de hechos); las que describen al registro son
+        # atributos fechados. Antes mandaba la última columna de fecha.
+        for name in dates:
+            per_month = month_counts(table, "date", [name])
+            first, last, periods, missing = month_span(per_month)
+            entity = any(k.unique and name not in k.columns for k in analysis.keys)
+            role = date_role(entity, list(per_month.values()))
+            if role == "attribute":
+                dated.append(
+                    DatedAttribute(
+                        column=name,
+                        first=first,
+                        last=last,
+                        per_year=per_year(per_month),
+                        reason=explain(role, name, list(per_month.values())),
+                    )
+                )
+            elif period is None and periods:
+                period = period_of("date", [name], first, last, periods, missing)
+    elif analysis is not None and analysis.time is not None:
         axis = analysis.time
         per_month = month_counts(table, axis.kind, axis.columns)
         # Fase 28: una fecha que describe a la entidad no es una línea de tiempo.
@@ -506,6 +549,9 @@ def understand(
                 axis.kind, axis.columns, axis.first, axis.last, axis.periods, axis.missing_count
             )
     current = dict(roles)
+    levels = (
+        integer_levels(table, [m for m in measures if m not in derived], MAX_LEVELS) if v7 else {}
+    )
     columns = (
         [
             (c.name, current.get(c.name, c.role), c.additivity, c.unit_label, c.monetary)
@@ -519,10 +565,11 @@ def understand(
         dated=dated,
         formulas=formulas,
         measures=measure_infos(columns, derived),
-        dimensions=dimension_infos(dimensions, counts, derived),
+        dimensions=dimension_infos(dimensions, counts, derived) + level_infos(levels, dimensions),
         period=period,
         structural=structural(formulas, same_entities(table, candidates), period, verdicts),
         pairs=pairs,
+        levels=levels,
     )
 
 
@@ -711,12 +758,12 @@ class ComprehensionStep:
                     if rules_asked in TARGETED
                     else [],
                     # Fase 30 (`business-comprehension-v6`): nombres cortos de negocio.
-                    theme=output.tema if rules_asked == RULES else "",
+                    theme=output.tema if rules_asked in NAMED else "",
                     target_label=output.objetivo.nombre
-                    if output.objetivo and rules_asked == RULES
+                    if output.objetivo and rules_asked in NAMED
                     else "",
                     labels={c.columna: c.nombre_corto for c in output.columnas}
-                    if rules_asked == RULES
+                    if rules_asked in NAMED
                     else {},
                 )
                 accepted, discarded = accept_ai(raw, names)
@@ -734,7 +781,14 @@ class ComprehensionStep:
         understood = Understood()
         if v3:
             understood = understand(
-                table, analysis, roles, dimensions, hidden, verdicts, rules_asked in DATED
+                table,
+                analysis,
+                roles,
+                dimensions,
+                hidden,
+                verdicts,
+                rules_asked in DATED,
+                rules_asked == RULES,
             )
             if understood.formulas:
                 limitations.append(
@@ -763,9 +817,11 @@ class ComprehensionStep:
                 target,
                 accepted.derived if accepted else [],
                 understood.formulas,
+                understood.levels,
+                MAX_QUARTILES_V7 if rules_asked == RULES else MAX_QUARTILES,
             )
             candidates = target_candidates(understood.dimensions, understood.measures)
-            if target is not None and rules_asked == RULES:
+            if target is not None and rules_asked in NAMED:
                 # Fase 30: el nombre de negocio (el de la IA si es su objetivo; si no, el nombre
                 # corto de la columna) y la categoría que cuenta una tasa.
                 proposed = accepted.target[0] if accepted and accepted.target else None

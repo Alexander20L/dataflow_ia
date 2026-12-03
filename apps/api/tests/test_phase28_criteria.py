@@ -164,13 +164,13 @@ def test_a_roster_is_not_a_time_series_and_its_rates_are_analysed(
     base = f"/api/v1/versions/{version}"
     # Comprensión: sin periodo; la fecha de ingreso describe al empleado.
     understood = get(client, f"{base}/comprehension")["comprehension"]
-    assert understood["rules_version"] == "business-comprehension-v6"
+    assert understood["rules_version"] == "business-comprehension-v7"
     assert understood["period"] is None
     [dated] = understood["dated_attributes"]
     assert dated["column"] == "fecha_ingreso" and sum(n for _, n in dated["per_year"]) == 100
     # Dataset: sin «meses sin registros», con la fecha marcada y la escala reconocida.
     inspection = get(client, f"{base}/inspection")["inspection"]
-    assert inspection["scope"]["rules"] == "dataset-inspection-v3"
+    assert inspection["scope"]["rules"] == "dataset-inspection-v4"
     assert not any("AQ-003" in f["kind"] for f in inspection["findings"])
     found = {c["name"]: c for c in inspection["columns"]}
     assert found["fecha_ingreso"]["date_role"] == "attribute"
@@ -182,7 +182,7 @@ def test_a_roster_is_not_a_time_series_and_its_rates_are_analysed(
     assert found["dias_ausencia"]["domain"]["kind"] == "non_negative"
     # Investigación: ni evolución ni cambio de periodo; tasa y cohorte con cifras exactas.
     explored = get(client, f"{base}/exploration")["exploration"]
-    assert explored["rules_version"] == "investigation-v4"
+    assert explored["rules_version"] == "investigation-v5"
     kinds = [n["query"]["kind"] for n in explored["nodes"]]
     assert "evolution" not in kinds and "period_change" not in kinds
     results = {r["key"]: r for r in explored["results"]}

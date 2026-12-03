@@ -28,7 +28,9 @@ from dataflow.modules.exploration.statistics import ALPHA, benjamini_hochberg, p
 # Fase 29 (`relevance-v3`): además de la magnitud, un factor sólo es un hallazgo si la diferencia
 # entre sus grupos es estadísticamente significativa tras corregir por comparaciones múltiples.
 RELEVANCE = "relevance-v3"
-MAX_FACTORS = 6  # factores del objetivo en el plan
+# Fase 37 (`investigation-v5`): 10 factores (antes 6). Las escalas de valoración y las medidas con
+# pocos valores también son factores, y los cuartiles ya no se limitan a las dos primeras medidas.
+MAX_FACTORS = 10  # factores del objetivo en el plan
 MAX_CONTROLS = 2  # comprobaciones de cada factor interesante
 MIN_ROWS = 30  # por debajo, un resultado no es consistente
 # Fase 28 (`relevance-v2`): en una estimación (promedio, mediana o tasa), un grupo o un mes con

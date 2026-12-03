@@ -232,7 +232,8 @@ class Comprehension(ComprehensionModel):
         "business-comprehension-v4",
         "business-comprehension-v5",
         "business-comprehension-v6",
-    ] = "business-comprehension-v6"
+        "business-comprehension-v7",
+    ] = "business-comprehension-v7"
     scope: ComprehensionScope
     ai_state: Literal["ready", "unavailable", "failed"]
     ai_reason: str | None = None
