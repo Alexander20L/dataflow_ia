@@ -79,6 +79,10 @@ MAX_BINS = 20
 MAX_PERIODS = 20000
 MIN_OUTLIER_VALUES = 8
 MILD, EXTREME = 1.5, 3.0  # vallas de Tukey
+# Fase 37 (`dataset-inspection-v4`): un identificador con al menos esta fracción de valores
+# distintos es la clave de la tabla y sus repeticiones se avisan; con menos, es una referencia
+# a otra tabla (p. ej. «id_cliente» en una tabla de pedidos) y repetirse es lo normal.
+KEY_SHARE = 0.9
 PERSONAL_SAMPLE = 5000  # valores distintos que se miran para reconocer datos personales
 
 FORMAT_LABELS = {
@@ -310,7 +314,7 @@ def finding(
     severity: Severity,
     examples: list[str] | None = None,
     sample: list[int] | None = None,
-    source: Literal["dataset-inspection-v3", "automatic-quality-v1"] = "dataset-inspection-v3",
+    source: Literal["dataset-inspection-v4", "automatic-quality-v1"] = "dataset-inspection-v4",
 ) -> Finding:
     return Finding(
         id=f"{kind}:{'|'.join(columns)}"[:300],
@@ -631,7 +635,7 @@ def inspect_column(
                 "low",
             )
         )
-    if role == "identifier" and present.len():
+    if role == "identifier" and present.len() and distinct >= KEY_SHARE * present.len():
         repeated = text.is_duplicated() & text.is_not_null()
         count = int(repeated.sum())
         if count:

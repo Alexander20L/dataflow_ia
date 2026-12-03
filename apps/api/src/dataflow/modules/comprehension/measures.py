@@ -395,6 +395,21 @@ def distinct_counts(content: bytes, names: Sequence[str]) -> dict[str, int]:
     return {name: int(data.get_column(alias[name]).drop_nulls().n_unique()) for name in names}
 
 
+def integer_levels(content: bytes, names: Sequence[str], limit: int) -> dict[str, int]:
+    """Fase 37: columnas cuyos valores no nulos son todos enteros y tienen de 2 a `limit`
+    valores distintos (una escala de valoración o un conteo pequeño), con cuántos tienen."""
+    if not names:
+        return {}
+    data, alias = frame(content, names)
+    found: dict[str, int] = {}
+    for name in names:
+        values = number(data.get_column(alias[name])).drop_nulls().drop_nans()
+        count = int(values.n_unique())
+        if 2 <= count <= limit and bool((values == values.floor()).all()):
+            found[name] = count
+    return found
+
+
 def month_counts(content: bytes, kind: str, names: Sequence[str]) -> dict[str, int]:
     """Fase 28: registros de cada mes «AAAA-MM» con al menos uno, de una fecha (`date`) o de un
     año y un mes (`year_month`, sólo meses numéricos o con nombre ya reconocidos como 1 a 12)."""

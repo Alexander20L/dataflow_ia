@@ -701,6 +701,31 @@ def dimension_infos(
     return result
 
 
+def level_infos(levels: Mapping[str, int], taken: Iterable[str]) -> list[DimensionInfo]:
+    """Fase 37: medidas con pocos valores enteros que también sirven para agrupar."""
+    already = set(taken)
+    return [
+        DimensionInfo(
+            column=name,
+            distinct=count,
+            groupable=True,
+            reason=f"Medida con {count} valores enteros (como una escala de 1 a 5): además de "
+            "promediarse, sirve para agrupar por cada valor.",
+        )
+        for name, count in levels.items()
+        if name not in already
+    ]
+
+
+def month_span(per_month: Mapping[str, int]) -> tuple[str | None, str | None, int, int]:
+    """Fase 37: primer y último mes, meses con registros y meses vacíos entre ambos."""
+    if not per_month:
+        return None, None, 0, 0
+    first, last = min(per_month), max(per_month)
+    total = (int(last[:4]) - int(first[:4])) * 12 + int(last[5:7]) - int(first[5:7]) + 1
+    return first, last, len(per_month), max(0, total - len(per_month))
+
+
 def period_of(
     kind: str | None,
     columns: Sequence[str],
@@ -904,6 +929,11 @@ OUTCOME_WORDS = frozenset(
     }
 )
 MAX_QUARTILES = 2
+# Fase 37 (`business-comprehension-v7`, ADR-056): cuartiles de hasta cuatro medidas (antes las dos
+# primeras por orden de columna, lo que dejaba fuera factores fuertes) y, en lugar de cuartiles, sus
+# propios valores para las medidas con pocos valores enteros (escalas de 1 a 5, conteos pequeños).
+MAX_QUARTILES_V7 = 4
+MAX_LEVELS = 7
 TENURE_PREFIX = "antigüedad de "  # el motor de la exploración reconoce estos nombres
 QUARTILE_PREFIX = "cuartil de "
 
@@ -986,13 +1016,16 @@ def derived_variables(
     target: AnalysisTarget | None,
     proposed: Sequence[tuple[str, str]],
     formulas: Sequence[Formula] = (),
+    levels: Iterable[str] = (),
+    limit: int = MAX_QUARTILES,
 ) -> list[DerivedVariable]:
     """Variables que el motor deriva para agrupar: la antigüedad de una fecha que describe al
     registro y los cuartiles de las medidas (no del objetivo ni de las columnas con las que se
     calcula: su relación sería la fórmula, no un hallazgo). La IA puede proponer otras de esos
     dos tipos sobre columnas válidas."""
     dates = {d.column for d in dated}
-    numeric = [m.column for m in measures if not m.derived]
+    # Fase 37: las medidas con pocos valores se agrupan por sus valores, no en cuartiles.
+    numeric = [m.column for m in measures if not m.derived and m.column not in set(levels)]
     excluded = {target.column} if target is not None and target.kind == "measure" else set()
     if target is not None:
         for formula in formulas:
@@ -1007,7 +1040,7 @@ def derived_variables(
             origin="rules",
             reason=f"Años desde «{column}» hasta la fecha más reciente del archivo, en tramos.",
         )
-    for column in [c for c in numeric if c not in excluded][:MAX_QUARTILES]:
+    for column in [c for c in numeric if c not in excluded][:limit]:
         found[QUARTILE_PREFIX + column] = DerivedVariable(
             name=QUARTILE_PREFIX + column,
             kind="quartile",

@@ -2387,10 +2387,10 @@ export interface components {
             relationships: components["schemas"]["Relationship"][];
             /**
              * Rules Version
-             * @default business-comprehension-v6
+             * @default business-comprehension-v7
              * @enum {string}
              */
-            rules_version: "business-comprehension-v1" | "business-comprehension-v2" | "business-comprehension-v3" | "business-comprehension-v4" | "business-comprehension-v5" | "business-comprehension-v6";
+            rules_version: "business-comprehension-v1" | "business-comprehension-v2" | "business-comprehension-v3" | "business-comprehension-v4" | "business-comprehension-v5" | "business-comprehension-v6" | "business-comprehension-v7";
             /** Scales */
             scales: components["schemas"]["ColumnScale"][];
             scope: components["schemas"]["ComprehensionScope"];
@@ -3336,7 +3336,7 @@ export interface components {
              * @default exploration.explore@1
              * @enum {string}
              */
-            operation: "exploration.explore@1" | "exploration.explore@2" | "exploration.explore@3" | "exploration.explore@4";
+            operation: "exploration.explore@1" | "exploration.explore@2" | "exploration.explore@3" | "exploration.explore@4" | "exploration.explore@5";
             /** Proposals */
             proposals: components["schemas"]["ExploreProposal"][];
             /** Results */
@@ -3348,7 +3348,7 @@ export interface components {
              * @default explore-v1
              * @enum {string}
              */
-            rules_version: "explore-v1" | "investigation-v2" | "investigation-v3" | "investigation-v4";
+            rules_version: "explore-v1" | "investigation-v2" | "investigation-v3" | "investigation-v4" | "investigation-v5";
             scope: components["schemas"]["ExplorationScope"];
             /** Stopped */
             stopped?: ("completed" | "max_nodes" | "max_seconds" | "paused" | "cancelled") | null;
@@ -3389,7 +3389,7 @@ export interface components {
             max_depth: number;
             /**
              * Max Nodes
-             * @default 20
+             * @default 30
              */
             max_nodes: number;
             /**
@@ -3690,7 +3690,7 @@ export interface components {
              * Source
              * @enum {string}
              */
-            source: "dataset-inspection-v1" | "dataset-inspection-v2" | "dataset-inspection-v3" | "automatic-quality-v1";
+            source: "dataset-inspection-v1" | "dataset-inspection-v2" | "dataset-inspection-v3" | "dataset-inspection-v4" | "automatic-quality-v1";
             /** Title */
             title: string;
         };
@@ -3952,10 +3952,10 @@ export interface components {
             profile_sha256: string;
             /**
              * Rules
-             * @default dataset-inspection-v3
+             * @default dataset-inspection-v4
              * @enum {string}
              */
-            rules: "dataset-inspection-v1" | "dataset-inspection-v2" | "dataset-inspection-v3";
+            rules: "dataset-inspection-v1" | "dataset-inspection-v2" | "dataset-inspection-v3" | "dataset-inspection-v4";
             /** Table Sha256 */
             table_sha256: string;
             /**

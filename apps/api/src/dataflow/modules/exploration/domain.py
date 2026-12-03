@@ -105,6 +105,13 @@ class Catalog:
             d.column for d in comprehension.dimensions if d.distinct == 2 and d.column in scales
         ]
         self.dated = [d.column for d in comprehension.dated_attributes]
+        # Fase 37 (`business-comprehension-v7`): una medida con pocos valores enteros (una escala
+        # de 1 a 5, un número de capacitaciones) también se agrupa por sus valores.
+        self.dimensions += [
+            d.column
+            for d in comprehension.dimensions
+            if d.groupable and scales.get(d.column) == "ratio" and d.column not in self.dimensions
+        ]
         # Fase 29 (`explore-v4`): el objetivo y las variables derivadas (que se agrupan como
         # cualquier dimensión).
         real = set(scales)
@@ -286,6 +293,8 @@ def validate(
             return None, "Falta el valor del filtro."
     elif raw.filter_value is not None:
         return None, "Un valor de filtro necesita su columna."
+    if {raw.measure, raw.measure_b} & set(dims):
+        return None, "Una medida no se agrupa por sí misma."
     columns = {raw.measure, raw.measure_b, *dims} - {None}
     for pair in catalog.excluded_pairs:
         if pair <= columns:
