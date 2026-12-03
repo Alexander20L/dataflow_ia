@@ -145,7 +145,7 @@ def test_a_rating_scale_is_tested_as_a_factor(
     run_all(db, objects)
     base = f"/api/v1/versions/{version}"
     understood = get(client, f"{base}/comprehension")["comprehension"]
-    assert understood["rules_version"] == "business-comprehension-v7"
+    assert understood["rules_version"] == "business-comprehension-v8"
     assert understood["target"]["column"] == "renuncio"
     levels = {d["column"]: d for d in understood["dimensions"]}
     assert levels["satisfaccion"]["groupable"] and levels["satisfaccion"]["distinct"] == 5
@@ -154,7 +154,7 @@ def test_a_rating_scale_is_tested_as_a_factor(
     assert "cuartil de satisfaccion" not in derived
     assert {"cuartil de edad", "cuartil de salario", "cuartil de horas_extra"} <= set(derived)
     explored = get(client, f"{base}/exploration")["exploration"]
-    assert explored["rules_version"] == "investigation-v5"
+    assert explored["rules_version"] == "investigation-v6"
     factor = next(
         n
         for n in explored["nodes"]

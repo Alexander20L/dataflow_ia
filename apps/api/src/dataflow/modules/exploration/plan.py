@@ -709,14 +709,23 @@ def lower(classification: Classification) -> Classification:
 
 
 def evaluate(
-    query: ExploreQuery, result: ExploreResult, total_rows: int
+    query: ExploreQuery, result: ExploreResult, total_rows: int, windows: bool = False
 ) -> tuple[Classification, list[Criterion], list[str]]:
-    """Clase, criterios y limitaciones de un resultado calculado."""
+    """Clase, criterios y limitaciones de un resultado calculado.
+
+    `windows` (Fase 38, `investigation-v6`): una comparación de periodos sólo usa por diseño los
+    registros de sus dos ventanas; los demás no faltan y no rebajan la calidad (antes, con más de
+    un año de datos, la comparación nunca podía quedar como relevante)."""
     classification, text = magnitude(query, result)
     criteria = [Criterion(name="magnitude", assessment=text)]
     limitations: list[str] = []
     considered = result.covered_rows
-    if query.filter_column:
+    if windows and query.kind == "period_change":
+        quality = (
+            f"Se consideraron los {considered} registros de las dos ventanas comparadas, de "
+            f"{total_rows} en total: el resto queda fuera de las ventanas por diseño."
+        )
+    elif query.filter_column:
         quality = (
             f"Se consideraron {considered} registros con {query.filter_column} = "
             f"{query.filter_value} y valor en las columnas usadas."

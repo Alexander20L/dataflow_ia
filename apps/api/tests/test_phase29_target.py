@@ -249,14 +249,14 @@ def test_the_analysis_explains_the_target(
     run_all(db, objects)
     base = f"/api/v1/versions/{version}"
     understood = get(client, f"{base}/comprehension")["comprehension"]
-    assert understood["rules_version"] == "business-comprehension-v7"
+    assert understood["rules_version"] == "business-comprehension-v8"
     assert understood["target"]["column"] == "activo" and understood["target"]["origin"] == "rules"
     assert "activo" in understood["target_candidates"]
     names = [d["name"] for d in understood["derived"]]
     assert "antigüedad de fecha_ingreso" in names and "cuartil de salario" in names
     explored = get(client, f"{base}/exploration")["exploration"]
-    assert explored["rules_version"] == "investigation-v5"
-    assert explored["operation"] == "exploration.explore@5"
+    assert explored["rules_version"] == "investigation-v6"
+    assert explored["operation"] == "exploration.explore@6"
     results = {r["key"]: r for r in explored["results"]}
     tenure = node_for(explored, "factor", ["antigüedad de fecha_ingreso"])
     assert tenure["classification"] == "relevant"

@@ -79,8 +79,12 @@ class Investigator:
         execution_id: UUID,
         ai_calls: int = 0,
         cost: Decimal = Decimal(0),
+        version: int = 5,
     ) -> None:
         self.catalog, self.compute, self.total_rows = catalog, compute, total_rows
+        # Fase 38 (`investigation-v6`): la comparación de periodos se juzga por sus ventanas y una
+        # propuesta rechazada sin calcular no impide la misma pregunta más adelante.
+        self.version = version
         self.limits, self.clock, self.control, self.judge = limits, clock, control, judge
         self.execution_id = execution_id
         self.ai_calls, self.cost = ai_calls, cost
@@ -198,7 +202,9 @@ class Investigator:
                     "decision_reason": "Sin resultado que evaluar: " + computed,
                 }
             )
-        classification, criteria, limitations = evaluate(query, computed, self.total_rows)
+        classification, criteria, limitations = evaluate(
+            query, computed, self.total_rows, windows=self.version >= 6
+        )
         results[computed.key] = computed
         return item.model_copy(
             update={
@@ -304,7 +310,11 @@ class Investigator:
     ) -> bool:
         """Decide profundizar o terminar en cada resultado del nivel y crea sus hijos. Devuelve
         si se dejó alguna pregunta secundaria por el límite de investigaciones."""
-        done = {n.key for n in state.values() if n.key}
+        # Fase 38: una propuesta que se validó pero no se calculó (dependía de otra rechazada) no
+        # cuenta como explorada; antes bloqueaba la comprobación de un factor relevante.
+        done = {
+            n.key for n in state.values() if n.key and (self.version < 6 or n.status != "rejected")
+        }
         limited = False
         for item in sorted(
             (n for n in state.values() if n.depth == depth and n.decision is None),
