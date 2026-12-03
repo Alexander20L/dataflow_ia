@@ -61,6 +61,10 @@ OPERATION_V4 = "exploration.explore@4"
 # cuando las reglas no le dan la razón.
 RULES_V5 = "investigation-v5"
 OPERATION_V5 = "exploration.explore@5"
+# Fase 38 (ADR-057): una comparación de periodos no se rebaja por los registros que quedan fuera de
+# sus dos ventanas (hallado con el banco de aciertos del analista).
+RULES_V6 = "investigation-v6"
+OPERATION_V6 = "exploration.explore@6"
 MAX_GROUPS = 500  # filas de resultado que se guardan
 AI_ROWS = 100  # filas de cada resultado que ve la IA
 
@@ -259,7 +263,12 @@ class InvestigationConsumption(ExplorationModel):
 
 class Exploration(ExplorationModel):
     rules_version: Literal[
-        "explore-v1", "investigation-v2", "investigation-v3", "investigation-v4", "investigation-v5"
+        "explore-v1",
+        "investigation-v2",
+        "investigation-v3",
+        "investigation-v4",
+        "investigation-v5",
+        "investigation-v6",
     ] = "explore-v1"
     operation: Literal[
         "exploration.explore@1",
@@ -267,6 +276,7 @@ class Exploration(ExplorationModel):
         "exploration.explore@3",
         "exploration.explore@4",
         "exploration.explore@5",
+        "exploration.explore@6",
     ] = "exploration.explore@1"
     scope: ExplorationScope
     limits: ExplorationLimits

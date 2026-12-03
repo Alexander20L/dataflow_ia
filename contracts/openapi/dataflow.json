@@ -2722,7 +2722,7 @@
             "type": "array"
           },
           "rules_version": {
-            "default": "business-comprehension-v7",
+            "default": "business-comprehension-v8",
             "enum": [
               "business-comprehension-v1",
               "business-comprehension-v2",
@@ -2730,7 +2730,8 @@
               "business-comprehension-v4",
               "business-comprehension-v5",
               "business-comprehension-v6",
-              "business-comprehension-v7"
+              "business-comprehension-v7",
+              "business-comprehension-v8"
             ],
             "title": "Rules Version",
             "type": "string"
@@ -5393,7 +5394,8 @@
               "exploration.explore@2",
               "exploration.explore@3",
               "exploration.explore@4",
-              "exploration.explore@5"
+              "exploration.explore@5",
+              "exploration.explore@6"
             ],
             "title": "Operation",
             "type": "string"
@@ -5431,7 +5433,8 @@
               "investigation-v2",
               "investigation-v3",
               "investigation-v4",
-              "investigation-v5"
+              "investigation-v5",
+              "investigation-v6"
             ],
             "title": "Rules Version",
             "type": "string"
@@ -14173,7 +14176,7 @@
   "info": {
     "description": "DataFlow AI: análisis automático de archivos propios (sin intervención manual).",
     "title": "DataFlow AI API",
-    "version": "0.46.0"
+    "version": "0.47.0"
   },
   "openapi": "3.1.0",
   "paths": {
