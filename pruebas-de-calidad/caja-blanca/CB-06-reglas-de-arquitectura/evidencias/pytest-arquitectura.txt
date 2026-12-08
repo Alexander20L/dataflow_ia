@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- D:\dataflow_ia\pruebas-de-calidad\.venv\Scripts\python.exe
+hypothesis profile 'default'
+rootdir: D:\dataflow_ia\apps\api
+configfile: pyproject.toml
+plugins: anyio-4.15.1, hypothesis-6.140.2, platformdirs-4.14.9
+collecting ... collected 17 items
+
+apps\api\tests\test_architecture.py::test_domain_and_application_do_not_import_infrastructure PASSED [  5%]
+apps\api\tests\test_architecture.py::test_cross_module_imports_use_public_contracts PASSED [ 11%]
+apps\api\tests\test_architecture.py::test_business_module_dependencies_are_acyclic PASSED [ 17%]
+apps\api\tests\test_architecture.py::test_executions_depends_only_on_ports_not_on_operation_modules PASSED [ 23%]
+apps\api\tests\test_architecture.py::test_planning_does_not_import_operation_implementations PASSED [ 29%]
+apps\api\tests\test_architecture.py::test_cleaning_compute_path_has_no_database_access PASSED [ 35%]
+apps\api\tests\test_architecture.py::test_analytics_compute_path_has_no_database_access PASSED [ 41%]
+apps\api\tests\test_architecture.py::test_dashboards_depend_only_on_their_ports PASSED [ 47%]
+apps\api\tests\test_architecture.py::test_retired_policy_pipeline_does_not_come_back PASSED [ 52%]
+apps\api\tests\test_architecture.py::test_context_detection_is_pure PASSED [ 58%]
+apps\api\tests\test_architecture.py::test_copilot_depends_only_on_its_ports_and_the_ai_port PASSED [ 64%]
+apps\api\tests\test_architecture.py::test_ai_provider_sdk_lives_only_in_its_adapter PASSED [ 70%]
+apps\api\tests\test_architecture.py::test_dashboards_and_reports_only_keep_their_tables PASSED [ 76%]
+apps\api\tests\test_architecture.py::test_source_readers_run_only_in_the_isolated_ingestion_process PASSED [ 82%]
+apps\api\tests\test_architecture.py::test_the_destination_rule_only_uses_the_standard_library PASSED [ 88%]
+apps\api\tests\test_architecture.py::test_delivery_only_reorders_published_results PASSED [ 94%]
+apps\api\tests\test_architecture.py::test_inspection_diagnoses_without_ai_or_database_in_its_engine PASSED [100%]
+
+- generated xml file: D:\dataflow_ia\pruebas-de-calidad\caja-blanca\CB-06-reglas-de-arquitectura\evidencias\junit-arquitectura.xml -
+============================= 17 passed in 4.09s ==============================
+exit=0

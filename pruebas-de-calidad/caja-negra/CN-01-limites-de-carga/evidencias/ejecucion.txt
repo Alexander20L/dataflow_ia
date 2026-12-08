@@ -1,0 +1,16 @@
+T1  archivo vacío (0 bytes)                                 http=422 rechazada  EMPTY_FILE               PASA
+T2  CSV mínimo (2 filas)                                    http=202 succeeded                           PASA
+T3  exactamente 50 MiB (52 428 800 bytes)                   http=202 succeeded                           PASA
+T4  50 MiB + 1 byte                                         http=413 rechazada  BODY_TOO_LARGE           PASA
+F1  sólo la cabecera (0 filas)                              http=202 failed     CSV_NO_ROWS              PASA
+F2  1 000 000 de filas                                      http=202 succeeded                           PASA
+F3  1 000 001 filas                                         http=202 failed     CSV_ROW_LIMIT            PASA
+C1  128 columnas                                            http=202 succeeded                           PASA
+C2  129 columnas                                            http=202 failed     CSV_HEADERS              PASA
+L1  campo de 10 000 caracteres                              http=202 succeeded                           PASA
+L2  campo de 10 001 caracteres                              http=202 failed     CSV_MALFORMED            PASA
+X1  encabezados duplicados                                  http=202 failed     CSV_DUPLICATE_HEADERS    PASA
+X2  comillas sin cerrar                                     http=202 failed     CSV_MALFORMED            PASA
+X3  filas con distinto número de campos                     http=202 failed     CSV_SHAPE                PASA
+X4  codificación UTF-16 (sólo se admiten UTF-8 y Windows-1252) http=202 failed     CSV_BINARY               PASA
+exit=0; duracion_s=178

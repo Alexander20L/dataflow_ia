@@ -1,0 +1,67 @@
+{
+  "prueba": "CN-06",
+  "recorrido_completo_10k_s": 10.3,
+  "peor_p95_1_cliente_ms": 93.2,
+  "peor_p95_10_clientes_ms": 333.1,
+  "aceptar_50mib_s": 1.24,
+  "lectura_por_tamano": [
+    {
+      "filas": 1000,
+      "mib": 0.03,
+      "estado": "succeeded",
+      "segundos": 4.27,
+      "us_por_fila": 4267.16
+    },
+    {
+      "filas": 10000,
+      "mib": 0.32,
+      "estado": "succeeded",
+      "segundos": 5.29,
+      "us_por_fila": 528.57
+    },
+    {
+      "filas": 100000,
+      "mib": 3.32,
+      "estado": "succeeded",
+      "segundos": 13.65,
+      "us_por_fila": 136.51
+    },
+    {
+      "filas": 1000000,
+      "mib": 34.17,
+      "estado": "succeeded",
+      "segundos": 106.38,
+      "us_por_fila": 106.38
+    }
+  ],
+  "etapas_10k": [
+    {
+      "etapa": "analysis",
+      "estado": "done",
+      "segundos": 5.55
+    },
+    {
+      "etapa": "comprehension",
+      "estado": "done",
+      "segundos": 1.25
+    },
+    {
+      "etapa": "exploration",
+      "estado": "done",
+      "segundos": 0.59
+    },
+    {
+      "etapa": "dashboard",
+      "estado": "done",
+      "segundos": 0.51
+    },
+    {
+      "etapa": "report",
+      "estado": "done",
+      "segundos": 0.27
+    }
+  ],
+  "requisitos": 5,
+  "requisitos_que_pasan": 5,
+  "veredicto": "PASA"
+}

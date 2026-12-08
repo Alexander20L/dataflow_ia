@@ -1,0 +1,229 @@
+codigo,modulo,lugares,verificado_por_una_prueba,ejercitado_en_la_bateria,observado_en_caja_negra,archivos
+ACCOUNT_UNAVAILABLE,identity,2,no,no,sí,modules/identity/application.py:117; modules/identity/infrastructure.py:116
+AI_BUDGET_EXCEEDED,copilot,2,sí,sí,no,modules/copilot/application.py:63; modules/copilot/application.py:73
+AI_INVALID_OUTPUT,integrations,4,no,no,no,integrations/ai/anthropic_provider.py:118; integrations/ai/anthropic_provider.py:135; integrations/ai/anthropic_provider.py:144; integrations/ai/fake.py:65
+AI_PROVIDER_ERROR,integrations,1,no,no,no,integrations/ai/anthropic_provider.py:114
+AI_RATE_LIMITED,integrations,1,no,no,no,integrations/ai/anthropic_provider.py:100
+AI_REFUSED,integrations,1,no,no,no,integrations/ai/anthropic_provider.py:131
+AI_TIMEOUT,integrations,1,no,no,no,integrations/ai/anthropic_provider.py:96
+AI_UNAVAILABLE,integrations,3,sí,no,no,integrations/ai/anthropic_provider.py:106; integrations/ai/anthropic_provider.py:110; integrations/ai/fake.py:59
+ANNOTATION_INVALID,inspection,5,sí,sí,no,modules/inspection/domain.py:626; modules/inspection/domain.py:632; modules/inspection/domain.py:638; modules/inspection/domain.py:644; modules/inspection/domain.py:650
+APPLY_IN_PROGRESS,cleaning,1,no,no,no,modules/cleaning/application.py:255
+APPROVAL_ALREADY_APPLIED,cleaning,1,sí,sí,no,modules/cleaning/application.py:261
+APPROVAL_NOT_FOUND,cleaning,1,no,sí,no,modules/cleaning/repository.py:88
+APPROVAL_REQUIRED,cleaning,3,sí,sí,no,modules/cleaning/domain.py:45; modules/executions/application.py:234; modules/planning/application.py:241
+APPROVAL_REVOKED,cleaning,2,sí,sí,no,modules/cleaning/application.py:288; modules/cleaning/domain.py:49
+APPROVAL_SCOPE_MISMATCH,cleaning,1,sí,sí,no,modules/cleaning/application.py:211
+ARTIFACT_NOT_FOUND,executions,1,no,sí,no,modules/executions/infrastructure.py:497
+AUTOMATIC_ANALYSIS_NOT_AVAILABLE,ingestion,1,no,no,no,modules/ingestion/application.py:1382
+BASELINE_ALREADY_PUBLISHED,datasets,1,no,no,no,modules/datasets/infrastructure.py:258
+CLEANING_PLAN_REQUIRED,cleaning,1,sí,sí,no,modules/cleaning/application.py:77
+COLUMN_TYPE_MISMATCH,analytics,6,sí,sí,no,modules/analytics/engine.py:202; modules/analytics/engine.py:305; modules/cleaning/infrastructure.py:51; modules/planning/domain.py:299; modules/planning/domain.py:317; modules/planning/domain.py:436
+COMPREHENSION_NOT_AVAILABLE,bootstrap,1,no,no,no,bootstrap/comprehension_job.py:980
+COMPREHENSION_NOT_READY,bootstrap,3,no,no,no,bootstrap/comprehension_job.py:1035; bootstrap/comprehension_job.py:1065; bootstrap/comprehension_job.py:1105
+CONNECTOR_INVALID,bootstrap,1,sí,sí,no,bootstrap/connector.py:73
+CONNECTOR_TOO_LARGE,bootstrap,1,no,sí,no,bootstrap/connector.py:69
+CONNECTOR_UNAUTHORIZED,bootstrap,1,sí,sí,no,bootstrap/connector.py:66
+CONVERSION_FAILED,cleaning,1,sí,sí,no,modules/cleaning/infrastructure.py:134
+COPILOT_UNAVAILABLE,copilot,1,no,sí,no,modules/copilot/application.py:58
+CSRF_INVALID,bootstrap,1,sí,sí,sí,bootstrap/dependencies.py:71
+CSV_BINARY,ingestion,1,sí,no,sí,modules/ingestion/processor.py:94
+CSV_CONTENT_TYPE,ingestion,1,no,no,no,modules/ingestion/presentation.py:140
+CSV_DUPLICATE_HEADERS,ingestion,1,sí,no,sí,modules/ingestion/processor.py:121
+CSV_ENCODING,ingestion,1,sí,no,sí,modules/ingestion/processor.py:88
+CSV_HEADERS,ingestion,1,no,no,sí,modules/ingestion/processor.py:115
+CSV_MALFORMED,ingestion,1,sí,no,sí,modules/ingestion/processor.py:142
+CSV_NO_ROWS,ingestion,1,sí,no,sí,modules/ingestion/processor.py:148
+CSV_REQUIRED,ingestion,1,no,sí,no,modules/ingestion/application.py:387
+CSV_ROW_LIMIT,ingestion,1,no,sí,sí,modules/ingestion/processor.py:135
+CSV_SEPARATOR,ingestion,2,no,no,no,modules/ingestion/application.py:392; modules/ingestion/processor.py:105
+CSV_SHAPE,ingestion,1,sí,no,sí,modules/ingestion/processor.py:129
+DASHBOARD_FILTER_INVALID,bootstrap,1,sí,sí,no,bootstrap/dashboard_job.py:620
+DASHBOARD_LAYOUT_INVALID,bootstrap,1,sí,sí,no,bootstrap/dashboard_job.py:693
+DASHBOARD_NOT_AVAILABLE,bootstrap,1,no,sí,no,bootstrap/dashboard_job.py:513
+DASHBOARD_NOT_READY,bootstrap,2,no,no,no,bootstrap/dashboard_job.py:591; bootstrap/dashboard_job.py:706
+DASHBOARD_REVISION_CONFLICT,curation,2,sí,sí,no,modules/curation/infrastructure.py:156; modules/curation/infrastructure.py:184
+DASHBOARD_V2_REQUIRED,bootstrap,2,no,no,no,bootstrap/dashboard_job.py:596; bootstrap/dashboard_job.py:615
+DATABASE_CONNECTOR_UNAVAILABLE,bootstrap,1,sí,sí,no,bootstrap/connector_client.py:35
+DATABASE_COPY_UNAVAILABLE,ingestion,1,no,no,no,modules/ingestion/application.py:568
+DATABASE_RATE_LIMITED,ingestion,1,sí,sí,no,modules/ingestion/application.py:735
+DATABASE_TLS_UNVERIFIED,integrations,1,sí,sí,no,integrations/sources/postgresql_reader.py:254
+DATABASE_TOO_LARGE,integrations,2,sí,sí,no,integrations/sources/postgresql_reader.py:96; integrations/sources/sqlserver_reader.py:141
+DATABASE_UNAVAILABLE,bootstrap,1,no,no,no,bootstrap/app.py:145
+DERIVED_HAS_NO_ORIGINAL,ingestion,1,sí,sí,no,modules/ingestion/application.py:1459
+EFFECT_INVALID,cleaning,6,no,sí,no,modules/cleaning/domain.py:28; modules/cleaning/infrastructure.py:313; modules/cleaning/infrastructure.py:316; modules/cleaning/processor.py:33; modules/cleaning/steps.py:258; modules/cleaning/steps.py:416
+EMAIL_ALREADY_VERIFIED,identity,1,sí,sí,no,modules/identity/application.py:240
+EMAIL_CODE_EXPIRED,identity,1,sí,sí,sí,modules/identity/application.py:292
+EMAIL_CODE_INVALID,identity,1,sí,sí,sí,modules/identity/application.py:299
+EMAIL_NOT_VERIFIED,bootstrap,1,sí,sí,sí,bootstrap/dependencies.py:84
+EMAIL_RESEND_TOO_SOON,identity,1,sí,sí,sí,modules/identity/application.py:249
+EMAIL_UNAVAILABLE,identity,3,sí,sí,no,modules/identity/application.py:167; modules/identity/application.py:256; modules/identity/application.py:264
+EMPTY_FILE,ingestion,1,no,sí,sí,modules/ingestion/application.py:1203
+EMPTY_PLAN,executions,1,sí,no,no,modules/executions/domain.py:89
+ENVIRONMENT_UNAVAILABLE,bootstrap,1,no,no,no,bootstrap/provenance.py:23
+EVIDENCE_NOT_FOUND,bootstrap,4,sí,sí,no,bootstrap/investigation_job.py:467; bootstrap/overview_audit.py:325; modules/analytics/application.py:245; modules/ingestion/application.py:1400
+EXECUTION_FINISHED,executions,1,no,no,no,modules/executions/infrastructure.py:553
+EXECUTION_NOT_FOUND,bootstrap,3,no,sí,no,bootstrap/exploration_job.py:943; modules/executions/infrastructure.py:441; modules/executions/infrastructure.py:551
+EXPLORATION_NOT_AVAILABLE,bootstrap,1,no,sí,no,bootstrap/exploration_job.py:916
+FILE_TOO_LARGE,ingestion,3,no,sí,no,modules/ingestion/application.py:1205; modules/ingestion/presentation.py:149; modules/ingestion/presentation.py:203
+FINDING_NOT_FOUND,bootstrap,2,sí,sí,no,bootstrap/dashboard_job.py:713; bootstrap/delivery_job.py:993
+IDEMPOTENCY_CONFLICT,analytics,5,sí,sí,no,modules/analytics/infrastructure.py:125; modules/executions/infrastructure.py:214; modules/planning/application.py:117; modules/quality/infrastructure.py:132; modules/understanding/semantic_repository.py:139
+IMPORT_BINDING_NOT_FOUND,datasets,1,no,no,no,modules/datasets/infrastructure.py:239
+INPUT_KIND_MISMATCH,analytics,4,sí,no,no,modules/analytics/steps.py:104; modules/analytics/steps.py:196; modules/cleaning/steps.py:73; modules/ingestion/executor.py:128
+INPUT_MISMATCH,bootstrap,31,sí,sí,no,bootstrap/comprehension_job.py:419; bootstrap/comprehension_job.py:648; bootstrap/dashboard_job.py:223; bootstrap/dashboard_job.py:299; bootstrap/delivery_job.py:230; bootstrap/delivery_job.py:327; bootstrap/delivery_job.py:336; bootstrap/delivery_job.py:532; bootstrap/delivery_job.py:577; bootstrap/exploration_job.py:321; bootstrap/exploration_job.py:349; bootstrap/exploration_job.py:574; bootstrap/exploration_job.py:624; bootstrap/inspection_job.py:196; bootstrap/inspection_job.py:256; bootstrap/investigation_job.py:186; bootstrap/investigation_job.py:309; bootstrap/investigation_job.py:317; bootstrap/overview_audit.py:162; bootstrap/overview_audit.py:166; bootstrap/overview_audit.py:190; bootstrap/overview_audit.py:195; modules/analytics/application.py:109; modules/executions/domain.py:58; modules/ingestion/application.py:1625; modules/ingestion/executor.py:61; modules/ingestion/executor.py:95; modules/planning/application.py:125; modules/planning/application.py:277; modules/quality/application.py:102; modules/quality/infrastructure.py:122
+INSPECTION_NOT_READY,bootstrap,1,no,no,no,bootstrap/inspection_job.py:420
+INTEGRITY_ERROR,bootstrap,13,no,sí,no,bootstrap/comprehension_job.py:995; bootstrap/dashboard_job.py:537; bootstrap/exploration_job.py:934; bootstrap/inspection_job.py:344; bootstrap/investigation_job.py:448; bootstrap/overview_audit.py:312; modules/analytics/application.py:230; modules/datasets/objects.py:56; modules/datasets/objects.py:64; modules/ingestion/application.py:1366; modules/ingestion/application.py:1389; modules/ingestion/executor.py:224; modules/ingestion/executor.py:272
+INVALID_CREDENTIALS,identity,1,sí,sí,sí,modules/identity/application.py:131
+INVALID_FILTER_VALUE,analytics,1,sí,sí,no,modules/analytics/domain.py:41
+INVALID_OBJECT_KEY,datasets,2,no,no,no,modules/datasets/objects.py:20; modules/datasets/objects.py:23
+INVALID_PARAMETERS,cleaning,1,sí,no,no,modules/cleaning/steps.py:66
+INVALID_PLAN,cleaning,1,no,no,no,modules/cleaning/steps.py:406
+INVALID_PROJECT,projects,1,no,no,no,modules/projects/domain.py:25
+INVALID_REVISION,projects,1,no,no,no,modules/projects/domain.py:27
+INVALID_STEP_REFERENCE,executions,3,sí,no,no,modules/executions/application.py:353; modules/executions/domain.py:73; modules/executions/domain.py:77
+INVESTIGATION_FINISHED,bootstrap,1,sí,sí,no,bootstrap/exploration_job.py:1020
+INVESTIGATION_NOT_AVAILABLE,bootstrap,1,sí,sí,no,bootstrap/investigation_job.py:427
+INVESTIGATION_NOT_RESUMABLE,bootstrap,1,sí,sí,no,bootstrap/exploration_job.py:1037
+INVESTIGATION_RUNNING,bootstrap,1,sí,sí,no,bootstrap/exploration_job.py:1028
+ISSUE_NOT_FOUND,ingestion,1,no,no,no,modules/ingestion/application.py:1428
+LEGACY_ARTIFACT_INVALID,bootstrap,1,no,no,no,bootstrap/cutover.py:182
+LEGACY_ARTIFACT_KIND,bootstrap,1,no,no,no,bootstrap/cutover.py:218
+LEGACY_DIAGNOSTIC_MISMATCH,bootstrap,1,no,no,no,bootstrap/cutover.py:212
+LEGACY_INCONSISTENT,bootstrap,1,no,no,no,bootstrap/cutover.py:74
+LEGACY_JOBS_ACTIVE,bootstrap,1,no,sí,no,bootstrap/cutover.py:58
+LEGACY_OUTPUTS_MISSING,bootstrap,1,no,no,no,bootstrap/cutover.py:268
+LEGACY_SCOPE_MISMATCH,bootstrap,1,no,no,no,bootstrap/cutover.py:90
+LEGACY_TABLE_MISMATCH,bootstrap,1,no,no,no,bootstrap/cutover.py:199
+MEANING_INVALID,bootstrap,2,sí,sí,no,bootstrap/comprehension_job.py:1071; bootstrap/comprehension_job.py:1073
+METRIC_ANCHOR_MISMATCH,analytics,1,sí,sí,no,modules/analytics/application.py:139
+METRIC_CONFLICT,analytics,3,sí,sí,no,modules/analytics/application.py:134; modules/analytics/application.py:145; modules/analytics/infrastructure.py:138
+METRIC_INVALID,analytics,1,sí,sí,no,modules/analytics/application.py:114
+METRIC_NOT_FOUND,analytics,2,no,sí,no,modules/analytics/infrastructure.py:110; modules/analytics/infrastructure.py:195
+METRIC_REFERENCE_MISMATCH,analytics,3,sí,sí,no,modules/analytics/steps.py:77; modules/planning/domain.py:268; modules/planning/domain.py:290
+METRIC_UNSUPPORTED,analytics,2,sí,sí,no,modules/analytics/engine.py:249; modules/planning/domain.py:275
+MIGRATION_CONFLICT,bootstrap,4,no,no,no,bootstrap/cutover.py:106; bootstrap/cutover.py:141; bootstrap/cutover.py:235; bootstrap/cutover.py:281
+MIGRATION_MANIFEST_MISMATCH,bootstrap,1,no,no,no,bootstrap/cutover.py:324
+MIGRATION_REQUIRED,platform,1,no,no,no,platform/runtime.py:22
+NOT_BASELINE_IMPORT,ingestion,1,no,no,no,modules/ingestion/application.py:1488
+NOT_FOUND,ingestion,2,no,sí,no,modules/ingestion/application.py:602; modules/ingestion/application.py:610
+NULL_KEY_REJECTED,cleaning,1,sí,sí,no,modules/cleaning/infrastructure.py:194
+OBJECT_CONFLICT,datasets,1,no,sí,no,modules/datasets/objects.py:40
+OBJECT_METADATA_CONFLICT,datasets,1,no,no,no,modules/datasets/infrastructure.py:115
+OBJECT_NOT_FOUND,datasets,1,no,no,no,modules/datasets/infrastructure.py:134
+OUTPUT_MANIFEST_INVALID,bootstrap,10,no,no,no,bootstrap/comprehension_job.py:926; bootstrap/dashboard_job.py:413; bootstrap/delivery_job.py:694; bootstrap/exploration_job.py:861; bootstrap/investigation_job.py:379; bootstrap/overview_audit.py:250; bootstrap/services.py:302; modules/analytics/steps.py:288; modules/executions/application.py:248; modules/executions/application.py:379
+PDF_CONTENT_TYPE,ingestion,1,no,no,no,modules/ingestion/presentation.py:299
+PDF_ENCRYPTED,integrations,1,no,no,no,integrations/sources/pdf_reader.py:61
+PDF_LIMIT,integrations,1,no,no,no,integrations/sources/pdf_reader.py:163
+PDF_MALFORMED,integrations,2,sí,sí,no,integrations/sources/pdf_reader.py:63; modules/ingestion/application.py:508
+PDF_NO_TABLES,integrations,1,sí,sí,no,integrations/sources/pdf_reader.py:139
+PDF_NO_TEXT,integrations,1,sí,sí,no,integrations/sources/pdf_reader.py:124
+PDF_PAGE_LIMIT,integrations,1,no,no,no,integrations/sources/pdf_reader.py:66
+PDF_REQUIRED,ingestion,1,no,no,no,modules/ingestion/application.py:505
+PDF_SHAPE,integrations,1,no,no,no,integrations/sources/pdf_reader.py:166
+PDF_TABLE_NOT_FOUND,integrations,1,no,no,no,integrations/sources/pdf_reader.py:161
+PDF_UNAVAILABLE,ingestion,1,no,no,no,modules/ingestion/application.py:510
+PLAN_HASH_MISMATCH,executions,4,no,no,no,modules/executions/application.py:121; modules/executions/application.py:138; modules/executions/application.py:58; modules/executions/application.py:88
+PLAN_INCOMPLETE,cleaning,2,sí,sí,no,modules/cleaning/application.py:101; modules/planning/application.py:234
+PLAN_NOT_CANONICAL,planning,2,sí,sí,no,modules/planning/application.py:322; modules/planning/application.py:439
+PLAN_NOT_FOUND,executions,2,no,sí,no,modules/executions/infrastructure.py:350; modules/executions/infrastructure.py:362
+PLAN_REVISION_CONFLICT,planning,1,sí,sí,no,modules/planning/application.py:143
+PLAN_TABLE_REQUIRED,bootstrap,3,no,no,no,bootstrap/analytics_access.py:29; bootstrap/planning_access.py:43; bootstrap/quality_access.py:27
+POSTGRESQL_CONNECTION,integrations,1,sí,no,no,integrations/sources/postgresql_reader.py:259
+POSTGRESQL_NO_TABLES,integrations,1,no,no,no,integrations/sources/postgresql_reader.py:205
+POSTGRESQL_READ,integrations,1,no,no,no,integrations/sources/postgresql_reader.py:291
+POSTGRESQL_UNAVAILABLE,ingestion,1,no,no,no,modules/ingestion/application.py:680
+PREVIEW_EFFECT_MISMATCH,cleaning,1,sí,sí,no,modules/cleaning/domain.py:33
+PREVIEW_NOT_FOUND,cleaning,1,no,no,no,modules/cleaning/application.py:126
+PREVIEW_NOT_READY,cleaning,2,sí,sí,no,modules/cleaning/application.py:132; modules/cleaning/application.py:206
+PROCESSING_ERROR,analytics,4,no,no,no,modules/analytics/steps.py:111; modules/ingestion/executor.py:360; modules/ingestion/processor.py:879; platform/isolation.py:92
+PROCESSING_TIMEOUT,executions,2,sí,sí,no,modules/executions/application.py:327; platform/isolation.py:82
+PROFILE_NOT_AVAILABLE,ingestion,1,no,sí,no,modules/ingestion/application.py:1687
+PROJECT_ARCHIVED,projects,2,sí,sí,no,modules/projects/domain.py:31; modules/projects/public.py:26
+PROJECT_NOT_FOUND,projects,2,no,sí,sí,modules/projects/application.py:39; modules/projects/public.py:24
+QUALITY_RULESET_CONFLICT,quality,2,sí,sí,no,modules/quality/application.py:123; modules/quality/infrastructure.py:145
+QUALITY_RULESET_INVALID,quality,1,sí,sí,no,modules/quality/application.py:107
+QUALITY_RULESET_MISMATCH,ingestion,3,sí,no,no,modules/ingestion/executor.py:348; modules/planning/domain.py:418; modules/planning/domain.py:429
+QUALITY_RULESET_NOT_FOUND,quality,2,no,sí,no,modules/quality/infrastructure.py:199; modules/quality/infrastructure.py:207
+QUEUE_LIMIT,executions,1,sí,sí,no,modules/executions/application.py:158
+RATE_LIMITED,identity,3,no,sí,no,modules/identity/application.py:113; modules/identity/application.py:171; modules/identity/application.py:203
+REGISTRATION_DISABLED,identity,1,no,no,no,modules/identity/presentation.py:93
+RELATED_CONTENT_TYPE,ingestion,1,no,no,no,modules/ingestion/presentation.py:459
+RELATED_DUPLICATE_NAMES,ingestion,1,sí,sí,no,modules/ingestion/application.py:953
+RELATED_FILE_INVALID,ingestion,1,no,no,no,modules/ingestion/application.py:960
+RELATED_FORMAT,ingestion,1,sí,sí,no,modules/ingestion/application.py:949
+RELATED_INVALID,ingestion,1,sí,sí,no,modules/ingestion/presentation.py:475
+RELATED_JOINED_TOO_LARGE,ingestion,1,no,no,no,modules/ingestion/application.py:1067
+RELATED_TOO_LARGE,ingestion,2,no,no,no,modules/ingestion/application.py:967; modules/ingestion/presentation.py:468
+RELATED_UNAVAILABLE,ingestion,1,no,no,no,modules/ingestion/application.py:974
+RELATIONSHIP_NOT_FOUND,bootstrap,1,no,sí,no,bootstrap/comprehension_job.py:1039
+REPORT_GENERATING,bootstrap,1,no,no,no,bootstrap/delivery_job.py:1010
+REPORT_NOT_AVAILABLE,bootstrap,2,no,no,no,bootstrap/delivery_job.py:778; bootstrap/delivery_job.py:865
+REPORT_NOT_FOUND,bootstrap,1,no,no,no,bootstrap/delivery_job.py:876
+REPORT_NOT_READY,bootstrap,1,sí,sí,no,bootstrap/delivery_job.py:846
+REPORT_UP_TO_DATE,bootstrap,1,sí,sí,no,bootstrap/delivery_job.py:1014
+REPORT_V2_REQUIRED,bootstrap,2,no,no,no,bootstrap/delivery_job.py:942; bootstrap/delivery_job.py:953
+RESERVED_COLUMN,cleaning,1,no,sí,no,modules/cleaning/infrastructure.py:33
+RESET_CODE_INVALID,identity,3,sí,sí,sí,modules/identity/application.py:207; modules/identity/application.py:217; modules/identity/application.py:222
+RESULT_NOT_READY,analytics,4,sí,sí,no,modules/analytics/application.py:197; modules/ingestion/application.py:1563; modules/ingestion/application.py:1677; modules/quality/application.py:175
+RESULT_PRECISION_EXCEEDED,analytics,1,sí,sí,no,modules/analytics/engine.py:143
+RESULT_TOO_LARGE,analytics,2,sí,sí,no,modules/analytics/engine.py:454; modules/analytics/engine.py:920
+REVISION_CONFLICT,projects,2,no,sí,no,modules/projects/domain.py:33; modules/projects/infrastructure.py:101
+SCHEMA_MISMATCH,analytics,3,sí,sí,no,modules/analytics/engine.py:177; modules/cleaning/infrastructure.py:219; platform/tabular.py:86
+SCHEMA_NOT_EXPANDED,bootstrap,1,no,no,no,bootstrap/cutover.py:48
+SEMANTICS_UNAVAILABLE,ingestion,2,no,no,no,modules/ingestion/application.py:1632; modules/ingestion/executor.py:100
+SEMANTIC_COLUMNS_MISMATCH,understanding,1,no,sí,no,modules/understanding/domain.py:148
+SEMANTIC_CURRENCY_INVALID,understanding,1,no,sí,no,modules/understanding/domain.py:177
+SEMANTIC_FORMAT_INVALID,understanding,1,no,sí,no,modules/understanding/domain.py:192
+SEMANTIC_GRAIN_REQUIRED,understanding,1,no,sí,no,modules/understanding/domain.py:164
+SEMANTIC_HASH_MISMATCH,understanding,1,no,no,no,modules/understanding/application.py:40
+SEMANTIC_INPUT_MISMATCH,understanding,3,no,sí,no,modules/understanding/application.py:150; modules/understanding/application.py:240; modules/understanding/application.py:44
+SEMANTIC_KEY_INVALID,bootstrap,2,no,sí,no,bootstrap/semantic_access.py:107; modules/understanding/domain.py:156
+SEMANTIC_KEY_REQUIRED,understanding,1,no,sí,no,modules/understanding/domain.py:160
+SEMANTIC_NULL_POLICY_INVALID,understanding,1,no,sí,no,modules/understanding/domain.py:198
+SEMANTIC_PROFILE_MISMATCH,bootstrap,1,no,no,no,bootstrap/semantic_access.py:77
+SEMANTIC_REFERENCE_MISMATCH,understanding,1,sí,sí,no,modules/understanding/application.py:234
+SEMANTIC_REQUIREMENT_MISSING,planning,2,sí,sí,no,modules/planning/domain.py:308; modules/planning/domain.py:325
+SEMANTIC_REVISION_CONFLICT,understanding,2,sí,sí,no,modules/understanding/application.py:181; modules/understanding/semantic_repository.py:152
+SEMANTIC_REVISION_NOT_FOUND,understanding,1,no,sí,no,modules/understanding/semantic_repository.py:187
+SEMANTIC_SCHEMA_MISMATCH,bootstrap,4,no,no,no,bootstrap/semantic_access.py:61; modules/understanding/application.py:49; modules/understanding/application.py:57; modules/understanding/semantic_repository.py:127
+SEMANTIC_TABLE_REQUIRED,bootstrap,1,no,no,no,bootstrap/semantic_access.py:50
+SEMANTIC_UNIT_INVALID,understanding,1,no,sí,no,modules/understanding/domain.py:183
+SHARE_NOT_ADDITIVE,analytics,1,sí,sí,no,modules/analytics/engine.py:731
+SQLSERVER_CONNECTION,integrations,1,sí,no,no,integrations/sources/sqlserver_reader.py:400
+SQLSERVER_NO_TABLES,integrations,1,sí,sí,no,integrations/sources/sqlserver_reader.py:371
+SQLSERVER_READ,integrations,1,no,no,no,integrations/sources/sqlserver_reader.py:421
+SQLSERVER_SCHEMA_EMPTY,integrations,1,sí,sí,no,integrations/sources/sqlserver_reader.py:353
+SQLSERVER_UNAVAILABLE,ingestion,1,no,no,no,modules/ingestion/application.py:671
+STORAGE_QUOTA,ingestion,2,sí,sí,no,modules/ingestion/application.py:1249; modules/ingestion/application.py:827
+TABLE_LIMIT,analytics,3,no,no,no,modules/analytics/processor.py:96; modules/cleaning/processor.py:29; modules/ingestion/processor.py:161
+TABLE_NOT_READY,ingestion,1,no,no,no,modules/ingestion/application.py:1473
+TARGET_INVALID,bootstrap,1,sí,sí,no,bootstrap/comprehension_job.py:1116
+TARGET_NOT_SUPPORTED,bootstrap,1,no,no,no,bootstrap/comprehension_job.py:1109
+TIME_COLUMN_MISMATCH,analytics,2,sí,sí,no,modules/analytics/engine.py:194; modules/planning/domain.py:334
+UNIT_MISMATCH,analytics,3,sí,sí,no,modules/analytics/steps.py:85; modules/planning/domain.py:362; modules/planning/domain.py:371
+UNKNOWN_COLUMN,bootstrap,10,sí,sí,no,bootstrap/comprehension_job.py:1069; bootstrap/inspection_job.py:425; modules/analytics/engine.py:162; modules/cleaning/infrastructure.py:161; modules/cleaning/infrastructure.py:214; modules/cleaning/infrastructure.py:42; modules/cleaning/steps.py:55; modules/ingestion/analytical.py:406; modules/ingestion/analytical.py:432; modules/ingestion/application.py:1440
+UNSUPPORTED_COLUMN_TYPE,platform,1,sí,sí,no,platform/tabular.py:35
+UNSUPPORTED_FORMAT,integrations,7,sí,sí,sí,integrations/sources/xlsx_reader.py:185; integrations/sources/xlsx_reader.py:193; integrations/sources/xlsx_reader.py:198; integrations/sources/xlsx_reader.py:201; integrations/sources/xlsx_reader.py:203; integrations/sources/xlsx_reader.py:209; modules/ingestion/application.py:1212
+UNSUPPORTED_OPERATION,analytics,3,sí,sí,no,modules/analytics/steps.py:68; modules/executions/application.py:308; modules/ingestion/executor.py:344
+VERSION_NOT_FOUND,datasets,1,no,sí,sí,modules/datasets/infrastructure.py:210
+XLSX_CELL_ERROR,integrations,1,sí,sí,no,integrations/sources/xlsx_reader.py:524
+XLSX_COLUMN_LIMIT,integrations,1,no,no,no,integrations/sources/xlsx_reader.py:572
+XLSX_CONTENT_TYPE,ingestion,1,no,sí,no,modules/ingestion/presentation.py:186
+XLSX_DATE_INVALID,integrations,2,no,no,no,integrations/sources/xlsx_reader.py:165; integrations/sources/xlsx_reader.py:176
+XLSX_DUPLICATE_HEADERS,integrations,1,sí,sí,no,integrations/sources/xlsx_reader.py:585
+XLSX_EXPANDED_LIMIT,integrations,5,sí,no,no,integrations/sources/xlsx_reader.py:196; integrations/sources/xlsx_reader.py:253; integrations/sources/xlsx_reader.py:257; integrations/sources/xlsx_reader.py:265; integrations/sources/xlsx_reader.py:475
+XLSX_FORMULA_WITHOUT_VALUE,integrations,1,sí,sí,no,integrations/sources/xlsx_reader.py:503
+XLSX_HEADERS,integrations,2,sí,sí,no,integrations/sources/xlsx_reader.py:566; integrations/sources/xlsx_reader.py:578
+XLSX_MALFORMED,integrations,7,sí,sí,no,integrations/sources/xlsx_reader.py:124; integrations/sources/xlsx_reader.py:150; integrations/sources/xlsx_reader.py:152; integrations/sources/xlsx_reader.py:262; integrations/sources/xlsx_reader.py:268; integrations/sources/xlsx_reader.py:279; integrations/sources/xlsx_reader.py:516
+XLSX_MERGED_CELLS,integrations,1,sí,sí,no,integrations/sources/xlsx_reader.py:614
+XLSX_NO_ROWS,integrations,1,sí,sí,no,integrations/sources/xlsx_reader.py:610
+XLSX_NO_SHEETS,integrations,1,no,no,no,integrations/sources/xlsx_reader.py:229
+XLSX_PROTECTED,integrations,1,sí,sí,no,integrations/sources/xlsx_reader.py:550
+XLSX_REQUIRED,ingestion,2,no,no,no,modules/ingestion/application.py:1210; modules/ingestion/application.py:1218
+XLSX_ROW_LIMIT,integrations,1,sí,sí,no,integrations/sources/xlsx_reader.py:606
+XLSX_SHAPE,integrations,1,sí,sí,no,integrations/sources/xlsx_reader.py:597
+XLSX_SHEET_NOT_FOUND,integrations,1,sí,sí,no,integrations/sources/xlsx_reader.py:361
+XLSX_SHEET_REQUIRED,ingestion,1,sí,sí,no,modules/ingestion/presentation.py:263
+XLSX_TABLE_NOT_FOUND,integrations,2,no,no,no,integrations/sources/xlsx_reader.py:352; integrations/sources/xlsx_reader.py:354
+XLSX_TABLE_NO_HEADER,integrations,1,no,no,no,integrations/sources/xlsx_reader.py:556
+XLSX_UNAVAILABLE,ingestion,1,no,no,no,modules/ingestion/application.py:1198

@@ -1,0 +1,135 @@
+chi² baja × canal                      filas[Web]                 api=258            scipy=258 PASA
+chi² baja × canal                      casos Sí[Web]              api=85             scipy=85 PASA
+chi² baja × canal                      filas[Teléfono]            api=273            scipy=273 PASA
+chi² baja × canal                      casos Sí[Teléfono]         api=58             scipy=58 PASA
+chi² baja × canal                      filas[Tienda]              api=269            scipy=269 PASA
+chi² baja × canal                      casos Sí[Tienda]           api=49             scipy=49 PASA
+chi² baja × canal                      estadístico                api=17.3896        scipy=17.38964281226 PASA
+chi² baja × canal                      gl                         api=2              scipy=2 PASA
+chi² baja × canal                      p                          api=0.000167       scipy=0.000167450728 PASA
+chi² baja × canal                      V de Cramér                api=0.1474         scipy=0.147434912810 PASA
+chi² baja × canal                      Wilson inf[Web] %          api=27.50          scipy=27.49743632003 PASA
+chi² baja × canal                      Wilson sup[Web] %          api=38.89          scipy=38.89444050636 PASA
+chi² baja × canal                      Wilson inf[Teléfono] %     api=16.81          scipy=16.80952582547 PASA
+chi² baja × canal                      Wilson sup[Teléfono] %     api=26.48          scipy=26.47931513469 PASA
+chi² baja × canal                      Wilson inf[Tienda] %       api=14.06          scipy=14.06147177697 PASA
+chi² baja × canal                      Wilson sup[Tienda] %       api=23.26          scipy=23.26476861951 PASA
+chi² baja × segmento                   filas[B]                   api=208            scipy=208 PASA
+chi² baja × segmento                   casos Sí[B]                api=55             scipy=55 PASA
+chi² baja × segmento                   filas[D]                   api=204            scipy=204 PASA
+chi² baja × segmento                   casos Sí[D]                api=53             scipy=53 PASA
+chi² baja × segmento                   filas[A]                   api=188            scipy=188 PASA
+chi² baja × segmento                   casos Sí[A]                api=41             scipy=41 PASA
+chi² baja × segmento                   filas[C]                   api=200            scipy=200 PASA
+chi² baja × segmento                   casos Sí[C]                api=43             scipy=43 PASA
+chi² baja × segmento                   estadístico                api=2.2992         scipy=2.299158089959 PASA
+chi² baja × segmento                   gl                         api=3              scipy=3 PASA
+chi² baja × segmento                   p                          api=0.512682       scipy=0.512682213779 PASA
+chi² baja × segmento                   V de Cramér                api=0.0536         scipy=0.053609212011 PASA
+chi² baja × segmento                   Wilson inf[B] %            api=20.92          scipy=20.91524618645 PASA
+chi² baja × segmento                   Wilson sup[B] %            api=32.82          scipy=32.82374308148 PASA
+chi² baja × segmento                   Wilson inf[D] %            api=20.45          scipy=20.44602006843 PASA
+chi² baja × segmento                   Wilson sup[D] %            api=32.40          scipy=32.40265576551 PASA
+chi² baja × segmento                   Wilson inf[A] %            api=16.50          scipy=16.50236302948 PASA
+chi² baja × segmento                   Wilson sup[A] %            api=28.24          scipy=28.24367849271 PASA
+chi² baja × segmento                   Wilson inf[C] %            api=16.37          scipy=16.37187625450 PASA
+chi² baja × segmento                   Wilson sup[C] %            api=27.70          scipy=27.70230734899 PASA
+chi² baja × cuartil de cliente         estadístico                api=0.6579         scipy=0.657894736842 PASA
+chi² baja × cuartil de cliente         gl                         api=3              scipy=3 PASA
+chi² baja × cuartil de cliente         p                          api=0.883060       scipy=0.883059932116 PASA
+chi² baja × cuartil de cliente         V de Cramér                api=0.0287         scipy=0.028676966733 PASA
+chi² baja × cuartil de cliente         Wilson inf[Q1 (hasta 200.75)] % api=19.51          scipy=19.50816800681 PASA
+chi² baja × cuartil de cliente         Wilson sup[Q1 (hasta 200.75)] % api=31.43          scipy=31.43409831204 PASA
+chi² baja × cuartil de cliente         Wilson inf[Q3 (400.5 a 600.25)] % api=19.51          scipy=19.50816800681 PASA
+chi² baja × cuartil de cliente         Wilson sup[Q3 (400.5 a 600.25)] % api=31.43          scipy=31.43409831204 PASA
+chi² baja × cuartil de cliente         Wilson inf[Q2 (200.75 a 400.5)] % api=18.61          scipy=18.60661599241 PASA
+chi² baja × cuartil de cliente         Wilson sup[Q2 (200.75 a 400.5)] % api=30.37          scipy=30.37334097920 PASA
+chi² baja × cuartil de cliente         Wilson inf[Q4 (más de 600.25)] % api=16.82          scipy=16.81653835883 PASA
+chi² baja × cuartil de cliente         Wilson sup[Q4 (más de 600.25)] % api=28.24          scipy=28.23879991829 PASA
+chi² baja × cuartil de antiguedad_mese estadístico                api=2.7603         scipy=2.760342730100 PASA
+chi² baja × cuartil de antiguedad_mese gl                         api=3              scipy=3 PASA
+chi² baja × cuartil de antiguedad_mese p                          api=0.430070       scipy=0.430069884181 PASA
+chi² baja × cuartil de antiguedad_mese V de Cramér                api=0.0587         scipy=0.058740347399 PASA
+chi² baja × cuartil de antiguedad_mese Wilson inf[Q3 (36 a 53)] % api=21.32          scipy=21.32344981468 PASA
+chi² baja × cuartil de antiguedad_mese Wilson sup[Q3 (36 a 53)] % api=33.54          scipy=33.54343519866 PASA
+chi² baja × cuartil de antiguedad_mese Wilson inf[Q2 (20 a 36)] % api=19.77          scipy=19.76984840452 PASA
+chi² baja × cuartil de antiguedad_mese Wilson sup[Q2 (20 a 36)] % api=31.97          scipy=31.96796101369 PASA
+chi² baja × cuartil de antiguedad_mese Wilson inf[Q1 (hasta 20)] % api=18.20          scipy=18.19543092722 PASA
+chi² baja × cuartil de antiguedad_mese Wilson sup[Q1 (hasta 20)] % api=29.47          scipy=29.47293274553 PASA
+chi² baja × cuartil de antiguedad_mese Wilson inf[Q4 (más de 53)] % api=15.15          scipy=15.14910981821 PASA
+chi² baja × cuartil de antiguedad_mese Wilson sup[Q4 (más de 53)] % api=26.43          scipy=26.42823842489 PASA
+chi² baja × cuartil de gasto_mensual   estadístico                api=0.4934         scipy=0.493421052631 PASA
+chi² baja × cuartil de gasto_mensual   gl                         api=3              scipy=3 PASA
+chi² baja × cuartil de gasto_mensual   p                          api=0.920334       scipy=0.920334382156 PASA
+chi² baja × cuartil de gasto_mensual   V de Cramér                api=0.0248         scipy=0.024834981694 PASA
+chi² baja × cuartil de gasto_mensual   Wilson inf[Q2 (69.1875 a 95.070)] % api=19.96          scipy=19.96049517203 PASA
+chi² baja × cuartil de gasto_mensual   Wilson sup[Q2 (69.1875 a 95.070)] % api=31.96          scipy=31.96292582045 PASA
+chi² baja × cuartil de gasto_mensual   Wilson inf[Q1 (hasta 69.1875)] % api=19.06          scipy=19.05686808903 PASA
+chi² baja × cuartil de gasto_mensual   Wilson sup[Q1 (hasta 69.1875)] % api=30.90          scipy=30.90424355620 PASA
+chi² baja × cuartil de gasto_mensual   Wilson inf[Q3 (95.070 a 116.3100)] % api=17.71          scipy=17.70934325906 PASA
+chi² baja × cuartil de gasto_mensual   Wilson sup[Q3 (95.070 a 116.3100)] % api=29.31          scipy=29.30830436530 PASA
+chi² baja × cuartil de gasto_mensual   Wilson inf[Q4 (más de 116.3100)] % api=17.71          scipy=17.70934325906 PASA
+chi² baja × cuartil de gasto_mensual   Wilson sup[Q4 (más de 116.3100)] % api=29.31          scipy=29.30830436530 PASA
+objetivo elegido: 200
+KW gasto × baja                        grupos                     api=2              scipy=2 PASA
+KW gasto × baja                        estadístico H              api=0.6242         scipy=0.624249457281 PASA
+KW gasto × baja                        gl                         api=1              scipy=1 PASA
+KW gasto × baja                        p                          api=0.429473       scipy=0.429472530544 PASA
+KW gasto × baja                        épsilon²                   api=0.0008         scipy=0.000781288432 PASA
+KW gasto × baja                        filas[No]                  api=608            scipy=608 PASA
+KW gasto × baja                        promedio[No]               api=93.124030      scipy=93.12402960526 PASA
+KW gasto × baja                        t inf[No]                  api=90.468607      scipy=90.46860714337 PASA
+KW gasto × baja                        t sup[No]                  api=95.779452      scipy=95.77945206715 PASA
+KW gasto × baja                        filas[Sí]                  api=192            scipy=192 PASA
+KW gasto × baja                        promedio[Sí]               api=91.309479      scipy=91.30947916666 PASA
+KW gasto × baja                        t inf[Sí]                  api=86.827290      scipy=86.82728964773 PASA
+KW gasto × baja                        t sup[Sí]                  api=95.791669      scipy=95.79166868560 PASA
+KW gasto × canal                       grupos                     api=3              scipy=3 PASA
+KW gasto × canal                       estadístico H              api=3.0103         scipy=3.010251978694 PASA
+KW gasto × canal                       gl                         api=2              scipy=2 PASA
+KW gasto × canal                       p                          api=0.221989       scipy=0.221989323780 PASA
+KW gasto × canal                       épsilon²                   api=0.0038         scipy=0.003767524378 PASA
+KW gasto × canal                       filas[Web]                 api=258            scipy=258 PASA
+KW gasto × canal                       promedio[Web]              api=96.044496      scipy=96.04449612403 PASA
+KW gasto × canal                       t inf[Web]                 api=92.024064      scipy=92.02406401680 PASA
+KW gasto × canal                       t sup[Web]                 api=100.064928     scipy=100.0649282312 PASA
+KW gasto × canal                       filas[Teléfono]            api=273            scipy=273 PASA
+KW gasto × canal                       promedio[Teléfono]         api=91.759853      scipy=91.75985347985 PASA
+KW gasto × canal                       t inf[Teléfono]            api=87.915227      scipy=87.91522689220 PASA
+KW gasto × canal                       t sup[Teléfono]            api=95.604480      scipy=95.60448006750 PASA
+KW gasto × canal                       filas[Tienda]              api=269            scipy=269 PASA
+KW gasto × canal                       promedio[Tienda]           api=90.412305      scipy=90.41230483271 PASA
+KW gasto × canal                       t inf[Tienda]              api=86.392769      scipy=86.39276935210 PASA
+KW gasto × canal                       t sup[Tienda]              api=94.431840      scipy=94.43184031332 PASA
+KW gasto × segmento                    grupos                     api=4              scipy=4 PASA
+KW gasto × segmento                    estadístico H              api=327.6918       scipy=327.6918369562 PASA
+KW gasto × segmento                    gl                         api=3              scipy=3 PASA
+KW gasto × segmento                    p                          api=0              scipy=1.008356019918 PASA
+KW gasto × segmento                    épsilon²                   api=0.4101         scipy=0.410127455514 PASA
+KW gasto × segmento                    filas[A]                   api=188            scipy=188 PASA
+KW gasto × segmento                    promedio[A]                api=118.214574     scipy=118.2145744680 PASA
+KW gasto × segmento                    t inf[A]                   api=114.505952     scipy=114.5059522726 PASA
+KW gasto × segmento                    t sup[A]                   api=121.923197     scipy=121.9231966634 PASA
+KW gasto × segmento                    filas[B]                   api=208            scipy=208 PASA
+KW gasto × segmento                    promedio[B]                api=103.015962     scipy=103.0159615384 PASA
+KW gasto × segmento                    t inf[B]                   api=99.524169      scipy=99.52416920440 PASA
+KW gasto × segmento                    t sup[B]                   api=106.507754     scipy=106.5077538725 PASA
+KW gasto × segmento                    filas[C]                   api=200            scipy=200 PASA
+KW gasto × segmento                    promedio[C]                api=90.496700      scipy=90.4967 PASA
+KW gasto × segmento                    t inf[C]                   api=86.969086      scipy=86.96908582354 PASA
+KW gasto × segmento                    t sup[C]                   api=94.024314      scipy=94.02431417645 PASA
+KW gasto × segmento                    filas[D]                   api=204            scipy=204 PASA
+KW gasto × segmento                    promedio[D]                api=60.783480      scipy=60.78348039215 PASA
+KW gasto × segmento                    t inf[D]                   api=57.363414      scipy=57.36341364166 PASA
+KW gasto × segmento                    t sup[D]                   api=64.203547      scipy=64.20354714265 PASA
+BH objetivo baja                       q (chi_square, p=0.000167) api=0.000835       scipy=0.000835 PASA
+BH objetivo baja                       q (chi_square, p=0.512682) api=0.854470       scipy=0.85447 PASA
+BH objetivo baja                       q (chi_square, p=0.883060) api=0.920334       scipy=0.920334 PASA
+BH objetivo baja                       q (chi_square, p=0.430070) api=0.854470       scipy=0.85447 PASA
+BH objetivo baja                       q (chi_square, p=0.920334) api=0.920334       scipy=0.920334 PASA
+BH objetivo gasto_mensual              q (kruskal_wallis, p=0.429473) api=0.536841       scipy=0.536841249999 PASA
+BH objetivo gasto_mensual              q (kruskal_wallis, p=0.221989) api=0.369982       scipy=0.369981666666 PASA
+BH objetivo gasto_mensual              q (kruskal_wallis, p=0)    api=0.000000       scipy=0.0 PASA
+BH objetivo gasto_mensual              q (kruskal_wallis, p=0.156391) api=0.369982       scipy=0.369981666666 PASA
+BH objetivo gasto_mensual              q (kruskal_wallis, p=0.641298) api=0.641298       scipy=0.641298 PASA
+exit=0; duracion_s=16

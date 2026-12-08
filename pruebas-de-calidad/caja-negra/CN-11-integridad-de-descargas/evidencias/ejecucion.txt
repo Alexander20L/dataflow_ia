@@ -1,0 +1,14 @@
+O01 el original de utf8.csv se descarga idéntico                   200 1c39b68a9c8cf221… vs 1c39b68a9c8cf221…                                       PASA
+O01b la descarga de utf8.csv trae nombre de archivo                 attachment; filename*=UTF-8''utf8.csv                                            PASA
+O02 el original de regional-1252.csv se descarga idéntico          200 960626abc34a8065… vs 960626abc34a8065…                                       PASA
+O02b la descarga de regional-1252.csv trae nombre de archivo        attachment; filename*=UTF-8''regional-1252.csv                                   PASA
+O03 el original de libro.xlsx se descarga idéntico                 200 0f897b7008486d57… vs 0f897b7008486d57…                                       PASA
+O03b la descarga de libro.xlsx trae nombre de archivo               attachment; filename*=UTF-8''libro.xlsx                                          PASA
+E01 la exportación CSV es estable (dos descargas iguales)          200 269794616c4025b9… / 269794616c4025b9…                                        PASA
+E02 la exportación usa UTF-8, coma y valores canónicos             1,1012.50,Aragón,2026-03-02                                                      PASA
+E03 ida y vuelta: mismas columnas y mismos tipos                   [('pedido', 'integer'), ('importe', 'decimal'), ('región', 'string'), ('fecha',  PASA
+E03b ida y vuelta: exportar lo reimportado da los mismos bytes      269794616c4025b9… / 269794616c4025b9…                                            PASA
+E04 ida y vuelta: mismos valores celda a celda                     40 filas iguales                                                                 PASA
+E05 el CSV exportado no necesita interpretación regional           convertidas=0                                                                    PASA
+P01 el informe se descarga como PDF completo                       200 application/pdf 15398 bytes (completo=True)                                  PASA
+exit=0; duracion_s=23

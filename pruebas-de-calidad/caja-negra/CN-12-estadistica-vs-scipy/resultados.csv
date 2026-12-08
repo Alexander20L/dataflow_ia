@@ -1,0 +1,136 @@
+prueba,metrica,publicado,scipy,detalle,resultado
+chi² baja × canal,filas[Web],258,258,,PASA
+chi² baja × canal,casos Sí[Web],85,85,,PASA
+chi² baja × canal,filas[Teléfono],273,273,,PASA
+chi² baja × canal,casos Sí[Teléfono],58,58,,PASA
+chi² baja × canal,filas[Tienda],269,269,,PASA
+chi² baja × canal,casos Sí[Tienda],49,49,,PASA
+chi² baja × canal,estadístico,17.3896,17.38964281,dif=4.28e-05,PASA
+chi² baja × canal,gl,2,2,,PASA
+chi² baja × canal,p,0.000167,0.0001674507288,dif=4.51e-07,PASA
+chi² baja × canal,V de Cramér,0.1474,0.1474349128,dif=3.49e-05,PASA
+chi² baja × canal,Wilson inf[Web] %,27.50,27.49743632,dif=0.00256,PASA
+chi² baja × canal,Wilson sup[Web] %,38.89,38.89444051,dif=0.00444,PASA
+chi² baja × canal,Wilson inf[Teléfono] %,16.81,16.80952583,dif=0.000474,PASA
+chi² baja × canal,Wilson sup[Teléfono] %,26.48,26.47931513,dif=0.000685,PASA
+chi² baja × canal,Wilson inf[Tienda] %,14.06,14.06147178,dif=0.00147,PASA
+chi² baja × canal,Wilson sup[Tienda] %,23.26,23.26476862,dif=0.00477,PASA
+chi² baja × segmento,filas[B],208,208,,PASA
+chi² baja × segmento,casos Sí[B],55,55,,PASA
+chi² baja × segmento,filas[D],204,204,,PASA
+chi² baja × segmento,casos Sí[D],53,53,,PASA
+chi² baja × segmento,filas[A],188,188,,PASA
+chi² baja × segmento,casos Sí[A],41,41,,PASA
+chi² baja × segmento,filas[C],200,200,,PASA
+chi² baja × segmento,casos Sí[C],43,43,,PASA
+chi² baja × segmento,estadístico,2.2992,2.29915809,dif=4.19e-05,PASA
+chi² baja × segmento,gl,3,3,,PASA
+chi² baja × segmento,p,0.512682,0.5126822138,dif=2.14e-07,PASA
+chi² baja × segmento,V de Cramér,0.0536,0.05360921201,dif=9.21e-06,PASA
+chi² baja × segmento,Wilson inf[B] %,20.92,20.91524619,dif=0.00475,PASA
+chi² baja × segmento,Wilson sup[B] %,32.82,32.82374308,dif=0.00374,PASA
+chi² baja × segmento,Wilson inf[D] %,20.45,20.44602007,dif=0.00398,PASA
+chi² baja × segmento,Wilson sup[D] %,32.40,32.40265577,dif=0.00266,PASA
+chi² baja × segmento,Wilson inf[A] %,16.50,16.50236303,dif=0.00236,PASA
+chi² baja × segmento,Wilson sup[A] %,28.24,28.24367849,dif=0.00368,PASA
+chi² baja × segmento,Wilson inf[C] %,16.37,16.37187625,dif=0.00188,PASA
+chi² baja × segmento,Wilson sup[C] %,27.70,27.70230735,dif=0.00231,PASA
+chi² baja × cuartil de cliente,estadístico,0.6579,0.6578947368,dif=5.26e-06,PASA
+chi² baja × cuartil de cliente,gl,3,3,,PASA
+chi² baja × cuartil de cliente,p,0.883060,0.8830599321,dif=6.79e-08,PASA
+chi² baja × cuartil de cliente,V de Cramér,0.0287,0.02867696673,dif=2.3e-05,PASA
+chi² baja × cuartil de cliente,Wilson inf[Q1 (hasta 200.75)] %,19.51,19.50816801,dif=0.00183,PASA
+chi² baja × cuartil de cliente,Wilson sup[Q1 (hasta 200.75)] %,31.43,31.43409831,dif=0.0041,PASA
+chi² baja × cuartil de cliente,Wilson inf[Q3 (400.5 a 600.25)] %,19.51,19.50816801,dif=0.00183,PASA
+chi² baja × cuartil de cliente,Wilson sup[Q3 (400.5 a 600.25)] %,31.43,31.43409831,dif=0.0041,PASA
+chi² baja × cuartil de cliente,Wilson inf[Q2 (200.75 a 400.5)] %,18.61,18.60661599,dif=0.00338,PASA
+chi² baja × cuartil de cliente,Wilson sup[Q2 (200.75 a 400.5)] %,30.37,30.37334098,dif=0.00334,PASA
+chi² baja × cuartil de cliente,Wilson inf[Q4 (más de 600.25)] %,16.82,16.81653836,dif=0.00346,PASA
+chi² baja × cuartil de cliente,Wilson sup[Q4 (más de 600.25)] %,28.24,28.23879992,dif=0.0012,PASA
+chi² baja × cuartil de antiguedad_meses,estadístico,2.7603,2.76034273,dif=4.27e-05,PASA
+chi² baja × cuartil de antiguedad_meses,gl,3,3,,PASA
+chi² baja × cuartil de antiguedad_meses,p,0.430070,0.4300698842,dif=1.16e-07,PASA
+chi² baja × cuartil de antiguedad_meses,V de Cramér,0.0587,0.0587403474,dif=4.03e-05,PASA
+chi² baja × cuartil de antiguedad_meses,Wilson inf[Q3 (36 a 53)] %,21.32,21.32344981,dif=0.00345,PASA
+chi² baja × cuartil de antiguedad_meses,Wilson sup[Q3 (36 a 53)] %,33.54,33.5434352,dif=0.00344,PASA
+chi² baja × cuartil de antiguedad_meses,Wilson inf[Q2 (20 a 36)] %,19.77,19.7698484,dif=0.000152,PASA
+chi² baja × cuartil de antiguedad_meses,Wilson sup[Q2 (20 a 36)] %,31.97,31.96796101,dif=0.00204,PASA
+chi² baja × cuartil de antiguedad_meses,Wilson inf[Q1 (hasta 20)] %,18.20,18.19543093,dif=0.00457,PASA
+chi² baja × cuartil de antiguedad_meses,Wilson sup[Q1 (hasta 20)] %,29.47,29.47293275,dif=0.00293,PASA
+chi² baja × cuartil de antiguedad_meses,Wilson inf[Q4 (más de 53)] %,15.15,15.14910982,dif=0.00089,PASA
+chi² baja × cuartil de antiguedad_meses,Wilson sup[Q4 (más de 53)] %,26.43,26.42823842,dif=0.00176,PASA
+chi² baja × cuartil de gasto_mensual,estadístico,0.4934,0.4934210526,dif=2.11e-05,PASA
+chi² baja × cuartil de gasto_mensual,gl,3,3,,PASA
+chi² baja × cuartil de gasto_mensual,p,0.920334,0.9203343822,dif=3.82e-07,PASA
+chi² baja × cuartil de gasto_mensual,V de Cramér,0.0248,0.02483498169,dif=3.5e-05,PASA
+chi² baja × cuartil de gasto_mensual,Wilson inf[Q2 (69.1875 a 95.070)] %,19.96,19.96049517,dif=0.000495,PASA
+chi² baja × cuartil de gasto_mensual,Wilson sup[Q2 (69.1875 a 95.070)] %,31.96,31.96292582,dif=0.00293,PASA
+chi² baja × cuartil de gasto_mensual,Wilson inf[Q1 (hasta 69.1875)] %,19.06,19.05686809,dif=0.00313,PASA
+chi² baja × cuartil de gasto_mensual,Wilson sup[Q1 (hasta 69.1875)] %,30.90,30.90424356,dif=0.00424,PASA
+chi² baja × cuartil de gasto_mensual,Wilson inf[Q3 (95.070 a 116.3100)] %,17.71,17.70934326,dif=0.000657,PASA
+chi² baja × cuartil de gasto_mensual,Wilson sup[Q3 (95.070 a 116.3100)] %,29.31,29.30830437,dif=0.0017,PASA
+chi² baja × cuartil de gasto_mensual,Wilson inf[Q4 (más de 116.3100)] %,17.71,17.70934326,dif=0.000657,PASA
+chi² baja × cuartil de gasto_mensual,Wilson sup[Q4 (más de 116.3100)] %,29.31,29.30830437,dif=0.0017,PASA
+KW gasto × baja,grupos,2,2,,PASA
+KW gasto × baja,estadístico H,0.6242,0.6242494573,dif=4.95e-05,PASA
+KW gasto × baja,gl,1,1,,PASA
+KW gasto × baja,p,0.429473,0.4294725305,dif=4.69e-07,PASA
+KW gasto × baja,épsilon²,0.0008,0.0007812884321,dif=1.87e-05,PASA
+KW gasto × baja,filas[No],608,608,,PASA
+KW gasto × baja,promedio[No],93.124030,93.12402961,dif=3.95e-07,PASA
+KW gasto × baja,t inf[No],90.468607,90.46860714,dif=1.43e-07,PASA
+KW gasto × baja,t sup[No],95.779452,95.77945207,dif=6.72e-08,PASA
+KW gasto × baja,filas[Sí],192,192,,PASA
+KW gasto × baja,promedio[Sí],91.309479,91.30947917,dif=1.67e-07,PASA
+KW gasto × baja,t inf[Sí],86.827290,86.82728965,dif=3.52e-07,PASA
+KW gasto × baja,t sup[Sí],95.791669,95.79166869,dif=3.14e-07,PASA
+KW gasto × canal,grupos,3,3,,PASA
+KW gasto × canal,estadístico H,3.0103,3.010251979,dif=4.8e-05,PASA
+KW gasto × canal,gl,2,2,,PASA
+KW gasto × canal,p,0.221989,0.2219893238,dif=3.24e-07,PASA
+KW gasto × canal,épsilon²,0.0038,0.003767524379,dif=3.25e-05,PASA
+KW gasto × canal,filas[Web],258,258,,PASA
+KW gasto × canal,promedio[Web],96.044496,96.04449612,dif=1.24e-07,PASA
+KW gasto × canal,t inf[Web],92.024064,92.02406402,dif=1.68e-08,PASA
+KW gasto × canal,t sup[Web],100.064928,100.0649282,dif=2.31e-07,PASA
+KW gasto × canal,filas[Teléfono],273,273,,PASA
+KW gasto × canal,promedio[Teléfono],91.759853,91.75985348,dif=4.8e-07,PASA
+KW gasto × canal,t inf[Teléfono],87.915227,87.91522689,dif=1.08e-07,PASA
+KW gasto × canal,t sup[Teléfono],95.604480,95.60448007,dif=6.75e-08,PASA
+KW gasto × canal,filas[Tienda],269,269,,PASA
+KW gasto × canal,promedio[Tienda],90.412305,90.41230483,dif=1.67e-07,PASA
+KW gasto × canal,t inf[Tienda],86.392769,86.39276935,dif=3.52e-07,PASA
+KW gasto × canal,t sup[Tienda],94.431840,94.43184031,dif=3.13e-07,PASA
+KW gasto × segmento,grupos,4,4,,PASA
+KW gasto × segmento,estadístico H,327.6918,327.691837,dif=3.7e-05,PASA
+KW gasto × segmento,gl,3,3,,PASA
+KW gasto × segmento,p,0,1.00835602e-70,dif=1.01e-70,PASA
+KW gasto × segmento,épsilon²,0.4101,0.4101274555,dif=2.75e-05,PASA
+KW gasto × segmento,filas[A],188,188,,PASA
+KW gasto × segmento,promedio[A],118.214574,118.2145745,dif=4.68e-07,PASA
+KW gasto × segmento,t inf[A],114.505952,114.5059523,dif=2.73e-07,PASA
+KW gasto × segmento,t sup[A],121.923197,121.9231967,dif=3.37e-07,PASA
+KW gasto × segmento,filas[B],208,208,,PASA
+KW gasto × segmento,promedio[B],103.015962,103.0159615,dif=4.62e-07,PASA
+KW gasto × segmento,t inf[B],99.524169,99.5241692,dif=2.04e-07,PASA
+KW gasto × segmento,t sup[B],106.507754,106.5077539,dif=1.27e-07,PASA
+KW gasto × segmento,filas[C],200,200,,PASA
+KW gasto × segmento,promedio[C],90.496700,90.4967,dif=0,PASA
+KW gasto × segmento,t inf[C],86.969086,86.96908582,dif=1.76e-07,PASA
+KW gasto × segmento,t sup[C],94.024314,94.02431418,dif=1.76e-07,PASA
+KW gasto × segmento,filas[D],204,204,,PASA
+KW gasto × segmento,promedio[D],60.783480,60.78348039,dif=3.92e-07,PASA
+KW gasto × segmento,t inf[D],57.363414,57.36341364,dif=3.58e-07,PASA
+KW gasto × segmento,t sup[D],64.203547,64.20354714,dif=1.43e-07,PASA
+KW gasto × cuartil de cliente,todas,0.156391,,variable derivada: sus grupos no se reconstruyen desde fuera,INFORMATIVO
+KW gasto × cuartil de antiguedad_meses,todas,0.641298,,variable derivada: sus grupos no se reconstruyen desde fuera,INFORMATIVO
+BH objetivo baja,"q (chi_square, p=0.000167)",0.000835,0.000835,dif=0,PASA
+BH objetivo baja,"q (chi_square, p=0.512682)",0.854470,0.85447,dif=0,PASA
+BH objetivo baja,"q (chi_square, p=0.883060)",0.920334,0.920334,dif=0,PASA
+BH objetivo baja,"q (chi_square, p=0.430070)",0.854470,0.85447,dif=0,PASA
+BH objetivo baja,"q (chi_square, p=0.920334)",0.920334,0.920334,dif=0,PASA
+BH objetivo gasto_mensual,"q (kruskal_wallis, p=0.429473)",0.536841,0.53684125,dif=2.5e-07,PASA
+BH objetivo gasto_mensual,"q (kruskal_wallis, p=0.221989)",0.369982,0.3699816667,dif=3.33e-07,PASA
+BH objetivo gasto_mensual,"q (kruskal_wallis, p=0)",0.000000,0,dif=0,PASA
+BH objetivo gasto_mensual,"q (kruskal_wallis, p=0.156391)",0.369982,0.3699816667,dif=3.33e-07,PASA
+BH objetivo gasto_mensual,"q (kruskal_wallis, p=0.641298)",0.641298,0.641298,dif=0,PASA

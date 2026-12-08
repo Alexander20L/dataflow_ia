@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- D:\dataflow_ia\pruebas-de-calidad\.venv\Scripts\python.exe
+hypothesis profile 'default'
+rootdir: D:\dataflow_ia
+plugins: anyio-4.15.1, hypothesis-6.140.2, platformdirs-4.14.9
+collecting ... collected 28 items
+
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_A_habilitada[A1 public=F, lista=F \u2192 desactivado-politica0-esperado0] PASSED [  3%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_A_habilitada[A2 public=V, lista=F \u2192 habilitado-politica1-esperado1] PASSED [  7%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_A_habilitada[A3 public=F, lista=V \u2192 habilitado-politica2-esperado2] PASSED [ 10%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_A_habilitada[A4 lista s\xf3lo con espacios cuenta como vac\xeda-politica3-esperado3] PASSED [ 14%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_B1_servidor_de_la_lista_se_permite_aunque_sea_privado PASSED [ 17%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_B2_comparacion_sin_mayusculas_ni_espacios PASSED [ 21%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_B3_servidor_de_la_lista_sin_direcciones PASSED [ 25%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_C1_fuera_de_la_lista_sin_modo_publico PASSED [ 28%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_C2_fuera_de_la_lista_con_modo_publico_sigue PASSED [ 32%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_D1_modo_publico_sin_direcciones PASSED [ 35%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_E_direcciones[E1 p\xfablica y no denegada \u2192 permitida-direcciones0-denegadas0-esperado0] PASSED [ 39%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_E_direcciones[E2 no p\xfablica (cambia s\xf3lo is_public)-direcciones1-denegadas1-esperado1] PASSED [ 42%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_E_direcciones[E3 p\xfablica pero denegada (cambia s\xf3lo is_denied)-direcciones2-denegadas2-esperado2] PASSED [ 46%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_E_direcciones[E4 una privada entre p\xfablicas rechaza el nombre entero-direcciones3-denegadas3-esperado3] PASSED [ 50%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_E_direcciones[E5 metadatos de la nube-direcciones4-denegadas4-esperado4] PASSED [ 53%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_E_direcciones[E6 denegada por la IPv4 dentro de una IPv6 mapeada-direcciones5-denegadas5-esperado5] PASSED [ 57%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_E_direcciones[E7 varias p\xfablicas \u2192 se fija la primera-direcciones6-denegadas6-esperado6] PASSED [ 60%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_E_direcciones[E8 p\xfablica fuera de la red denegada \u2192 permitida-direcciones7-denegadas7-esperado7] PASSED [ 64%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_F_is_public[F1 global, sin IPv4 interna, no multicast \u2192 p\xfablica-8.8.8.8-True] PASSED [ 67%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_F_is_public[F2 cambia s\xf3lo global (privada)-10.0.0.1-False] PASSED [ 71%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_F_is_public[F3 cambia s\xf3lo multicast-224.0.1.1-False] PASSED [ 75%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_F_is_public[F4 cambia s\xf3lo la IPv4 interna (NAT64 con 10.0.0.1)-64:ff9b::a00:1-False] PASSED [ 78%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_F_is_public[F5 NAT64 con IPv4 p\xfablica-64:ff9b::808:808-True] PASSED [ 82%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_F_is_public[F6 no es una direcci\xf3n-no-es-ip-False] PASSED [ 85%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_F_is_public[F7 IPv6 global-2001:4860:4860::8888-True] PASSED [ 89%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_F_is_public[F8 enlace local con zona-fe80::1%eth0-False] PASSED [ 92%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_decision_F_is_public[F9 6to4 (2002::/16) no se considera global-2002:808:808::-False] PASSED [ 96%]
+pruebas-de-calidad/caja-blanca/CB-03-mcdc-destinos-de-bases/test_mcdc.py::test_G1_is_denied_con_direccion_ilegible_deniega PASSED [100%]
+
+- generated xml file: D:\dataflow_ia\pruebas-de-calidad\caja-blanca\CB-03-mcdc-destinos-de-bases\evidencias\junit.xml -
+============================= 28 passed in 1.31s ==============================
+exit=0

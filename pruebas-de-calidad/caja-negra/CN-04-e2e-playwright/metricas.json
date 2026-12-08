@@ -1,0 +1,30 @@
+{
+  "prueba": "CN-04",
+  "archivos_spec": 16,
+  "casos": 23,
+  "pasan": 23,
+  "fallan": 0,
+  "omitidas": 0,
+  "porcentaje": 100.0,
+  "duracion_total_s": 207.4,
+  "por_archivo": {
+    "access.spec.ts": "3/3",
+    "analysis.spec.ts": "1/1",
+    "analyst.spec.ts": "1/1",
+    "automatic-overview.spec.ts": "1/1",
+    "comprehension.spec.ts": "1/1",
+    "criteria.spec.ts": "1/1",
+    "csv.spec.ts": "2/2",
+    "dashboard.spec.ts": "1/1",
+    "dataset.spec.ts": "2/2",
+    "investigation.spec.ts": "1/1",
+    "limits.spec.ts": "2/2",
+    "projects.spec.ts": "1/1",
+    "regional.spec.ts": "3/3",
+    "related.spec.ts": "1/1",
+    "report.spec.ts": "1/1",
+    "xlsx.spec.ts": "1/1"
+  },
+  "casos_que_fallan": [],
+  "veredicto": "PASA"
+}

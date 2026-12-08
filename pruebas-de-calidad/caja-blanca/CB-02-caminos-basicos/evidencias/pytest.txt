@@ -1,0 +1,32 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- D:\dataflow_ia\pruebas-de-calidad\.venv\Scripts\python.exe
+hypothesis profile 'default'
+rootdir: D:\dataflow_ia
+plugins: anyio-4.15.1, hypothesis-6.140.2, platformdirs-4.14.9
+collecting ... collected 21 items
+
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_verify_explanation_C1_sin_referencias_retira_numeros_libres PASSED [  4%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_verify_explanation_C2_referencia_inexistente_descarta_la_respuesta PASSED [  9%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_verify_explanation_C3_llaves_mal_formadas_descartan_la_respuesta PASSED [ 14%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_verify_explanation_C4_evidencia_valida_se_sustituye_por_la_cifra PASSED [ 19%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_verify_explanation_C5_etiqueta_valida_se_sustituye_por_grupo_y_periodo PASSED [ 23%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_verify_explanation_C6_varias_referencias_y_numero_libre_entre_ellas PASSED [ 28%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_canonical_C1_none PASSED [ 33%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_canonical_C2_texto_utf8_sin_escapar PASSED [ 38%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_canonical_C2b_texto_no_codificable_falla PASSED [ 42%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_canonical_C3_booleano PASSED [ 47%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_canonical_C4_entero_seguro_y_limite PASSED [ 52%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_canonical_C5_lista_recursiva PASSED [ 57%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_canonical_C6_diccionario_con_claves_ordenadas PASSED [ 61%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_canonical_C7_tipos_no_admitidos PASSED [ 66%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_affinity_C1_nombre_vacio_tras_normalizar PASSED [ 71%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_affinity_C2_mismo_nombre_que_la_clave PASSED [ 76%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_affinity_C3_nombre_sin_clave_generica PASSED [ 80%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_affinity_C4_clave_generica_con_raiz_de_la_tabla PASSED [ 85%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_containment_C1_menos_de_dos_valores PASSED [ 90%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_containment_C2_valores_sin_pareja PASSED [ 95%]
+pruebas-de-calidad/caja-blanca/CB-02-caminos-basicos/test_caminos.py::test_containment_C3_todos_los_valores_existen PASSED [100%]
+
+- generated xml file: D:\dataflow_ia\pruebas-de-calidad\caja-blanca\CB-02-caminos-basicos\evidencias\junit.xml -
+============================= 21 passed in 1.54s ==============================
+exit=0

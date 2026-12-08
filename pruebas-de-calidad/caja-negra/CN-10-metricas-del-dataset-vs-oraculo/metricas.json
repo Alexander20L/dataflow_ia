@@ -1,0 +1,9 @@
+{
+  "prueba": "CN-10",
+  "semilla": 20261207,
+  "filas": 2025,
+  "metricas_comparadas": 52,
+  "coinciden": 52,
+  "porcentaje": 100.0,
+  "veredicto": "PASA"
+}

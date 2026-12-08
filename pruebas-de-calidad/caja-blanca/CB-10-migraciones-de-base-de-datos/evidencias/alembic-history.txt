@@ -1,0 +1,32 @@
+0031 -> 0032 (head), identity: cambio de contraseña con un código por correo (Fase 36, ADR-055)
+0030 -> 0031, identity: verificación del correo con un código (Fase 35, ADR-054)
+0029 -> 0030, ingestion: copias de bases en segundo plano (Fase 33, ADR-051)
+0028 -> 0029, ingestion: intentos de conexión a bases de datos (Fase 32, ADR-050)
+0027 -> 0028, comprehension: objetivo del análisis elegido por el usuario (Fase 29, ADR-047)
+0026 -> 0027, curation: versiones personalizadas del dashboard (Fase 26, ADR-044)
+0025 -> 0026, exploration: peticiones de pausa o cancelación de una investigación (Fase 25, ADR-043)
+0024 -> 0025, comprehension: columnas marcadas como desconocidas por el usuario (Fase 24B, ADR-042)
+0023 -> 0024, comprehension: significados de columnas escritos por el usuario (Fase 24, ADR-041)
+0022 -> 0023, inspection: textos nulos declarados y decisión sobre datos personales (Fase 23, ADR-040)
+0021 -> 0022, inspection: correcciones manuales del diccionario de datos (Fase 22, ADR-039)
+0020 -> 0021, curation: valoración «sí va / no va» de los hallazgos del dashboard (Fase 21, ADR-038)
+0019 -> 0020, comprehension: valoraciones del usuario sobre las relaciones (Fase 19, ADR-036)
+0018 -> 0019, retire the policy-governed pipeline (Fase 13, ADR-026)
+0017 -> 0018, copilot: saved text audits of published dashboard revisions (Fase 11F)
+0016 -> 0017, automation_run_analyses: automatic dashboard of each pipeline (Fase 11E)
+0015 -> 0016, template_mappings: confirmed reusable interpretations (Fase 11D)
+0014 -> 0015, automation_runs: durable automatic pipeline and immutable step log (Fase 11C)
+0013 -> 0014, automation_policies: versioned automation policy and policy-granted approvals (Fase 11B)
+0012 -> 0013, analysis_sessions: one active source per project (Fase 11A)
+0011 -> 0012, copilot: conversations, immutable messages, action links and AI call log
+0010 -> 0011, reports: report revisions and PDF renders
+0009 -> 0010, dashboards: persisted dashboards as immutable revisions
+0008 -> 0009, analytics metrics: user-defined metrics as immutable revisions
+0007 -> 0008, quality rulesets: user-configured csv-quality-v2 rules as immutable revisions
+0006 -> 0007, execution error details: structured detail of failed attempts (strict conversions)
+0005 -> 0006, cleaning: approvals of exact effects and derived version lineage
+0004 -> 0005, planning: user plan bindings to exact tables and persisted validations
+0003 -> 0004, semantic contract revisions
+0002 -> 0003, separate datasets and executions
+0001 -> 0002, Versiones inmutables, cola durable y artefactos CSV.
+<base> -> 0001, Identidad, sesiones, proyectos y auditoría inicial.

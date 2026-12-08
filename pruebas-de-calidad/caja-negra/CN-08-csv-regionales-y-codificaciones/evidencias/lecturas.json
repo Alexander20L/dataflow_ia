@@ -1,0 +1,358 @@
+{
+  "E01": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "separator": ",",
+      "convention": null,
+      "converted": [],
+      "kept_as_text": []
+    },
+    "columns": [
+      "id",
+      "precio"
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "precio": "10.5"
+      },
+      {
+        "id": "2",
+        "precio": "3.25"
+      }
+    ]
+  },
+  "E02": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "separator": ",",
+      "convention": null,
+      "converted": [],
+      "kept_as_text": []
+    },
+    "columns": [
+      "id",
+      "nombre"
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "nombre": "Ana"
+      },
+      {
+        "id": "2",
+        "nombre": "Luis"
+      }
+    ]
+  },
+  "E03": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "cp1252",
+      "separator": ";",
+      "convention": null,
+      "converted": [],
+      "kept_as_text": []
+    },
+    "columns": [
+      "Año",
+      "Región"
+    ],
+    "rows": [
+      {
+        "Año": "2026",
+        "Región": "Castilla y León"
+      },
+      {
+        "Año": "2025",
+        "Región": "Aragón"
+      }
+    ]
+  },
+  "E04": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "separator": ";",
+      "convention": "decimal_comma",
+      "converted": [
+        {
+          "column": "importe",
+          "kind": "number",
+          "format": "decimal_comma",
+          "values": 3,
+          "by_file_convention": false,
+          "explanation": "Leída como coma decimal y punto de miles; 3 valores reescritos en formato canónico."
+        }
+      ],
+      "kept_as_text": []
+    },
+    "columns": [
+      "id",
+      "importe"
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "importe": "1234.56"
+      },
+      {
+        "id": "2",
+        "importe": "99.90"
+      },
+      {
+        "id": "3",
+        "importe": "0.50"
+      }
+    ]
+  },
+  "E05": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "separator": ",",
+      "convention": "decimal_point_grouped",
+      "converted": [
+        {
+          "column": "importe",
+          "kind": "number",
+          "format": "decimal_point_grouped",
+          "values": 2,
+          "by_file_convention": false,
+          "explanation": "Leída como punto decimal y coma de miles; 2 valores reescritos en formato canónico."
+        }
+      ],
+      "kept_as_text": []
+    },
+    "columns": [
+      "id",
+      "importe"
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "importe": "1234.56"
+      },
+      {
+        "id": "2",
+        "importe": "2500000.00"
+      },
+      {
+        "id": "3",
+        "importe": "7.25"
+      }
+    ]
+  },
+  "E06": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "separator": "\t",
+      "convention": null,
+      "converted": [],
+      "kept_as_text": []
+    },
+    "columns": [
+      "id",
+      "nombre",
+      "valor"
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "nombre": "Alfa",
+        "valor": "3"
+      },
+      {
+        "id": "2",
+        "nombre": "Beta",
+        "valor": "4"
+      }
+    ]
+  },
+  "E07": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "separator": ",",
+      "convention": null,
+      "converted": [
+        {
+          "column": "fecha",
+          "kind": "date",
+          "format": "day_month_year",
+          "values": 3,
+          "by_file_convention": false,
+          "explanation": "Leída como día/mes/año; 3 valores reescritos en formato canónico."
+        }
+      ],
+      "kept_as_text": []
+    },
+    "columns": [
+      "id",
+      "fecha"
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "fecha": "2024-12-31"
+      },
+      {
+        "id": "2",
+        "fecha": "2025-01-15"
+      },
+      {
+        "id": "3",
+        "fecha": "2025-02-03"
+      }
+    ]
+  },
+  "E08": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "separator": ",",
+      "convention": null,
+      "converted": [],
+      "kept_as_text": [
+        {
+          "column": "fecha",
+          "kind": "date",
+          "reason": "Ningún valor tiene un día mayor que 12: puede ser día/mes o mes/día y darían fechas distintas, así que se deja como texto."
+        }
+      ]
+    },
+    "columns": [
+      "id",
+      "fecha"
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "fecha": "01/02/2024"
+      },
+      {
+        "id": "2",
+        "fecha": "03/04/2024"
+      },
+      {
+        "id": "3",
+        "fecha": "05/06/2024"
+      }
+    ]
+  },
+  "E09": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "separator": ";",
+      "convention": "decimal_comma",
+      "converted": [
+        {
+          "column": "miles",
+          "kind": "number",
+          "format": "decimal_comma",
+          "values": 3,
+          "by_file_convention": true,
+          "explanation": "Leída como coma decimal y punto de miles por la convención del resto del archivo; 3 valores reescritos en formato canónico."
+        },
+        {
+          "column": "precio",
+          "kind": "number",
+          "format": "decimal_comma",
+          "values": 3,
+          "by_file_convention": false,
+          "explanation": "Leída como coma decimal y punto de miles; 3 valores reescritos en formato canónico."
+        }
+      ],
+      "kept_as_text": []
+    },
+    "columns": [
+      "id",
+      "miles",
+      "precio"
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "miles": "1234",
+        "precio": "5.50"
+      },
+      {
+        "id": "2",
+        "miles": "5678",
+        "precio": "6.25"
+      },
+      {
+        "id": "3",
+        "miles": "9012",
+        "precio": "7.75"
+      }
+    ]
+  },
+  "E10": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "separator": ",",
+      "convention": null,
+      "converted": [],
+      "kept_as_text": []
+    },
+    "columns": [
+      "id",
+      "valor"
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "valor": "1.234"
+      },
+      {
+        "id": "2",
+        "valor": "5.678"
+      },
+      {
+        "id": "3",
+        "valor": "9.012"
+      }
+    ]
+  },
+  "E11": {
+    "reading": {
+      "rule": "regional-values-v1",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "separator": ",",
+      "convention": null,
+      "converted": [],
+      "kept_as_text": []
+    },
+    "columns": [
+      "id",
+      "nombre"
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "nombre": "Ana"
+      },
+      {
+        "id": "2",
+        "nombre": "Luis"
+      }
+    ]
+  }
+}

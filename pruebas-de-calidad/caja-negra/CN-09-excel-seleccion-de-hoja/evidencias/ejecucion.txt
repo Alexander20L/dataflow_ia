@@ -1,0 +1,11 @@
+X01 una sola hoja                                           esperado=hoja Única, cabecera 1       obtenido=hoja=Única tabla=None cabecera=1                                       PASA
+X02 dos hojas: gana la de más celdas                        esperado=hoja Grande                  obtenido=hoja=Grande tabla=None cabecera=1                                      PASA
+X03 la hoja oculta mayor no se elige                        esperado=hoja Visible                 obtenido=hoja=Visible tabla=None cabecera=1                                     PASA
+X04 todas ocultas: se elige entre todas                     esperado=hoja B (más celdas)          obtenido=hoja=B tabla=None cabecera=1                                           PASA
+X05 títulos sobre la cabecera se saltan                     esperado=cabecera en la fila 4        obtenido=hoja=Informe tabla=None cabecera=4                                     PASA
+X06 una tabla con nombre gana a una hoja mayor sin tabla    esperado=tabla Ventas                 obtenido=hoja=ConTabla tabla=Ventas cabecera=1                                  PASA
+X07 entre dos tablas gana la de mayor área                  esperado=tabla Mayor                  obtenido=hoja=Tablas tabla=Mayor cabecera=8                                     PASA
+X08 empate: orden del libro                                 esperado=hoja Primera                 obtenido=hoja=Primera tabla=None cabecera=1                                     PASA
+X09 un CSV renombrado a .xlsx se rechaza al subir           esperado=422 con código               obtenido=422 UNSUPPORTED_FORMAT                                                 PASA
+X10 v2: otra tabla válida se analiza aparte; las notas se omiten esperado=Ventas + Clientes; Notas omitida obtenido=principal=Ventas juntas=['Clientes'] omitidas=['Notas'] versiones=2    PASA
+exit=0; duracion_s=18

@@ -1,0 +1,38 @@
+{
+  "prueba": "CB-11",
+  "bandit": {
+    "lineas_analizadas": 43303,
+    "hallazgos": 140,
+    "por_severidad": {
+      "LOW": 134,
+      "MEDIUM": 6
+    },
+    "por_regla": {
+      "B101": 127,
+      "B608": 3,
+      "B404": 2,
+      "B603": 2,
+      "B314": 2,
+      "B104": 1,
+      "B405": 1,
+      "B406": 1,
+      "B105": 1
+    }
+  },
+  "pip_audit": {
+    "paquetes": 64,
+    "vulnerabilidades": 2
+  },
+  "npm_audit": {
+    "por_severidad": {
+      "info": 0,
+      "low": 0,
+      "moderate": 7,
+      "high": 0,
+      "critical": 1,
+      "total": 8
+    },
+    "paquetes_afectados": 8
+  },
+  "veredicto": "OBSERVADO"
+}

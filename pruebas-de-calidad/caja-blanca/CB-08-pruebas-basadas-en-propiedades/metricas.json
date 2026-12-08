@@ -1,0 +1,10 @@
+{
+  "prueba": "CB-08",
+  "propiedades": 12,
+  "propiedades_que_se_cumplen": 12,
+  "ejemplos_por_propiedad": 300,
+  "ejemplos_totales": 3600,
+  "contraejemplos": 0,
+  "semilla": "fija (derandomize=True)",
+  "veredicto": "PASA"
+}

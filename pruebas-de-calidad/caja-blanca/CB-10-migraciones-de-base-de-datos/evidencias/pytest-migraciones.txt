@@ -1,0 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- D:\dataflow_ia\pruebas-de-calidad\.venv\Scripts\python.exe
+hypothesis profile 'default'
+rootdir: D:\dataflow_ia\apps\api
+configfile: pyproject.toml
+plugins: anyio-4.15.1, hypothesis-6.140.2, platformdirs-4.14.9
+collecting ... collected 25 items
+
+apps\api\tests\test_migration_0003.py::test_migration_preserves_history_endpoints_and_allows_independent_runs PASSED [  4%]
+apps\api\tests\test_migration_0003.py::test_migration_refuses_active_jobs_and_rolls_back_missing_objects PASSED [  8%]
+apps\api\tests\test_migration_0004.py::test_0004_is_additive_does_not_confirm_existing_tables_and_protects_history PASSED [ 12%]
+apps\api\tests\test_migration_0005.py::test_0005_is_additive_keeps_05_executions_and_protects_user_plans PASSED [ 16%]
+apps\api\tests\test_migration_0006.py::test_0006_is_additive_and_protects_approvals_and_lineage PASSED [ 20%]
+apps\api\tests\test_migration_0007.py::test_0007_is_additive_and_error_details_are_immutable PASSED [ 24%]
+apps\api\tests\test_migration_0008.py::test_0008_is_additive_and_ruleset_revisions_are_immutable PASSED [ 28%]
+apps\api\tests\test_migration_0009.py::test_0009_is_additive_and_metric_revisions_are_immutable PASSED [ 32%]
+apps\api\tests\test_migration_0010.py::test_0010_is_additive_and_dashboard_revisions_are_immutable PASSED [ 36%]
+apps\api\tests\test_migration_0011.py::test_0011_is_additive_and_report_revisions_are_immutable PASSED [ 40%]
+apps\api\tests\test_migration_0012.py::test_0012_is_additive_and_copilot_records_are_immutable PASSED [ 44%]
+apps\api\tests\test_migration_0018.py::test_0018_is_additive_and_text_audits_are_immutable PASSED [ 48%]
+apps\api\tests\test_migration_0019.py::test_0019_drops_the_policy_pipeline_and_keeps_everything_else PASSED [ 52%]
+apps\api\tests\test_migration_0020.py::test_0020_is_additive_and_feedback_is_append_only PASSED [ 56%]
+apps\api\tests\test_migration_0021.py::test_0021_is_additive_and_finding_feedback_is_append_only PASSED [ 60%]
+apps\api\tests\test_migration_0022.py::test_0022_is_additive_and_column_annotations_are_append_only PASSED [ 64%]
+apps\api\tests\test_migration_0023.py::test_0023_is_additive_and_annotation_details_are_append_only PASSED [ 68%]
+apps\api\tests\test_migration_0024.py::test_0024_is_additive_and_column_meanings_are_append_only PASSED [ 72%]
+apps\api\tests\test_migration_0025.py::test_0025_is_additive_and_meaning_marks_are_append_only PASSED [ 76%]
+apps\api\tests\test_migration_0026.py::test_0026_is_additive_and_investigation_controls_are_append_only PASSED [ 80%]
+apps\api\tests\test_migration_0027.py::test_0027_is_additive_and_dashboard_customizations_are_revisions PASSED [ 84%]
+apps\api\tests\test_migration_0028.py::test_0028_is_additive_and_targets_are_append_only PASSED [ 88%]
+apps\api\tests\test_migration_0029.py::test_0029_is_additive_and_limits_connection_attempts PASSED [ 92%]
+apps\api\tests\test_migration_0031.py::test_0031_is_additive_and_blocks_downgrade_with_pending_accounts PASSED [ 96%]
+apps\api\tests\test_migration_0032.py::test_0032_is_additive_and_reversible PASSED [100%]
+
+- generated xml file: D:\dataflow_ia\pruebas-de-calidad\caja-blanca\CB-10-migraciones-de-base-de-datos\evidencias\junit-migraciones.xml -
+======================= 25 passed in 160.71s (0:02:40) ========================
+exit=0

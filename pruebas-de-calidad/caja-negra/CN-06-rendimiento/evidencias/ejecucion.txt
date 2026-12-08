@@ -1,0 +1,29 @@
+etapas: [{'etapa': 'analysis', 'estado': 'done', 'segundos': 5.55}, {'etapa': 'comprehension', 'estado': 'done', 'segundos': 1.25}, {'etapa': 'exploration', 'estado': 'done', 'segundos': 0.59}, {'etapa': 'dashboard', 'estado': 'done', 'segundos': 0.51}, {'etapa': 'report', 'estado': 'done', 'segundos': 0.27}]
+/auth/me                                 clientes= 1 p50=   15.4 p95=   22.4 errores=0
+/projects                                clientes= 1 p50=   15.4 p95=   19.6 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes= 1 p50=   30.4 p95=   40.8 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes= 1 p50=   30.7 p95=   38.8 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes= 1 p50=   30.4 p95=   34.2 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes= 1 p50=   50.4 p95=   65.3 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes= 1 p50=   50.7 p95=   93.2 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes= 1 p50=   61.3 p95=   67.3 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes= 1 p50=   45.9 p95=   72.6 errores=0
+/auth/me                                 clientes=10 p50=   37.4 p95=   86.8 errores=0
+/projects                                clientes=10 p50=   56.6 p95=   93.5 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes=10 p50=   96.0 p95=  162.3 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes=10 p50=  105.7 p95=  138.2 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes=10 p50=  100.6 p95=  132.7 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes=10 p50=  184.9 p95=  213.1 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes=10 p50=  190.9 p95=  227.8 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes=10 p50=  230.1 p95=  333.1 errores=0
+/versions/908a4ce8-3f6c-4ded-9639-adfdb3 clientes=10 p50=  140.0 p95=  208.1 errores=0
+lectura: {'filas': 1000, 'mib': 0.03, 'estado': 'succeeded', 'segundos': 4.27, 'us_por_fila': 4267.16}
+lectura: {'filas': 10000, 'mib': 0.32, 'estado': 'succeeded', 'segundos': 5.29, 'us_por_fila': 528.57}
+lectura: {'filas': 100000, 'mib': 3.32, 'estado': 'succeeded', 'segundos': 13.65, 'us_por_fila': 136.51}
+lectura: {'filas': 1000000, 'mib': 34.17, 'estado': 'succeeded', 'segundos': 106.38, 'us_por_fila': 106.38}
+R1 lecturas, 1 cliente: peor p95 ≤ 1000 ms                        93.2 ms                                  PASA
+R2 lecturas, 10 clientes: peor p95 ≤ 2000 ms y 0 errores          333.1 ms, 0 errores                      PASA
+R3 aceptar un CSV de 44.3 MiB ≤ 10 s                              http 202 en 1.24 s                       PASA
+R4 leer 1 000 000 de filas dentro del plazo de proceso (300 s)    succeeded en 106.38 s                    PASA
+R5 tiempo por fila de 100 000 a 1 000 000 ≤ ×2                    ×0.78 (136.51 → 106.38 µs/fila)          PASA
+exit=0; duracion_s=844

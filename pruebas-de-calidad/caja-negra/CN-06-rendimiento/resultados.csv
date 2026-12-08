@@ -1,0 +1,6 @@
+requisito,descripcion,obtenido,resultado
+R1,"lecturas, 1 cliente: peor p95 ≤ 1000 ms",93.2 ms,PASA
+R2,"lecturas, 10 clientes: peor p95 ≤ 2000 ms y 0 errores","333.1 ms, 0 errores",PASA
+R3,aceptar un CSV de 44.3 MiB ≤ 10 s,http 202 en 1.24 s,PASA
+R4,leer 1 000 000 de filas dentro del plazo de proceso (300 s),succeeded en 106.38 s,PASA
+R5,tiempo por fila de 100 000 a 1 000 000 ≤ ×2,×0.78 (136.51 → 106.38 µs/fila),PASA

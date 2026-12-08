@@ -1,0 +1,33 @@
+R01  datos válidos                                                  esperado=201                          obtenido=201                            PASA
+R02  nombre de 1 carácter (bajo el mínimo)                          esperado=422                          obtenido=422 VALIDATION_ERROR           PASA
+R03  nombre de 2 caracteres (mínimo)                                esperado=201                          obtenido=201                            PASA
+R04  nombre de 80 caracteres (máximo)                               esperado=201                          obtenido=201                            PASA
+R05  nombre de 81 caracteres (sobre el máximo)                      esperado=422                          obtenido=422 VALIDATION_ERROR           PASA
+R06  nombre sólo con espacios                                       esperado=422                          obtenido=422 VALIDATION_ERROR           PASA
+R07  contraseña de 11 caracteres (bajo el mínimo)                   esperado=422                          obtenido=422 VALIDATION_ERROR           PASA
+R08  contraseña de 12 caracteres (mínimo)                           esperado=201                          obtenido=201                            PASA
+R09  contraseña de 128 caracteres (máximo)                          esperado=201                          obtenido=201                            PASA
+R10  contraseña de 129 caracteres (sobre el máximo)                 esperado=422                          obtenido=422 VALIDATION_ERROR           PASA
+R11  correo sin @                                                   esperado=422                          obtenido=422 VALIDATION_ERROR           PASA
+R12  correo de 254 caracteres (máximo)                              esperado=201                          obtenido=201                            PASA
+R13  correo de 255 caracteres (sobre el máximo)                     esperado=422                          obtenido=422 VALIDATION_ERROR           PASA
+R14  correo ya registrado                                           esperado=4xx (no crea otra cuenta)    obtenido=409 ACCOUNT_UNAVAILABLE        PASA
+V01  sin verificar no se puede crear un proyecto                    esperado=4xx                          obtenido=403 EMAIL_NOT_VERIFIED         PASA
+V02  código de 5 dígitos (formato inválido)                         esperado=422                          obtenido=422 VALIDATION_ERROR           PASA
+V03  reenviar antes de 60 s                                         esperado=429                          obtenido=429 EMAIL_RESEND_TOO_SOON      PASA
+V04  5 códigos incorrectos                                          esperado=rechazados (4xx)             obtenido=422 EMAIL_CODE_INVALID         PASA
+V05  código correcto tras agotar los 5 intentos                     esperado=4xx (bloqueado)              obtenido=422 EMAIL_CODE_EXPIRED         PASA
+V06  código correcto al primer intento                              esperado=200                          obtenido=200                            PASA
+V07  verificada ya puede crear un proyecto                          esperado=201                          obtenido=201                            PASA
+L01  credenciales correctas                                         esperado=200                          obtenido=200                            PASA
+L02  contraseña incorrecta                                          esperado=401                          obtenido=401 INVALID_CREDENTIALS        PASA
+L03  correo inexistente: misma respuesta que L02                    esperado=401 y mismo mensaje          obtenido=401 INVALID_CREDENTIALS mismo_mensaje=True PASA
+L04  16 intentos seguidos con un correo (límite 15)                 esperado=15×401 y 429 en el 16.º      obtenido=15×401, 16.º=429               PASA
+P01  pedir código para un correo existente                          esperado=202                          obtenido=202                            PASA
+P02  pedir código para un correo inexistente                        esperado=202 (no revela)              obtenido=202                            PASA
+P03  nueva contraseña de 11 caracteres                              esperado=422                          obtenido=422 VALIDATION_ERROR           PASA
+P04  código correcto y contraseña válida                            esperado=200                          obtenido=200                            PASA
+P05  la contraseña anterior deja de servir                          esperado=401                          obtenido=401 INVALID_CREDENTIALS        PASA
+P06  la contraseña nueva sirve                                      esperado=200                          obtenido=200                            PASA
+P07  reutilizar el mismo código                                     esperado=4xx                          obtenido=422 RESET_CODE_INVALID         PASA
+exit=0; duracion_s=12
