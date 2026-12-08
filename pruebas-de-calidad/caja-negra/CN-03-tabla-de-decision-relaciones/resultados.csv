@@ -1,0 +1,10 @@
+caso,regla,C1_nombre,C2_valores_existen,C3_clave,esperado,obtenido,resultado
+R1,C1 sí · C2 sí · C3 sí,sí,sí,sí,unida N:1; pedidos=hechos,"joined (En la vista general, cada «cli); papeles={'pedidos.csv': 'fact', 'clientes.csv': 'entity'}",PASA
+R2,C1 sí · C2 no · C3 sí,sí,no,sí,sin unir; tablas separadas,"not_joined (2 valor(es) de «cliente_id» no); papeles={'pedidos.csv': 'separate', 'clientes.csv': 'separate'}",PASA
+R3,C1 sí · C2 sí · C3 no (clave con repetidos),sí,sí,no,sin unir; tablas separadas,"sin relación; papeles={'pedidos.csv': 'separate', 'clientes.csv': 'separate'}",PASA
+R4,C1 no (otro nombre) · C2 sí · C3 sí,no,sí,sí,sin unir; tablas separadas,"sin relación; papeles={'pedidos.csv': 'separate', 'clientes.csv': 'separate'}",PASA
+R5,C1 sí por id_<tabla> · C2 sí · C3 sí,sí (id_clientes → id),sí,sí,unida N:1; pedidos=hechos,"joined (En la vista general, cada «cli); papeles={'pedidos.csv': 'fact', 'clientes.csv': 'entity'}",PASA
+R6,dos tablas de hechos → vista general por entidad,sí,sí,sí,clientes=entidad; se abre la vista general (10 reg.),"papeles={'pedidos.csv': 'fact', 'devoluciones.csv': 'fact', 'clientes.csv': 'entity'}; main=clientes (vista general); general=[('clientes (vista general)', 10)]",PASA
+R7,vista de hechos a dos pasos (líneas → productos → categorías),sí,sí,sí,la vista incluye nombre_producto y categoria,"columnas=['linea', 'producto_id', 'cantidad', 'nombre_producto', 'categoria_id', 'categoria']",PASA
+R8,la vista de hechos conserva los registros (N:1),sí,sí,sí,40 registros (= líneas),40 registros,PASA
+R9,sin relaciones se abre la tabla mayor,-,-,-,sin vistas; se abre pedidos.csv (30 reg.),vistas=0; abierta=pedidos.csv (None reg.) http=202,PASA

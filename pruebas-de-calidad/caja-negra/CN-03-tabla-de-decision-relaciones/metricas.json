@@ -1,0 +1,8 @@
+{
+  "prueba": "CN-03",
+  "reglas_de_la_tabla": 5,
+  "casos": 9,
+  "casos_que_pasan": 9,
+  "porcentaje": 100.0,
+  "veredicto": "PASA"
+}

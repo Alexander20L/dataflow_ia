@@ -1,0 +1,10 @@
+# Configuración de coverage.py para CB-01 (cobertura de sentencias y de ramas del backend).
+[run]
+branch = True
+source = dataflow
+data_file = pruebas-de-calidad/caja-blanca/CB-01-cobertura-backend/evidencias/.coverage
+
+[report]
+precision = 2
+show_missing = False
+skip_empty = True

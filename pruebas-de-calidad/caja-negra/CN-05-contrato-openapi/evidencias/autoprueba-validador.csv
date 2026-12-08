@@ -1,0 +1,8 @@
+caso,esperado,obtenido,resultado
+válido,acepta,acepta,PASA
+mínimo válido,acepta,acepta,PASA
+falta «column_id»,rechaza,rechaza: $: falta la propiedad obligatoria «column_id»,PASA
+uuid inválido,rechaza,rechaza: $.column_id: formato uuid inválido ('no-es-uuid'),PASA
+valor fuera del enum,rechaza,"rechaza: $.nature: no cumple ninguna alternativa de anyOf ([""$.nature: 'rara' no está en ['nominal', 'ordinal', 'discrete', 'continuous', 'temporal', 'unknown']""])",PASA
+tipo erróneo,rechaza,"rechaza: $.confirmed: se esperaba boolean, llegó str",PASA
+propiedad no documentada,rechaza,rechaza: $: propiedad no documentada «extra»,PASA

@@ -1,0 +1,10 @@
+id,linea,mutacion,clasificacion,justificacion
+destinations-003,80,embedded_ipv4: in → not in (2002::/16),equivalente,"Para una IPv6 fuera de 2002::/16, address.sixtofour ya vale None; para una 6to4 el mutante devuelve None, pero esas direcciones no son globales y is_public las rechaza igual. El resultado de decide no cambia."
+destinations-014,89,"is_public: split(""%"", 1) → split(""%"", 2)",equivalente,"Sólo se usa el primer elemento ([0]); con 1 o 2 cortes el primer elemento es el mismo."
+destinations-021,110,"is_denied: split(""%"", 1) → split(""%"", 2)",equivalente,Igual que destinations-014.
+statistics-044,184,"kruskal_wallis: ranks = [0.0] * n → [1.0] * n",equivalente,Todas las posiciones se sobrescriben en el bucle de rangos antes de leerse.
+statistics-057,201,"kruskal_wallis: zip(..., strict=True) → strict=False",equivalente,pooled y ranks tienen siempre la misma longitud n.
+statistics-084,203,"kruskal_wallis: zip(..., strict=True) → strict=False",equivalente,sums y kept tienen siempre la misma longitud.
+statistics-086,214,"benjamini_hochberg: previous = 1.0 → 2.0",equivalente,"En la primera vuelta value = min(previous, p·m/m) = p ≤ 1, y luego se recorta a 1; previous inicial nunca decide el resultado para p en [0, 1]."
+statistics-088,213,"benjamini_hochberg: adjusted = [0.0] * m → [1.0] * m",equivalente,Todas las posiciones se sobrescriben en el bucle.
+statistics-093,218,"benjamini_hochberg: min(1.0, value) → min(2.0, value)",equivalente,"value nunca supera 1: en la primera vuelta es p ≤ 1 y en las siguientes min(previous, …) con previous ≤ 1."

@@ -1,0 +1,3051 @@
+{
+  "state": "ready",
+  "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+  "reason": null,
+  "exploration": {
+    "rules_version": "investigation-v6",
+    "operation": "exploration.explore@6",
+    "scope": {
+      "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+      "version_id": "895cd168-f1d0-4d23-aafe-627fd918bbf6",
+      "comprehension_sha256": "2c3d133cf91b585a72f52dcb6215237b93260e05542148c7fecc347310309027",
+      "table_sha256": "3f16d4e0b4b91fe0006c4a252c575cf824efc162bdbafd6385ad7f44ee05010c"
+    },
+    "limits": {
+      "max_queries": 20,
+      "max_ai_proposals": 12,
+      "max_ai_calls": 3,
+      "ai_rows": 100,
+      "max_depth": 2,
+      "max_nodes": 30,
+      "max_children": 3,
+      "max_seconds": 295,
+      "max_cost_usd": "0.20"
+    },
+    "ai_state": "ready",
+    "ai_reason": null,
+    "proposals": [
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "baja"
+          ],
+          "aggregation": "mean"
+        },
+        "motive": "¿El promedio de gasto_mensual cambia según baja?",
+        "status": "accepted",
+        "reason": null,
+        "key": "factor|mean|gasto_mensual||baja||"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "canal"
+          ],
+          "aggregation": "mean"
+        },
+        "motive": "¿El promedio de gasto_mensual cambia según canal?",
+        "status": "accepted",
+        "reason": null,
+        "key": "factor|mean|gasto_mensual||canal||"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean"
+        },
+        "motive": "¿El promedio de gasto_mensual cambia según segmento?",
+        "status": "accepted",
+        "reason": null,
+        "key": "factor|mean|gasto_mensual||segmento||"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "stratified",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "segmento",
+            "cuartil de cliente"
+          ],
+          "aggregation": "mean"
+        },
+        "motive": "¿La diferencia de el promedio de gasto_mensual entre los grupos de segmento se mantiene al tener en cuenta cuartil de cliente?",
+        "status": "accepted",
+        "reason": null,
+        "key": "stratified|mean|gasto_mensual||segmento,cuartil de cliente||"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "stratified",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "segmento",
+            "cuartil de antiguedad_meses"
+          ],
+          "aggregation": "mean"
+        },
+        "motive": "¿La diferencia de el promedio de gasto_mensual entre los grupos de segmento se mantiene al tener en cuenta cuartil de antiguedad_meses?",
+        "status": "accepted",
+        "reason": null,
+        "key": "stratified|mean|gasto_mensual||segmento,cuartil de antiguedad_meses||"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "cuartil de cliente"
+          ],
+          "aggregation": "mean"
+        },
+        "motive": "¿El promedio de gasto_mensual cambia según cuartil de cliente?",
+        "status": "accepted",
+        "reason": null,
+        "key": "factor|mean|gasto_mensual||cuartil de cliente||"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "cuartil de antiguedad_meses"
+          ],
+          "aggregation": "mean"
+        },
+        "motive": "¿El promedio de gasto_mensual cambia según cuartil de antiguedad_meses?",
+        "status": "accepted",
+        "reason": null,
+        "key": "factor|mean|gasto_mensual||cuartil de antiguedad_meses||"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "top",
+          "measure": "cliente",
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean",
+          "limit": 10
+        },
+        "motive": "¿Qué segmento concentra más cliente?",
+        "status": "accepted",
+        "reason": null,
+        "key": "top|mean|cliente||segmento||10"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "top",
+          "measure": "cliente",
+          "dimensions": [
+            "canal"
+          ],
+          "aggregation": "mean",
+          "limit": 10
+        },
+        "motive": "¿Qué canal concentra más cliente?",
+        "status": "accepted",
+        "reason": null,
+        "key": "top|mean|cliente||canal||10"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "aggregate",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean"
+        },
+        "motive": "¿Cómo se relacionan segmento y gasto_mensual?",
+        "status": "accepted",
+        "reason": null,
+        "key": "aggregate|mean|gasto_mensual||segmento||"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "aggregate",
+          "measure": "cliente",
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean"
+        },
+        "motive": "¿A también destaca en cliente?",
+        "status": "accepted",
+        "reason": null,
+        "key": "aggregate|mean|cliente||segmento||"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "aggregate",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "canal"
+          ],
+          "aggregation": "mean",
+          "filter_column": "segmento",
+          "filter_value": "A"
+        },
+        "motive": "¿Cómo se reparte gasto_mensual de A según canal?",
+        "status": "accepted",
+        "reason": null,
+        "key": "aggregate|mean|gasto_mensual||canal|segmento=A|"
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "rate",
+          "dimensions": [],
+          "target": "baja"
+        },
+        "motive": "¿Qué proporción de registros tiene cada valor de baja?",
+        "status": "accepted",
+        "reason": null,
+        "key": "rate|||||||baja="
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "rate",
+          "dimensions": [
+            "segmento"
+          ],
+          "target": "baja"
+        },
+        "motive": "¿La proporción de baja cambia según segmento?",
+        "status": "accepted",
+        "reason": null,
+        "key": "rate||||segmento|||baja="
+      },
+      {
+        "origin": "rule",
+        "query": {
+          "kind": "outliers",
+          "measure": "cliente",
+          "dimensions": []
+        },
+        "motive": "¿Hay valores inusuales de cliente?",
+        "status": "accepted",
+        "reason": null,
+        "key": "outliers||cliente||||"
+      },
+      {
+        "origin": "ai",
+        "query": {
+          "kind": "aggregate",
+          "measure": "cliente",
+          "dimensions": [
+            "baja"
+          ],
+          "aggregation": "mean"
+        },
+        "motive": "¿Cambia el promedio de cliente según baja?",
+        "status": "accepted",
+        "reason": null,
+        "key": "aggregate|mean|cliente||baja||"
+      },
+      {
+        "origin": "ai",
+        "query": {
+          "kind": "aggregate",
+          "measure": "cliente",
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "sum"
+        },
+        "motive": "Sumar una medida que no es aditiva.",
+        "status": "rejected",
+        "reason": "cliente no es aditiva: no se suma (usa mean o median).",
+        "key": null
+      },
+      {
+        "origin": "ai",
+        "query": {
+          "kind": "aggregate",
+          "dimensions": [
+            "Columna inventada"
+          ],
+          "aggregation": "count"
+        },
+        "motive": "Una columna que no existe.",
+        "status": "rejected",
+        "reason": "«Columna inventada» no es una dimensión (nominal u ordinal) de la tabla.",
+        "key": null
+      }
+    ],
+    "results": [
+      {
+        "key": "factor|mean|gasto_mensual||baja||",
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "measure_b": null,
+          "dimensions": [
+            "baja"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de gasto_mensual por baja",
+        "method": "Promedio de gasto_mensual sobre las filas con valor; intervalo t al 95 %. Cifras redondeadas a 6 decimales.",
+        "columns": [
+          "baja",
+          "Promedio de gasto_mensual",
+          "IC 95 % inferior",
+          "IC 95 % superior",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "No"
+            ],
+            "rows": 608,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "93.124030",
+                "evidence_id": "8352843dca63c4d7c89aae348955ed63770d50bad3a15e564b4317b22e6df9a0"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "90.468607",
+                "evidence_id": "8428c44d5bc45c3a52e2cf4149b51a6857505e2696fb08aeeab09e0ceaae28c4"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "95.779452",
+                "evidence_id": "400efaed51c57925e0eb2eaa1cb8a9c1711f78bf3d1b5dd5c44ec626fd8c4a74"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Sí"
+            ],
+            "rows": 192,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "91.309479",
+                "evidence_id": "c289bf85f9f13cf3699c067c22d46963b00bffc7d06841077e4482bf6865b10d"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "86.827290",
+                "evidence_id": "1dc7b09367c1c91f0c09531ee621c04bd1e2713ddc6e44d46724e0f5b4cad8b6"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "95.791669",
+                "evidence_id": "43768b1545608c983cb3611115a74238a57b1fe0070118a058999063d4039983"
+              }
+            ]
+          }
+        ],
+        "total_groups": 2,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": false,
+        "judged_by": "rules",
+        "reason": "Hipótesis descartada. Entre el grupo más alto (No) y el más bajo (Sí) hay una diferencia del 2.0 % respecto al promedio de los grupos. Los grupos tienen valores parecidos.",
+        "test": {
+          "name": "kruskal_wallis",
+          "statistic": "0.6242",
+          "df": 1,
+          "p_value": "0.429473",
+          "q_value": "0.536841",
+          "effect_name": "epsilon_squared",
+          "effect": "0.0008",
+          "groups": 2,
+          "method": "Prueba de Kruskal-Wallis (con corrección por empates) sobre los grupos con al menos 10 registros; épsilon cuadrado como tamaño del efecto."
+        },
+        "control": null
+      },
+      {
+        "key": "factor|mean|gasto_mensual||canal||",
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "measure_b": null,
+          "dimensions": [
+            "canal"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de gasto_mensual por canal",
+        "method": "Promedio de gasto_mensual sobre las filas con valor; intervalo t al 95 %. Cifras redondeadas a 6 decimales.",
+        "columns": [
+          "canal",
+          "Promedio de gasto_mensual",
+          "IC 95 % inferior",
+          "IC 95 % superior",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "Web"
+            ],
+            "rows": 258,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "96.044496",
+                "evidence_id": "45c9c96711b8ebec449a215261add6ea7cb46f5231916212d24d69245954f5dc"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "92.024064",
+                "evidence_id": "36ab7857321789b44488a34b5e58f2c287ea20d95189003210073d520231c2b5"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "100.064928",
+                "evidence_id": "a59cf36c4acadbf2f5511760fbd08b5a89156a2c4446f5cf4969c9bc02b972f3"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Teléfono"
+            ],
+            "rows": 273,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "91.759853",
+                "evidence_id": "a9bd41b17368a8d12f73a287b493b73aaa6e81bbd51b1e92079e2d303105e973"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "87.915227",
+                "evidence_id": "10bd4ff653cb75e36198cb3d110e313a92427b7e7f2d429420df336b0e8fd154"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "95.604480",
+                "evidence_id": "9a3e77899b06ea699dab56fc60d9f829ef9a187f3a9681a9c24421b9f5cd9158"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Tienda"
+            ],
+            "rows": 269,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "90.412305",
+                "evidence_id": "696a663c4450d83313cfbf3a05c11110499ae6ca741a4af3cee5b165356a5ab5"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "86.392769",
+                "evidence_id": "8a3c5c8f4c0bac8b77a94b6e92189e7926e0f85fd89812bbba4e2a9d93aaab1c"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "94.431840",
+                "evidence_id": "7acc4705c4ca120a15670bc6e40cfe7beb4a4acb4ddc8ed185b0f114a0293da1"
+              }
+            ]
+          }
+        ],
+        "total_groups": 3,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": false,
+        "judged_by": "ai",
+        "reason": "Hipótesis descartada. Sin diferencias destacables entre grupos.",
+        "test": {
+          "name": "kruskal_wallis",
+          "statistic": "3.0103",
+          "df": 2,
+          "p_value": "0.221989",
+          "q_value": "0.369982",
+          "effect_name": "epsilon_squared",
+          "effect": "0.0038",
+          "groups": 3,
+          "method": "Prueba de Kruskal-Wallis (con corrección por empates) sobre los grupos con al menos 10 registros; épsilon cuadrado como tamaño del efecto."
+        },
+        "control": null
+      },
+      {
+        "key": "factor|mean|gasto_mensual||segmento||",
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "measure_b": null,
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de gasto_mensual por segmento",
+        "method": "Promedio de gasto_mensual sobre las filas con valor; intervalo t al 95 %. Cifras redondeadas a 6 decimales.",
+        "columns": [
+          "segmento",
+          "Promedio de gasto_mensual",
+          "IC 95 % inferior",
+          "IC 95 % superior",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "A"
+            ],
+            "rows": 188,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "118.214574",
+                "evidence_id": "1ea6db7686273a006ca2f150baa5e9d4fb99057a84af69ae7af60e1772453727"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "114.505952",
+                "evidence_id": "44beeb9b21904c5f551540924a88171bbdbbe3bb858caf9aa0fbe5abe474502d"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "121.923197",
+                "evidence_id": "7d52a5eb420e23844f4dcec40b0deb5558dd881571186c3a9d39e5f47d929e60"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "B"
+            ],
+            "rows": 208,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "103.015962",
+                "evidence_id": "5c3b86e9fe4fe5d1682055f0731b2b25f2463849f33368c54e969e111408796b"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "99.524169",
+                "evidence_id": "c89af31921a2d6ad385247469a3aecd8bc8b6de579de2029bdcf19fa42dcd103"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "106.507754",
+                "evidence_id": "412f7f7ffa35f8b875531e484b726a74cc75c3c8f71c9926e4189fb33afa2443"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "C"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "90.496700",
+                "evidence_id": "81d17c6212c9884597d72f8e8e3fb1cd246a81c3d9ad14151d95c78af6123bb4"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "86.969086",
+                "evidence_id": "e67501b7528d4238f5c146a96e62084f8fa8e9902f3f1773853969e729b28869"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "94.024314",
+                "evidence_id": "a295c92dddb46cc9357cf73810aadfe593be4988d97e00f37b84f08c9fe08b23"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "D"
+            ],
+            "rows": 204,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "60.783480",
+                "evidence_id": "193c9832bdf5723fe9e3fe1591546d3c9f1259546e1c5a6fa930785fc953e019"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "57.363414",
+                "evidence_id": "9d20b9e481cbf0d3888f677eef5ecc4ce8bcaa39afa161cc4268c1ab3d3bec6a"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "64.203547",
+                "evidence_id": "d7dff5d6d34c8f9c712f6309cb3c04350d3faab017d04444cb643a86820b19c2"
+              }
+            ]
+          }
+        ],
+        "total_groups": 4,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": true,
+        "judged_by": "ai",
+        "reason": "Hallazgo secundario. Sin diferencias destacables entre grupos.",
+        "test": {
+          "name": "kruskal_wallis",
+          "statistic": "327.6918",
+          "df": 3,
+          "p_value": "0",
+          "q_value": "0.000000",
+          "effect_name": "epsilon_squared",
+          "effect": "0.4101",
+          "groups": 4,
+          "method": "Prueba de Kruskal-Wallis (con corrección por empates) sobre los grupos con al menos 10 registros; épsilon cuadrado como tamaño del efecto."
+        },
+        "control": null
+      },
+      {
+        "key": "stratified|mean|gasto_mensual||segmento,cuartil de cliente||",
+        "query": {
+          "kind": "stratified",
+          "measure": "gasto_mensual",
+          "measure_b": null,
+          "dimensions": [
+            "segmento",
+            "cuartil de cliente"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de gasto_mensual por segmento, teniendo en cuenta cuartil de cliente",
+        "method": "Para cada segmento, el promedio de gasto_mensual observada y la esperada sólo por su composición en cuartil de cliente (estandarización indirecta); sólo cuentan los grupos con al menos 10 registros.",
+        "columns": [
+          "segmento",
+          "cuartil de cliente",
+          "Observado",
+          "Esperado por cuartil de cliente",
+          "Diferencia",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "A"
+            ],
+            "rows": 188,
+            "figures": [
+              {
+                "label": "Observado",
+                "value": "118.214574",
+                "evidence_id": "a535ab69c55371d70bf2b9171ae892e877c144339455a7dd2ce66606e29e5290"
+              },
+              {
+                "label": "Esperado por cuartil de cliente",
+                "value": "92.919677",
+                "evidence_id": "9baa9eb92c1de6fa7c3f551468f8a0a2843b519d31683a370df9be0b42c4cc3b"
+              },
+              {
+                "label": "Diferencia",
+                "value": "25.294897",
+                "evidence_id": "c7a396b538479961d20ab6e052743ec52fd3faa15be4c7de4e7d9671818674e2"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "B"
+            ],
+            "rows": 208,
+            "figures": [
+              {
+                "label": "Observado",
+                "value": "103.015962",
+                "evidence_id": "0805df25b23dfc49da0f06a96a12af6615a67a8643a153d1beb2f06c88e2eb51"
+              },
+              {
+                "label": "Esperado por cuartil de cliente",
+                "value": "93.008103",
+                "evidence_id": "a05f2a09f83425b369cd15308f600c7daa635eae1a5ff492677c2a4df0cd13d8"
+              },
+              {
+                "label": "Diferencia",
+                "value": "10.007859",
+                "evidence_id": "5d0472f59e000d4b8f8c614ae012cc73bdd3fedd4b88b7c24bf2e4bf725b107b"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "C"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Observado",
+                "value": "90.496700",
+                "evidence_id": "0bf90eff4cb6096ff3504d323fb3f4bb085c2b64aa5fd3d876bf7f648662ca07"
+              },
+              {
+                "label": "Esperado por cuartil de cliente",
+                "value": "92.491813",
+                "evidence_id": "0c01731869f6b234230208018cb70ff314e61a03c0be09855b056b56feb718fc"
+              },
+              {
+                "label": "Diferencia",
+                "value": "-1.995113",
+                "evidence_id": "55bc188a0336365a3aa47ab538ae5b15cf39da06a7ea32051797345bf2152374"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "D"
+            ],
+            "rows": 204,
+            "figures": [
+              {
+                "label": "Observado",
+                "value": "60.783480",
+                "evidence_id": "1b3267eae0bc968944e4dc822ca3e135ddc24324b8dbfc59cf998362b28af392"
+              },
+              {
+                "label": "Esperado por cuartil de cliente",
+                "value": "92.342563",
+                "evidence_id": "3f052738c71b0d17e6a018274f7fe4f3e76549382ecafdb8cd948d4c7b72553b"
+              },
+              {
+                "label": "Diferencia",
+                "value": "-31.559082",
+                "evidence_id": "e766642a6fc63bc8a3979d5a6dcc523df3349b6db3133ef7b4efd19b3e7ee089"
+              }
+            ]
+          }
+        ],
+        "total_groups": 4,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": true,
+        "judged_by": "rules",
+        "reason": "Hallazgo relevante. La diferencia se mantiene al tener en cuenta cuartil de cliente: de 57,43 entre grupos de segmento a 56,85 descontando lo que explica la composición por cuartil de cliente.",
+        "test": null,
+        "control": {
+          "control": "cuartil de cliente",
+          "raw_gap": "57.43",
+          "residual_gap": "56.85",
+          "verdict": "holds",
+          "text": "La diferencia se mantiene al tener en cuenta cuartil de cliente: de 57,43 entre grupos de segmento a 56,85 descontando lo que explica la composición por cuartil de cliente."
+        }
+      },
+      {
+        "key": "stratified|mean|gasto_mensual||segmento,cuartil de antiguedad_meses||",
+        "query": {
+          "kind": "stratified",
+          "measure": "gasto_mensual",
+          "measure_b": null,
+          "dimensions": [
+            "segmento",
+            "cuartil de antiguedad_meses"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de gasto_mensual por segmento, teniendo en cuenta cuartil de antiguedad_meses",
+        "method": "Para cada segmento, el promedio de gasto_mensual observada y la esperada sólo por su composición en cuartil de antiguedad_meses (estandarización indirecta); sólo cuentan los grupos con al menos 10 registros.",
+        "columns": [
+          "segmento",
+          "cuartil de antiguedad_meses",
+          "Observado",
+          "Esperado por cuartil de antiguedad_meses",
+          "Diferencia",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "A"
+            ],
+            "rows": 188,
+            "figures": [
+              {
+                "label": "Observado",
+                "value": "118.214574",
+                "evidence_id": "8ea7f6dbd7fdc022b178af1c2164d40f48929dcddae91ce75f411fca45bd364c"
+              },
+              {
+                "label": "Esperado por cuartil de antiguedad_meses",
+                "value": "92.512916",
+                "evidence_id": "9008dd49b43f517aec1054808b71229681b6f14f251e906dd782b43823d76dba"
+              },
+              {
+                "label": "Diferencia",
+                "value": "25.701659",
+                "evidence_id": "fc8ab1eaf5f61fa295b37b6125bb46995204e624e5f9dfbc55f348b8d5498a7a"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "B"
+            ],
+            "rows": 208,
+            "figures": [
+              {
+                "label": "Observado",
+                "value": "103.015962",
+                "evidence_id": "c7c204a384368bbd5c85789ed4d6348529aab01ec10ba6ccd39190ed4c142fb3"
+              },
+              {
+                "label": "Esperado por cuartil de antiguedad_meses",
+                "value": "92.739703",
+                "evidence_id": "1d11276a3715a8242d40dbaa3fc9edef5255a9936a45e554ef84f97caad8e9f4"
+              },
+              {
+                "label": "Diferencia",
+                "value": "10.276259",
+                "evidence_id": "e8951acf5553a4d34c5a7045842e7f4c7bc34302740550574f0235ebc5fca81c"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "C"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Observado",
+                "value": "90.496700",
+                "evidence_id": "58d810a97ba63bacaee43ed61f72c4649fe100762173beaa08b1e505a518b5d9"
+              },
+              {
+                "label": "Esperado por cuartil de antiguedad_meses",
+                "value": "92.836138",
+                "evidence_id": "a536999ef5ac16a2e50f0cfddaf432b5e41d3e2b12202de9c59028d2a6028d15"
+              },
+              {
+                "label": "Diferencia",
+                "value": "-2.339438",
+                "evidence_id": "0d6b2283834d2e37f3f05845f7345bb601eeed7233730102a619ba26b16e4653"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "D"
+            ],
+            "rows": 204,
+            "figures": [
+              {
+                "label": "Observado",
+                "value": "60.783480",
+                "evidence_id": "38ca403019fa69f1e43e1d4c44be00bb96ee829a3309d9776177dbe92890c802"
+              },
+              {
+                "label": "Esperado por cuartil de antiguedad_meses",
+                "value": "92.653511",
+                "evidence_id": "7669ad208e51ccb6db9e4ac4cddf05f220117ec6e51512d8788affb0b6c77216"
+              },
+              {
+                "label": "Diferencia",
+                "value": "-31.870030",
+                "evidence_id": "36b6279e3f4b33e23307abc62bfab974564b66caebd2eb4b492fa097b28b9663"
+              }
+            ]
+          }
+        ],
+        "total_groups": 4,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": true,
+        "judged_by": "rules",
+        "reason": "Hallazgo relevante. La diferencia se mantiene al tener en cuenta cuartil de antiguedad_meses: de 57,43 entre grupos de segmento a 57,57 descontando lo que explica la composición por cuartil de antiguedad_meses.",
+        "test": null,
+        "control": {
+          "control": "cuartil de antiguedad_meses",
+          "raw_gap": "57.43",
+          "residual_gap": "57.57",
+          "verdict": "holds",
+          "text": "La diferencia se mantiene al tener en cuenta cuartil de antiguedad_meses: de 57,43 entre grupos de segmento a 57,57 descontando lo que explica la composición por cuartil de antiguedad_meses."
+        }
+      },
+      {
+        "key": "factor|mean|gasto_mensual||cuartil de cliente||",
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "measure_b": null,
+          "dimensions": [
+            "cuartil de cliente"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de gasto_mensual por cuartil de cliente",
+        "method": "Promedio de gasto_mensual sobre las filas con valor; intervalo t al 95 %. Cifras redondeadas a 6 decimales.",
+        "columns": [
+          "cuartil de cliente",
+          "Promedio de gasto_mensual",
+          "IC 95 % inferior",
+          "IC 95 % superior",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "Q4 (más de 600.25)"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "96.094750",
+                "evidence_id": "9945791577ad6284b8f8b61043b5455499b7b654868623f155036118e207f888"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "91.386311",
+                "evidence_id": "cae193b33db97729cec91a4291e89848c8deec5e8070e470d5b9d6e7b6bea072"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "100.803189",
+                "evidence_id": "499920dd2abe564fe6225d440ab2a1171fd971899ae9685d7dde015c935452eb"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Q3 (400.5 a 600.25)"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "94.081800",
+                "evidence_id": "3fdd4402eb579e68094c8c487ebfdf20664a5b640c81b18cf74d5f6902689e7d"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "89.531324",
+                "evidence_id": "2b7fbaeaff41447776955c88e528fa358cdb97cf8df85688ff603ea05be1cffd"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "98.632276",
+                "evidence_id": "bb68fa4357fba092ad3c64face9744070ec11349f690822b1d41d20a9c907c09"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Q2 (200.75 a 400.5)"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "92.110550",
+                "evidence_id": "caa0e870ed21ba56f6afcd53597953323bf8ef8df19b20a4b1778ac233741b80"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "87.677192",
+                "evidence_id": "cf5c29943c88fce89e04806d2447fe1980a5afb82e7ce233611ad14bbedfadbf"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "96.543908",
+                "evidence_id": "ab3214fb67da889791b2ea830ea2bce7ac3c84f8b6e39158ccf4fec95dcf92a8"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Q1 (hasta 200.75)"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "88.467050",
+                "evidence_id": "198a4b296a15b377556478782ade8a9178577c9035ad0a8ccb7b3be6db6dc546"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "83.849486",
+                "evidence_id": "a9b5796ebace4e469b78b6453f8df2ec6a7c83c741784c2b76914976809701da"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "93.084614",
+                "evidence_id": "c518cca6c736e779c8d203f9c9929c8a16016d6c8e82c0f49478287803f92347"
+              }
+            ]
+          }
+        ],
+        "total_groups": 4,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": false,
+        "judged_by": "ai",
+        "reason": "Hipótesis descartada. Sin diferencias destacables entre grupos.",
+        "test": {
+          "name": "kruskal_wallis",
+          "statistic": "5.2198",
+          "df": 3,
+          "p_value": "0.156391",
+          "q_value": "0.369982",
+          "effect_name": "epsilon_squared",
+          "effect": "0.0065",
+          "groups": 4,
+          "method": "Prueba de Kruskal-Wallis (con corrección por empates) sobre los grupos con al menos 10 registros; épsilon cuadrado como tamaño del efecto."
+        },
+        "control": null
+      },
+      {
+        "key": "factor|mean|gasto_mensual||cuartil de antiguedad_meses||",
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "measure_b": null,
+          "dimensions": [
+            "cuartil de antiguedad_meses"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de gasto_mensual por cuartil de antiguedad_meses",
+        "method": "Promedio de gasto_mensual sobre las filas con valor; intervalo t al 95 %. Cifras redondeadas a 6 decimales.",
+        "columns": [
+          "cuartil de antiguedad_meses",
+          "Promedio de gasto_mensual",
+          "IC 95 % inferior",
+          "IC 95 % superior",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "Q4 (más de 53)"
+            ],
+            "rows": 193,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "95.864922",
+                "evidence_id": "481ecf134305f4f07a422fd3b903c09417f6ca5e2198d0ff46afd18c0029ecd2"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "91.180617",
+                "evidence_id": "b376bac90ad945eca2ecb13487ce7baa4e70ec6d2c2630cc36b988177a889b1d"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "100.549228",
+                "evidence_id": "16031d48c3203949b5ba0ef43117e7f0760cf2787bd1451b950fe3b237f5d4c6"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Q2 (20 a 36)"
+            ],
+            "rows": 193,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "92.471088",
+                "evidence_id": "86af8023261667c2bf36a9ff4761398f9116796e125f92082f714e573ed3b607"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "87.983236",
+                "evidence_id": "82090f28ac6d86ca0e605d0d8c471c7aed4b479b571b9b8e40d7f40e84604d3c"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "96.958940",
+                "evidence_id": "ad4638cf14b22c3977d714ab01ac2985259e4711ccb99852fdeb70e173bb80ba"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Q3 (36 a 53)"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "91.898800",
+                "evidence_id": "ef803866a753e82d71111894663887e04bc74d13a810bf62a556804051757823"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "87.266821",
+                "evidence_id": "b5309b4452cdfa076fab3727c6805b9693462dd5162bae4606208fbd1623c308"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "96.530779",
+                "evidence_id": "0474774b9e476c03c0012ceb11505f998105166ca3feb5271f5d95631e17b8f0"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Q1 (hasta 20)"
+            ],
+            "rows": 214,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "90.758037",
+                "evidence_id": "e7f70d41856f385f39e97e341aac9dea280907e3f22a21aa717c2498cf6d3317"
+              },
+              {
+                "label": "IC 95 % inferior",
+                "value": "86.223216",
+                "evidence_id": "35574b4ebd0f62b92960c6861d99a9ea637670e6c24700082fcb01fa4ed806cf"
+              },
+              {
+                "label": "IC 95 % superior",
+                "value": "95.292859",
+                "evidence_id": "449ab46184237ef29df42bc59aafb36ab735d7c745eb9c936e8c265245a439bd"
+              }
+            ]
+          }
+        ],
+        "total_groups": 4,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": false,
+        "judged_by": "ai",
+        "reason": "Hipótesis descartada. Sin diferencias destacables entre grupos.",
+        "test": {
+          "name": "kruskal_wallis",
+          "statistic": "1.6804",
+          "df": 3,
+          "p_value": "0.641298",
+          "q_value": "0.641298",
+          "effect_name": "epsilon_squared",
+          "effect": "0.0021",
+          "groups": 4,
+          "method": "Prueba de Kruskal-Wallis (con corrección por empates) sobre los grupos con al menos 10 registros; épsilon cuadrado como tamaño del efecto."
+        },
+        "control": null
+      },
+      {
+        "key": "top|mean|cliente||segmento||10",
+        "query": {
+          "kind": "top",
+          "measure": "cliente",
+          "measure_b": null,
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": 10,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Primeros 10 de segmento por promedio de cliente",
+        "method": "Promedio simple, redondeado a 6 decimales.",
+        "columns": [
+          "segmento",
+          "Promedio de cliente",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "B"
+            ],
+            "rows": 208,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "423.355769",
+                "evidence_id": "d00094c60be27b8ebad3023e088a816a47cc6d2cdfd9de4caf396aa1b283cf18"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "A"
+            ],
+            "rows": 188,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "414.936170",
+                "evidence_id": "3244f30cf39f77ba13665b0f34d78e11b3631a776bfaa4540b0cfbc888772cb6"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "C"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "391.560000",
+                "evidence_id": "d31b98d9b227bb27bcf1e7cc05f5e34409e449e8a84ea7e57e081f7bf9f9c47e"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "D"
+            ],
+            "rows": 204,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "372.656863",
+                "evidence_id": "5a80b9e3bfd60b5551aeba65bbf3bf83cc82813059547e90614adb7c7e8249c2"
+              }
+            ]
+          }
+        ],
+        "total_groups": 4,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": false,
+        "judged_by": "ai",
+        "reason": "Hipótesis descartada. Sin diferencias destacables entre grupos.",
+        "test": null,
+        "control": null
+      },
+      {
+        "key": "top|mean|cliente||canal||10",
+        "query": {
+          "kind": "top",
+          "measure": "cliente",
+          "measure_b": null,
+          "dimensions": [
+            "canal"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": 10,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Primeros 10 de canal por promedio de cliente",
+        "method": "Promedio simple, redondeado a 6 decimales.",
+        "columns": [
+          "canal",
+          "Promedio de cliente",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "Web"
+            ],
+            "rows": 258,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "410.399225",
+                "evidence_id": "8c9e53fb59a16c01dae5a7f56c9b52cf9f2b53de497ed7b3eac8a446e6892d7d"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Teléfono"
+            ],
+            "rows": 273,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "397.421245",
+                "evidence_id": "bba64f32a12b8d19adabc3279bff2e0a6e5347082eb961f5b753636a34e28811"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Tienda"
+            ],
+            "rows": 269,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "394.130112",
+                "evidence_id": "b0386503d19abb01889b506106924c99e67422eb6f185fe2dc2fd60480775eae"
+              }
+            ]
+          }
+        ],
+        "total_groups": 3,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": false,
+        "judged_by": "ai",
+        "reason": "Hipótesis descartada. Sin diferencias destacables entre grupos.",
+        "test": null,
+        "control": null
+      },
+      {
+        "key": "aggregate|mean|gasto_mensual||segmento||",
+        "query": {
+          "kind": "aggregate",
+          "measure": "gasto_mensual",
+          "measure_b": null,
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de gasto_mensual por segmento",
+        "method": "Promedio simple, redondeado a 6 decimales.",
+        "columns": [
+          "segmento",
+          "Promedio de gasto_mensual",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "A"
+            ],
+            "rows": 188,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "118.214574",
+                "evidence_id": "295c3e1fab857552d157805d0c20b37dc10d3acc3aa61562e757f1ca42f960b4"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "B"
+            ],
+            "rows": 208,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "103.015962",
+                "evidence_id": "39f1323b501b1988b74469e5c7b1ef5725de620b62a31b7a6954594a6dcafd89"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "C"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "90.496700",
+                "evidence_id": "71c13132c5ed17dfc7ebbf51d16cbc20230c988146db1710f0c8be6f2bbed62e"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "D"
+            ],
+            "rows": 204,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "60.783480",
+                "evidence_id": "3d5254919d6d44d7b50b2dcb891530b70bdc488ff9b38120a8c4d27c3108a180"
+              }
+            ]
+          }
+        ],
+        "total_groups": 4,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": true,
+        "judged_by": "ai",
+        "reason": "Hallazgo secundario. Sin diferencias destacables entre grupos.",
+        "test": null,
+        "control": null
+      },
+      {
+        "key": "aggregate|mean|cliente||segmento||",
+        "query": {
+          "kind": "aggregate",
+          "measure": "cliente",
+          "measure_b": null,
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de cliente por segmento",
+        "method": "Promedio simple, redondeado a 6 decimales.",
+        "columns": [
+          "segmento",
+          "Promedio de cliente",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "B"
+            ],
+            "rows": 208,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "423.355769",
+                "evidence_id": "03f73b2ae8c8de77bd546ecaaea1094235ef8b87055df0194aa916cce5b81227"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "A"
+            ],
+            "rows": 188,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "414.936170",
+                "evidence_id": "a1c88c6876e051e0533cf3f1e5fa64863f91a6686c80f9ded7a103f10c482d08"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "C"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "391.560000",
+                "evidence_id": "5b799f7369011f7f508a8dafdbe6c587cf8af21fbf6630d6ae519583cfba3281"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "D"
+            ],
+            "rows": 204,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "372.656863",
+                "evidence_id": "0971183abf86b4b0c8446069a45a1c0fe240b6bc9721f867a54bb39700beda7f"
+              }
+            ]
+          }
+        ],
+        "total_groups": 4,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": false,
+        "judged_by": "rules",
+        "reason": "Hipótesis descartada. Entre el grupo más alto (B) y el más bajo (D) hay una diferencia del 12.7 % respecto al promedio de los grupos. Los grupos tienen valores parecidos.",
+        "test": null,
+        "control": null
+      },
+      {
+        "key": "aggregate|mean|gasto_mensual||canal|segmento=A|",
+        "query": {
+          "kind": "aggregate",
+          "measure": "gasto_mensual",
+          "measure_b": null,
+          "dimensions": [
+            "canal"
+          ],
+          "aggregation": "mean",
+          "filter_column": "segmento",
+          "filter_value": "A",
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de gasto_mensual por canal (segmento = A)",
+        "method": "Promedio simple, redondeado a 6 decimales.",
+        "columns": [
+          "canal",
+          "Promedio de gasto_mensual",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "Teléfono"
+            ],
+            "rows": 54,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "119.645000",
+                "evidence_id": "42f340f468e4a3f06d41e7effaf9797df49283c016d4b8ee374ca2139eb5c3f6"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Web"
+            ],
+            "rows": 73,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "118.657945",
+                "evidence_id": "a61aa88821cc5707e7452bf8a6c9e2d2d3b33b25f0a8fbfa6b6e2988e55d5722"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Tienda"
+            ],
+            "rows": 61,
+            "figures": [
+              {
+                "label": "Promedio de gasto_mensual",
+                "value": "116.417705",
+                "evidence_id": "20b027bc09e8c1273d4dfaa1e7a5d3462387f442eb2a1d5b30eb2ecee252b829"
+              }
+            ]
+          }
+        ],
+        "total_groups": 3,
+        "truncated": false,
+        "covered_rows": 188,
+        "relevant": false,
+        "judged_by": "rules",
+        "reason": "Hipótesis descartada. Entre el grupo más alto (Teléfono) y el más bajo (Tienda) hay una diferencia del 2.7 % respecto al promedio de los grupos. Los grupos tienen valores parecidos.",
+        "test": null,
+        "control": null
+      },
+      {
+        "key": "rate|||||||baja=",
+        "query": {
+          "kind": "rate",
+          "measure": null,
+          "measure_b": null,
+          "dimensions": [],
+          "aggregation": null,
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": "baja",
+          "target_value": null
+        },
+        "title": "Proporción de «Sí» en baja",
+        "method": "Casos con baja = «Sí» sobre las filas con valor en baja; porcentaje redondeado a 2 decimales.",
+        "columns": [
+          "Proporción de «Sí» (%)",
+          "Casos «Sí»",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [],
+            "rows": 800,
+            "figures": [
+              {
+                "label": "Proporción de «Sí» (%)",
+                "value": "24",
+                "evidence_id": "301b2724feba56ac77d0be46e1a1eeb4d474866bd34ca578a1aff4e1a97d810c"
+              },
+              {
+                "label": "Casos «Sí»",
+                "value": "192",
+                "evidence_id": "efcaf5ab16f6925b32389145fc585305dca7e2d1906992523f8ff3068d5de78a"
+              }
+            ]
+          }
+        ],
+        "total_groups": 1,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": null,
+        "judged_by": "ai",
+        "reason": "Resultado descriptivo. Sin diferencias destacables entre grupos.",
+        "test": null,
+        "control": null
+      },
+      {
+        "key": "rate||||segmento|||baja=",
+        "query": {
+          "kind": "rate",
+          "measure": null,
+          "measure_b": null,
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": null,
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": "baja",
+          "target_value": null
+        },
+        "title": "Proporción de «Sí» en baja por segmento",
+        "method": "Casos con baja = «Sí» sobre las filas con valor en baja y en segmento; porcentaje redondeado a 2 decimales.",
+        "columns": [
+          "segmento",
+          "Proporción de «Sí» (%)",
+          "Casos «Sí»",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "B"
+            ],
+            "rows": 208,
+            "figures": [
+              {
+                "label": "Proporción de «Sí» (%)",
+                "value": "26.44",
+                "evidence_id": "d78e508abd9ef41ce690e380d3c343e384bb23e336c4e6baae0e8fedc6f492af"
+              },
+              {
+                "label": "Casos «Sí»",
+                "value": "55",
+                "evidence_id": "619d79032c1706ff7242db2e8f2b581098487bb0aa7f14071d7a31e4cb118869"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "D"
+            ],
+            "rows": 204,
+            "figures": [
+              {
+                "label": "Proporción de «Sí» (%)",
+                "value": "25.98",
+                "evidence_id": "da3c87ad55c38b0cb489ac8efb402df29ba5e9804c6e4a5ee0c1da2da5768943"
+              },
+              {
+                "label": "Casos «Sí»",
+                "value": "53",
+                "evidence_id": "1f3c336f4f7b7a537f879561c0da6509b9eda28a911d768b7b2776e6c0c4534c"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "A"
+            ],
+            "rows": 188,
+            "figures": [
+              {
+                "label": "Proporción de «Sí» (%)",
+                "value": "21.81",
+                "evidence_id": "73d76e73bc4bbc384863d7c84a922aefe929032bf3b38dea265858ded363f40c"
+              },
+              {
+                "label": "Casos «Sí»",
+                "value": "41",
+                "evidence_id": "458d4e23aebaca9edfe022031d580b6a548b45f5224ea18a8d37b176068337af"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "C"
+            ],
+            "rows": 200,
+            "figures": [
+              {
+                "label": "Proporción de «Sí» (%)",
+                "value": "21.50",
+                "evidence_id": "f712acb5723f1da42672679a450bd74ab5f14b3765716b187838ca553eba3c60"
+              },
+              {
+                "label": "Casos «Sí»",
+                "value": "43",
+                "evidence_id": "4dc09aa1e4a679ec6cbf541a20fc241f7e80705ef5a4b04425e36a09a3cd5327"
+              }
+            ]
+          }
+        ],
+        "total_groups": 4,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": false,
+        "judged_by": "ai",
+        "reason": "Hipótesis descartada. Sin diferencias destacables entre grupos.",
+        "test": null,
+        "control": null
+      },
+      {
+        "key": "outliers||cliente||||",
+        "query": {
+          "kind": "outliers",
+          "measure": "cliente",
+          "measure_b": null,
+          "dimensions": [],
+          "aggregation": null,
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Valores atípicos de cliente",
+        "method": "Regla de Tukey: valores fuera de [Q1 - 1,5·RIC, Q3 + 1,5·RIC], con cuartiles por interpolación lineal (redondeados a 6 decimales); hacen falta al menos 4 valores.",
+        "columns": [
+          "Q1",
+          "Q3",
+          "Límite inferior",
+          "Límite superior",
+          "Atípicos",
+          "% atípicos",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [],
+            "rows": 800,
+            "figures": [
+              {
+                "label": "Q1",
+                "value": "200.750000",
+                "evidence_id": "9e5b7bdc6814eef1b17b4d57521bd4eaa981be551ccc3b5cfe4bb66844878846"
+              },
+              {
+                "label": "Q3",
+                "value": "600.250000",
+                "evidence_id": "9c1e738a4cbd58847d82cb05e0edcd1b940d3d8711921ef8a09e04800f1e844f"
+              },
+              {
+                "label": "Límite inferior",
+                "value": "-398.500000",
+                "evidence_id": "99540134499ad3ecfc05cf492ec77dad2d0458f0f5b25789da6671926c091b58"
+              },
+              {
+                "label": "Límite superior",
+                "value": "1199.500000",
+                "evidence_id": "23f4c9fe1acdb3e767f9efa0eddbbe78a791d141c40de406f408245448bf9527"
+              },
+              {
+                "label": "Atípicos",
+                "value": "0",
+                "evidence_id": "398a5e2eca7e049001aad03361590b7978de5921103c70366066509274ba0db9"
+              },
+              {
+                "label": "% atípicos",
+                "value": "0",
+                "evidence_id": "f4447c1e971edbcb40059517e0df8d7aa4b98feb98e31ec2a12b56584e875924"
+              }
+            ]
+          }
+        ],
+        "total_groups": 1,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": false,
+        "judged_by": "rules",
+        "reason": "Hipótesis descartada. 0 de 800 valores (0.0 %) quedan fuera de la regla. No hay valores atípicos.",
+        "test": null,
+        "control": null
+      },
+      {
+        "key": "aggregate|mean|cliente||baja||",
+        "query": {
+          "kind": "aggregate",
+          "measure": "cliente",
+          "measure_b": null,
+          "dimensions": [
+            "baja"
+          ],
+          "aggregation": "mean",
+          "filter_column": null,
+          "filter_value": null,
+          "limit": null,
+          "target": null,
+          "target_value": null
+        },
+        "title": "Promedio de cliente por baja",
+        "method": "Promedio simple, redondeado a 6 decimales.",
+        "columns": [
+          "baja",
+          "Promedio de cliente",
+          "Filas"
+        ],
+        "rows": [
+          {
+            "groups": [
+              "No"
+            ],
+            "rows": 608,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "404.312500",
+                "evidence_id": "de9ac397128640687ea00819bdd62fbad092f1871c259604bbc9c81a562c0f1a"
+              }
+            ]
+          },
+          {
+            "groups": [
+              "Sí"
+            ],
+            "rows": 192,
+            "figures": [
+              {
+                "label": "Promedio de cliente",
+                "value": "388.427083",
+                "evidence_id": "0ed081893c78b16c7ba0279f9a9f59d902ddeac1ee088b944712a523219c4424"
+              }
+            ]
+          }
+        ],
+        "total_groups": 2,
+        "truncated": false,
+        "covered_rows": 800,
+        "relevant": false,
+        "judged_by": "ai",
+        "reason": "Hipótesis descartada. Sin diferencias destacables entre grupos.",
+        "test": null,
+        "control": null
+      }
+    ],
+    "excluded": [],
+    "calls": [
+      {
+        "provider": "fake",
+        "model": "fake",
+        "parameters": {
+          "deterministic": true,
+          "max_output_tokens": 4000
+        },
+        "context_sha256": "8897d15bc625749821d6754702cf580e5186b5a70385c50d62ee615adde13ae5",
+        "input_tokens": 927,
+        "output_tokens": 50,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": "0.000000",
+        "latency_ms": 1,
+        "outcome": "accepted",
+        "error_code": null,
+        "purpose": "proposal"
+      },
+      {
+        "provider": "fake",
+        "model": "fake",
+        "parameters": {
+          "deterministic": true,
+          "max_output_tokens": 4000
+        },
+        "context_sha256": "68dbe6e59dc79c1df604034658436b5858ca5712f8017d84705f6c3b2e87a801",
+        "input_tokens": 2769,
+        "output_tokens": 50,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": "0.000000",
+        "latency_ms": 1,
+        "outcome": "accepted",
+        "error_code": null,
+        "purpose": "relevance"
+      },
+      {
+        "provider": "fake",
+        "model": "fake",
+        "parameters": {
+          "deterministic": true,
+          "max_output_tokens": 4000
+        },
+        "context_sha256": "412f20631a78ceeab49343cc2bdfca5c92f2e4c762c9b813c8dddc5e7a557351",
+        "input_tokens": 1022,
+        "output_tokens": 50,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": "0.000000",
+        "latency_ms": 1,
+        "outcome": "accepted",
+        "error_code": null,
+        "purpose": "relevance"
+      }
+    ],
+    "limitations": [
+      "Las cifras se calculan sobre todas las filas con valor; la IA sólo vio hasta 100 filas de cada resultado para interpretarlo y no aporta cifras.",
+      "La clasificación es de reglas (relevance-v3: cada grupo o mes con al menos 10 registros y, en los factores del objetivo, una prueba estadística significativa tras corregir por comparaciones múltiples); el juicio de la IA sólo puede rebajarla.",
+      "Se agotó el presupuesto de IA: el resto se evaluó sólo por reglas."
+    ],
+    "nodes": [
+      {
+        "id": "1",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿El promedio de gasto_mensual cambia según baja?",
+        "motive": "baja puede ayudar a explicar el promedio de gasto_mensual.",
+        "hypothesis": "El promedio de gasto_mensual no es igual en todos los grupos de baja.",
+        "expected": "El promedio de gasto_mensual de cada baja, con su intervalo de confianza y una prueba de si los grupos difieren.",
+        "columns": [
+          "baja",
+          "gasto_mensual"
+        ],
+        "method": "El objetivo por grupo, con intervalo y prueba estadística",
+        "priority": 1,
+        "depends_on": [],
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "baja"
+          ],
+          "aggregation": "mean"
+        },
+        "key": "factor|mean|gasto_mensual||baja||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (No) y el más bajo (Sí) hay una diferencia del 2.0 % respecto al promedio de los grupos. Los grupos tienen valores parecidos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "2 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio de gasto_mensual sobre las filas con valor; intervalo t al 95 %. Cifras redondeadas a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA la consideraba relevante, pero no cumple las reglas de magnitud o significancia, que son las que deciden."
+          },
+          {
+            "name": "significance",
+            "assessment": "Prueba de Kruskal-Wallis con 2 grupos: la diferencia entre los grupos no es estadísticamente significativa: podría deberse al azar (p = 0,429; épsilon cuadrado 0,0008). Tras corregir por las demás pruebas de la investigación, q = 0,537 (ya no es significativa)."
+          }
+        ],
+        "judged": true,
+        "interpretation": null,
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "2",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿El promedio de gasto_mensual cambia según canal?",
+        "motive": "canal puede ayudar a explicar el promedio de gasto_mensual.",
+        "hypothesis": "El promedio de gasto_mensual no es igual en todos los grupos de canal.",
+        "expected": "El promedio de gasto_mensual de cada canal, con su intervalo de confianza y una prueba de si los grupos difieren.",
+        "columns": [
+          "canal",
+          "gasto_mensual"
+        ],
+        "method": "El objetivo por grupo, con intervalo y prueba estadística",
+        "priority": 1,
+        "depends_on": [],
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "canal"
+          ],
+          "aggregation": "mean"
+        },
+        "key": "factor|mean|gasto_mensual||canal||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (Web) y el más bajo (Tienda) hay una diferencia del 6.1 % respecto al promedio de los grupos. Los grupos tienen valores parecidos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "3 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio de gasto_mensual sobre las filas con valor; intervalo t al 95 %. Cifras redondeadas a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA no lo considera relevante para el negocio."
+          },
+          {
+            "name": "significance",
+            "assessment": "Prueba de Kruskal-Wallis con 3 grupos: la diferencia entre los grupos no es estadísticamente significativa: podría deberse al azar (p = 0,222; épsilon cuadrado 0,0038). Tras corregir por las demás pruebas de la investigación, q = 0,370 (ya no es significativa)."
+          }
+        ],
+        "judged": true,
+        "interpretation": "Sin diferencias destacables entre grupos.",
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "3",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿El promedio de gasto_mensual cambia según segmento?",
+        "motive": "segmento puede ayudar a explicar el promedio de gasto_mensual.",
+        "hypothesis": "El promedio de gasto_mensual no es igual en todos los grupos de segmento.",
+        "expected": "El promedio de gasto_mensual de cada segmento, con su intervalo de confianza y una prueba de si los grupos difieren.",
+        "columns": [
+          "segmento",
+          "gasto_mensual"
+        ],
+        "method": "El objetivo por grupo, con intervalo y prueba estadística",
+        "priority": 1,
+        "depends_on": [],
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean"
+        },
+        "key": "factor|mean|gasto_mensual||segmento||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "secondary",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (A) y el más bajo (D) hay una diferencia del 61.7 % respecto al promedio de los grupos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "4 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio de gasto_mensual sobre las filas con valor; intervalo t al 95 %. Cifras redondeadas a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA no lo considera relevante para el negocio."
+          },
+          {
+            "name": "control",
+            "assessment": "La diferencia se mantiene al tener en cuenta cuartil de cliente: de 57,43 entre grupos de segmento a 56,85 descontando lo que explica la composición por cuartil de cliente."
+          },
+          {
+            "name": "control",
+            "assessment": "La diferencia se mantiene al tener en cuenta cuartil de antiguedad_meses: de 57,43 entre grupos de segmento a 57,57 descontando lo que explica la composición por cuartil de antiguedad_meses."
+          },
+          {
+            "name": "significance",
+            "assessment": "Prueba de Kruskal-Wallis con 4 grupos: la diferencia entre los grupos es estadísticamente significativa (p < 0,001; épsilon cuadrado 0,4101). Tras corregir por las demás pruebas de la investigación, q = 0,000 (sigue siendo significativa)."
+          }
+        ],
+        "judged": true,
+        "interpretation": "Sin diferencias destacables entre grupos.",
+        "decision": "deepen",
+        "decision_reason": "Hallazgo secundario: se abren 2 investigaciones secundarias.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "3.1",
+        "parent": "3",
+        "depth": 1,
+        "origin": "rule",
+        "question": "¿La diferencia de el promedio de gasto_mensual entre los grupos de segmento se mantiene al tener en cuenta cuartil de cliente?",
+        "motive": "Los grupos de segmento pueden diferir en cuartil de cliente, y eso explicaría parte de la diferencia (variable de confusión).",
+        "hypothesis": "La diferencia entre los grupos de segmento se mantiene al tener en cuenta cuartil de cliente.",
+        "expected": "Para cada segmento, lo observado frente a lo esperado sólo por su composición en cuartil de cliente.",
+        "columns": [
+          "segmento",
+          "cuartil de cliente",
+          "gasto_mensual"
+        ],
+        "method": "Comprobación con una variable de control (estandarización indirecta)",
+        "priority": 2,
+        "depends_on": [],
+        "query": {
+          "kind": "stratified",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "segmento",
+            "cuartil de cliente"
+          ],
+          "aggregation": "mean"
+        },
+        "key": "stratified|mean|gasto_mensual||segmento,cuartil de cliente||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "relevant",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "La diferencia se mantiene al tener en cuenta cuartil de cliente: de 57,43 entre grupos de segmento a 56,85 descontando lo que explica la composición por cuartil de cliente."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "4 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Para cada segmento, el promedio de gasto_mensual observada y la esperada sólo por su composición en cuartil de cliente (estandarización indirecta); sólo cuentan los grupos con al menos 10 registros."
+          },
+          {
+            "name": "business",
+            "assessment": "Sin juicio de la IA: se clasifica sólo por reglas."
+          }
+        ],
+        "judged": true,
+        "interpretation": null,
+        "decision": "finish",
+        "decision_reason": "Hallazgo relevante, pero no hay preguntas secundarias válidas.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "3.2",
+        "parent": "3",
+        "depth": 1,
+        "origin": "rule",
+        "question": "¿La diferencia de el promedio de gasto_mensual entre los grupos de segmento se mantiene al tener en cuenta cuartil de antiguedad_meses?",
+        "motive": "Los grupos de segmento pueden diferir en cuartil de antiguedad_meses, y eso explicaría parte de la diferencia (variable de confusión).",
+        "hypothesis": "La diferencia entre los grupos de segmento se mantiene al tener en cuenta cuartil de antiguedad_meses.",
+        "expected": "Para cada segmento, lo observado frente a lo esperado sólo por su composición en cuartil de antiguedad_meses.",
+        "columns": [
+          "segmento",
+          "cuartil de antiguedad_meses",
+          "gasto_mensual"
+        ],
+        "method": "Comprobación con una variable de control (estandarización indirecta)",
+        "priority": 2,
+        "depends_on": [],
+        "query": {
+          "kind": "stratified",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "segmento",
+            "cuartil de antiguedad_meses"
+          ],
+          "aggregation": "mean"
+        },
+        "key": "stratified|mean|gasto_mensual||segmento,cuartil de antiguedad_meses||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "relevant",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "La diferencia se mantiene al tener en cuenta cuartil de antiguedad_meses: de 57,43 entre grupos de segmento a 57,57 descontando lo que explica la composición por cuartil de antiguedad_meses."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "4 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Para cada segmento, el promedio de gasto_mensual observada y la esperada sólo por su composición en cuartil de antiguedad_meses (estandarización indirecta); sólo cuentan los grupos con al menos 10 registros."
+          },
+          {
+            "name": "business",
+            "assessment": "Sin juicio de la IA: se clasifica sólo por reglas."
+          }
+        ],
+        "judged": true,
+        "interpretation": null,
+        "decision": "finish",
+        "decision_reason": "Hallazgo relevante, pero no hay preguntas secundarias válidas.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "4",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿El promedio de gasto_mensual cambia según cuartil de cliente?",
+        "motive": "cuartil de cliente puede ayudar a explicar el promedio de gasto_mensual.",
+        "hypothesis": "El promedio de gasto_mensual no es igual en todos los grupos de cuartil de cliente.",
+        "expected": "El promedio de gasto_mensual de cada cuartil de cliente, con su intervalo de confianza y una prueba de si los grupos difieren.",
+        "columns": [
+          "cuartil de cliente",
+          "gasto_mensual"
+        ],
+        "method": "El objetivo por grupo, con intervalo y prueba estadística",
+        "priority": 2,
+        "depends_on": [],
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "cuartil de cliente"
+          ],
+          "aggregation": "mean"
+        },
+        "key": "factor|mean|gasto_mensual||cuartil de cliente||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (Q4 (más de 600.25)) y el más bajo (Q1 (hasta 200.75)) hay una diferencia del 8.2 % respecto al promedio de los grupos. Los grupos tienen valores parecidos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "4 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio de gasto_mensual sobre las filas con valor; intervalo t al 95 %. Cifras redondeadas a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA no lo considera relevante para el negocio."
+          },
+          {
+            "name": "significance",
+            "assessment": "Prueba de Kruskal-Wallis con 4 grupos: la diferencia entre los grupos no es estadísticamente significativa: podría deberse al azar (p = 0,156; épsilon cuadrado 0,0065). Tras corregir por las demás pruebas de la investigación, q = 0,370 (ya no es significativa)."
+          }
+        ],
+        "judged": true,
+        "interpretation": "Sin diferencias destacables entre grupos.",
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "5",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿El promedio de gasto_mensual cambia según cuartil de antiguedad_meses?",
+        "motive": "cuartil de antiguedad_meses puede ayudar a explicar el promedio de gasto_mensual.",
+        "hypothesis": "El promedio de gasto_mensual no es igual en todos los grupos de cuartil de antiguedad_meses.",
+        "expected": "El promedio de gasto_mensual de cada cuartil de antiguedad_meses, con su intervalo de confianza y una prueba de si los grupos difieren.",
+        "columns": [
+          "cuartil de antiguedad_meses",
+          "gasto_mensual"
+        ],
+        "method": "El objetivo por grupo, con intervalo y prueba estadística",
+        "priority": 2,
+        "depends_on": [],
+        "query": {
+          "kind": "factor",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "cuartil de antiguedad_meses"
+          ],
+          "aggregation": "mean"
+        },
+        "key": "factor|mean|gasto_mensual||cuartil de antiguedad_meses||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (Q4 (más de 53)) y el más bajo (Q1 (hasta 20)) hay una diferencia del 5.5 % respecto al promedio de los grupos. Los grupos tienen valores parecidos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "4 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio de gasto_mensual sobre las filas con valor; intervalo t al 95 %. Cifras redondeadas a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA no lo considera relevante para el negocio."
+          },
+          {
+            "name": "significance",
+            "assessment": "Prueba de Kruskal-Wallis con 4 grupos: la diferencia entre los grupos no es estadísticamente significativa: podría deberse al azar (p = 0,641; épsilon cuadrado 0,0021). Tras corregir por las demás pruebas de la investigación, q = 0,641 (ya no es significativa)."
+          }
+        ],
+        "judged": true,
+        "interpretation": "Sin diferencias destacables entre grupos.",
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "6",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿Qué segmento concentra más cliente?",
+        "motive": "segmento es una dimensión agrupable y cliente la medida principal.",
+        "hypothesis": "cliente se concentra en pocos grupos de segmento.",
+        "expected": "Un ranking de segmento por cliente con el peso de cada grupo.",
+        "columns": [
+          "segmento",
+          "cliente"
+        ],
+        "method": "Ranking de grupos (promedio)",
+        "priority": 1,
+        "depends_on": [],
+        "query": {
+          "kind": "top",
+          "measure": "cliente",
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean",
+          "limit": 10
+        },
+        "key": "top|mean|cliente||segmento||10",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (B) y el más bajo (D) hay una diferencia del 12.7 % respecto al promedio de los grupos. Los grupos tienen valores parecidos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "4 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio simple, redondeado a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA no lo considera relevante para el negocio."
+          }
+        ],
+        "judged": true,
+        "interpretation": "Sin diferencias destacables entre grupos.",
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "7",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿Qué canal concentra más cliente?",
+        "motive": "canal es una dimensión agrupable y cliente la medida principal.",
+        "hypothesis": "cliente se concentra en pocos grupos de canal.",
+        "expected": "Un ranking de canal por cliente con el peso de cada grupo.",
+        "columns": [
+          "canal",
+          "cliente"
+        ],
+        "method": "Ranking de grupos (promedio)",
+        "priority": 2,
+        "depends_on": [],
+        "query": {
+          "kind": "top",
+          "measure": "cliente",
+          "dimensions": [
+            "canal"
+          ],
+          "aggregation": "mean",
+          "limit": 10
+        },
+        "key": "top|mean|cliente||canal||10",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (Web) y el más bajo (Tienda) hay una diferencia del 4.1 % respecto al promedio de los grupos. Los grupos tienen valores parecidos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "3 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio simple, redondeado a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA no lo considera relevante para el negocio."
+          }
+        ],
+        "judged": true,
+        "interpretation": "Sin diferencias destacables entre grupos.",
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "8",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿Cómo se relacionan segmento y gasto_mensual?",
+        "motive": "Relación confirmada entre gasto_mensual y segmento: ver cómo se reparte.",
+        "hypothesis": "La relación confirmada por los datos se aprecia al agrupar.",
+        "expected": "Las cifras de cada grupo para comparar la relación.",
+        "columns": [
+          "segmento",
+          "gasto_mensual"
+        ],
+        "method": "Agregación por grupos (promedio)",
+        "priority": 2,
+        "depends_on": [],
+        "query": {
+          "kind": "aggregate",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean"
+        },
+        "key": "aggregate|mean|gasto_mensual||segmento||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "secondary",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (A) y el más bajo (D) hay una diferencia del 61.7 % respecto al promedio de los grupos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "4 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio simple, redondeado a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA no lo considera relevante para el negocio."
+          }
+        ],
+        "judged": true,
+        "interpretation": "Sin diferencias destacables entre grupos.",
+        "decision": "deepen",
+        "decision_reason": "Hallazgo secundario: se abren 2 investigaciones secundarias.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "8.1",
+        "parent": "8",
+        "depth": 1,
+        "origin": "rule",
+        "question": "¿A también destaca en cliente?",
+        "motive": "A lidera en gasto_mensual: ver si es por volumen o por valor.",
+        "hypothesis": "El grupo con más gasto_mensual también lidera en cliente.",
+        "expected": "cliente de cada segmento.",
+        "columns": [
+          "segmento",
+          "cliente"
+        ],
+        "method": "Agregación por grupos (promedio)",
+        "priority": 2,
+        "depends_on": [],
+        "query": {
+          "kind": "aggregate",
+          "measure": "cliente",
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "mean"
+        },
+        "key": "aggregate|mean|cliente||segmento||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (B) y el más bajo (D) hay una diferencia del 12.7 % respecto al promedio de los grupos. Los grupos tienen valores parecidos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "4 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio simple, redondeado a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "Sin juicio de la IA: se clasifica sólo por reglas."
+          }
+        ],
+        "judged": true,
+        "interpretation": null,
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "8.2",
+        "parent": "8",
+        "depth": 1,
+        "origin": "rule",
+        "question": "¿Cómo se reparte gasto_mensual de A según canal?",
+        "motive": "Ver si la concentración en A afecta a todas las canal.",
+        "hypothesis": "Dentro de A, canal no se reparte por igual.",
+        "expected": "gasto_mensual de A por canal.",
+        "columns": [
+          "canal",
+          "gasto_mensual",
+          "segmento"
+        ],
+        "method": "Agregación por grupos (promedio)",
+        "priority": 3,
+        "depends_on": [],
+        "query": {
+          "kind": "aggregate",
+          "measure": "gasto_mensual",
+          "dimensions": [
+            "canal"
+          ],
+          "aggregation": "mean",
+          "filter_column": "segmento",
+          "filter_value": "A"
+        },
+        "key": "aggregate|mean|gasto_mensual||canal|segmento=A|",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [
+          "segmento = A"
+        ],
+        "rows_considered": 188,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (Teléfono) y el más bajo (Tienda) hay una diferencia del 2.7 % respecto al promedio de los grupos. Los grupos tienen valores parecidos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 188 registros con segmento = A y valor en las columnas usadas."
+          },
+          {
+            "name": "consistency",
+            "assessment": "3 grupos o puntos con 188 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio simple, redondeado a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "Sin juicio de la IA: se clasifica sólo por reglas."
+          }
+        ],
+        "judged": true,
+        "interpretation": null,
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "9",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿Qué proporción de registros tiene cada valor de baja?",
+        "motive": "baja tiene dos valores: su proporción es un indicador en sí mismo.",
+        "hypothesis": "Uno de los dos valores de baja es minoritario.",
+        "expected": "El porcentaje de la categoría menos frecuente de baja.",
+        "columns": [
+          "baja"
+        ],
+        "method": "Proporción de una categoría",
+        "priority": 1,
+        "depends_on": [],
+        "query": {
+          "kind": "rate",
+          "dimensions": [],
+          "target": "baja"
+        },
+        "key": "rate|||||||baja=",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "descriptive",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Proporción de «Sí» (%): 24 % de 800 registros."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "1 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Casos con baja = «Sí» sobre las filas con valor en baja; porcentaje redondeado a 2 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA no lo considera relevante para el negocio."
+          }
+        ],
+        "judged": true,
+        "interpretation": "Sin diferencias destacables entre grupos.",
+        "decision": "finish",
+        "decision_reason": "Resultado descriptivo: no se profundiza.",
+        "limitations": []
+      },
+      {
+        "id": "10",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿La proporción de baja cambia según segmento?",
+        "motive": "Ver si la tasa de baja se concentra en algunos grupos de segmento.",
+        "hypothesis": "La tasa de baja no es la misma en todos los grupos de segmento.",
+        "expected": "La tasa de cada segmento con sus casos.",
+        "columns": [
+          "segmento",
+          "baja"
+        ],
+        "method": "Proporción de una categoría",
+        "priority": 1,
+        "depends_on": [],
+        "query": {
+          "kind": "rate",
+          "dimensions": [
+            "segmento"
+          ],
+          "target": "baja"
+        },
+        "key": "rate||||segmento|||baja=",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "La proporción de «sí» (%) va del 21.50 % (C) al 26.44 % (B): 4.94 puntos de diferencia. Las tasas son parecidas."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "4 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Casos con baja = «Sí» sobre las filas con valor en baja y en segmento; porcentaje redondeado a 2 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA no lo considera relevante para el negocio."
+          }
+        ],
+        "judged": true,
+        "interpretation": "Sin diferencias destacables entre grupos.",
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": []
+      },
+      {
+        "id": "11",
+        "parent": null,
+        "depth": 0,
+        "origin": "rule",
+        "question": "¿Hay valores inusuales de cliente?",
+        "motive": "Los valores extremos pueden distorsionar sumas y promedios.",
+        "hypothesis": "Algunos registros de cliente se apartan mucho del resto.",
+        "expected": "Cuántos valores quedan fuera de la regla de Tukey.",
+        "columns": [
+          "cliente"
+        ],
+        "method": "Valores atípicos (regla de Tukey)",
+        "priority": 3,
+        "depends_on": [],
+        "query": {
+          "kind": "outliers",
+          "measure": "cliente",
+          "dimensions": []
+        },
+        "key": "outliers||cliente||||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "0 de 800 valores (0.0 %) quedan fuera de la regla. No hay valores atípicos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "1 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Regla de Tukey: valores fuera de [Q1 - 1,5·RIC, Q3 + 1,5·RIC], con cuartiles por interpolación lineal (redondeados a 6 decimales); hacen falta al menos 4 valores."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA la consideraba relevante, pero no cumple las reglas de magnitud o significancia, que son las que deciden."
+          }
+        ],
+        "judged": true,
+        "interpretation": null,
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": []
+      },
+      {
+        "id": "12",
+        "parent": null,
+        "depth": 0,
+        "origin": "ai",
+        "question": "¿Cambia el promedio de cliente según baja?",
+        "motive": "Cómo varía el promedio de cliente según baja.",
+        "hypothesis": "El promedio de cliente no es igual en todos los grupos.",
+        "expected": "El promedio de cliente de cada baja.",
+        "columns": [
+          "baja",
+          "cliente"
+        ],
+        "method": "Agregación por grupos (promedio)",
+        "priority": 2,
+        "depends_on": [],
+        "query": {
+          "kind": "aggregate",
+          "measure": "cliente",
+          "dimensions": [
+            "baja"
+          ],
+          "aggregation": "mean"
+        },
+        "key": "aggregate|mean|cliente||baja||",
+        "status": "computed",
+        "reason": null,
+        "execution_id": "f8a6dc11-edd8-4a49-9808-18f11506ef8d",
+        "filters": [],
+        "rows_considered": 800,
+        "total_rows": 800,
+        "classification": "discarded",
+        "criteria": [
+          {
+            "name": "magnitude",
+            "assessment": "Entre el grupo más alto (No) y el más bajo (Sí) hay una diferencia del 4.0 % respecto al promedio de los grupos. Los grupos tienen valores parecidos."
+          },
+          {
+            "name": "quality",
+            "assessment": "Se consideraron 800 de 800 registros."
+          },
+          {
+            "name": "consistency",
+            "assessment": "2 grupos o puntos con 800 registros."
+          },
+          {
+            "name": "evidence",
+            "assessment": "Promedio simple, redondeado a 6 decimales."
+          },
+          {
+            "name": "business",
+            "assessment": "La IA no lo considera relevante para el negocio."
+          }
+        ],
+        "judged": true,
+        "interpretation": "Sin diferencias destacables entre grupos.",
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada: no se profundiza.",
+        "limitations": [
+          "Una diferencia entre grupos o una correlación no es una causa."
+        ]
+      },
+      {
+        "id": "13",
+        "parent": null,
+        "depth": 0,
+        "origin": "ai",
+        "question": "Sumar una medida que no es aditiva.",
+        "motive": "Sumar una medida que no es aditiva.",
+        "hypothesis": "Sin hipótesis declarada.",
+        "expected": "Sin resultado esperado declarado.",
+        "columns": [
+          "segmento",
+          "cliente"
+        ],
+        "method": "Agregación por grupos",
+        "priority": 2,
+        "depends_on": [],
+        "query": {
+          "kind": "aggregate",
+          "measure": "cliente",
+          "dimensions": [
+            "segmento"
+          ],
+          "aggregation": "sum"
+        },
+        "key": null,
+        "status": "rejected",
+        "reason": "cliente no es aditiva: no se suma (usa mean o median).",
+        "execution_id": null,
+        "filters": [],
+        "rows_considered": null,
+        "total_rows": null,
+        "classification": "discarded",
+        "criteria": [],
+        "judged": false,
+        "interpretation": null,
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada antes de calcular: cliente no es aditiva: no se suma (usa mean o median).",
+        "limitations": []
+      },
+      {
+        "id": "14",
+        "parent": null,
+        "depth": 0,
+        "origin": "ai",
+        "question": "Una columna que no existe.",
+        "motive": "Una columna que no existe.",
+        "hypothesis": "Sin hipótesis declarada.",
+        "expected": "Sin resultado esperado declarado.",
+        "columns": [
+          "Columna inventada"
+        ],
+        "method": "Agregación por grupos",
+        "priority": 2,
+        "depends_on": [],
+        "query": {
+          "kind": "aggregate",
+          "dimensions": [
+            "Columna inventada"
+          ],
+          "aggregation": "count"
+        },
+        "key": null,
+        "status": "rejected",
+        "reason": "«Columna inventada» no es una dimensión (nominal u ordinal) de la tabla.",
+        "execution_id": null,
+        "filters": [],
+        "rows_considered": null,
+        "total_rows": null,
+        "classification": "discarded",
+        "criteria": [],
+        "judged": false,
+        "interpretation": null,
+        "decision": "finish",
+        "decision_reason": "Hipótesis descartada antes de calcular: «Columna inventada» no es una dimensión (nominal u ordinal) de la tabla.",
+        "limitations": []
+      }
+    ],
+    "stopped": "completed",
+    "resumed_from": null,
+    "trigger": "load",
+    "consumption": {
+      "nodes": 16,
+      "ai_calls": 3,
+      "cost_usd": "0.000000",
+      "elapsed_ms": 186
+    }
+  },
+  "control": null,
+  "resumable": false
+}

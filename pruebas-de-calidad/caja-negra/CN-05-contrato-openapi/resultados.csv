@@ -1,0 +1,81 @@
+operacion,metodo,ruta,nota,http,tipo,errores,detalle,resultado
+getSession,GET,/api/v1/auth/me,,200,application/json,0,,PASA
+createProject,POST,/api/v1/projects,,201,application/json,0,,PASA
+uploadCsv,POST,/api/v1/projects/{project_id}/imports,,202,application/json,0,,PASA
+listProjects,GET,/api/v1/projects,,200,application/json,0,,PASA
+getProject,GET,/api/v1/projects/{project_id},,200,application/json,0,,PASA
+listVersions,GET,/api/v1/projects/{project_id}/versions,,200,application/json,0,,PASA
+getIngestionSummary,GET,/api/v1/datasets/summary,,200,application/json,0,,PASA
+getDatabaseAccess,GET,/api/v1/database-access,,200,application/json,0,,PASA
+getVersion,GET,/api/v1/versions/{version_id},,200,application/json,0,,PASA
+getVersionProgress,GET,/api/v1/versions/{version_id}/progress,,200,application/json,0,,PASA
+getSourceReview,GET,/api/v1/versions/{version_id}/reading,,200,application/json,0,,PASA
+getInspection,GET,/api/v1/versions/{version_id}/inspection,,200,application/json,0,,PASA
+previewVersion,GET,/api/v1/versions/{version_id}/preview,,200,application/json,0,,PASA
+getComprehension,GET,/api/v1/versions/{version_id}/comprehension,,200,application/json,0,,PASA
+getExploration,GET,/api/v1/versions/{version_id}/exploration,,200,application/json,0,,PASA
+getInvestigationHistory,GET,/api/v1/versions/{version_id}/exploration/history,,200,application/json,0,,PASA
+getInvestigation,GET,/api/v1/versions/{version_id}/investigation,,404,application/json,0,,PASA
+getDashboard,GET,/api/v1/versions/{version_id}/dashboard,,200,application/json,0,,PASA
+getReport,GET,/api/v1/versions/{version_id}/report,,200,application/json,0,,PASA
+getReportHistory,GET,/api/v1/versions/{version_id}/report/history,,200,application/json,0,,PASA
+getReportReview,GET,/api/v1/versions/{version_id}/report/review,,200,application/json,0,,PASA
+getDiagnostic,GET,/api/v1/versions/{version_id}/diagnostic,,200,application/json,0,,PASA
+getAutomaticAnalysis,GET,/api/v1/versions/{version_id}/automatic-analysis,,200,application/json,0,,PASA
+getOverviewAudit,GET,/api/v1/versions/{version_id}/overview-audit,,200,application/json,0,,PASA
+getVersionLineage,GET,/api/v1/versions/{version_id}/lineage,,200,application/json,0,,PASA
+listVersionExecutions,GET,/api/v1/versions/{version_id}/executions,,200,application/json,0,,PASA
+listVersionRepresentations,GET,/api/v1/versions/{version_id}/representations,,200,application/json,0,,PASA
+exportVersionCsv,GET,/api/v1/versions/{version_id}/export.csv,,200,text/csv,0,,PASA
+downloadOriginal,GET,/api/v1/versions/{version_id}/original,,200,application/octet-stream,0,,PASA
+downloadReport,GET,/api/v1/versions/{version_id}/report.pdf,,200,application/pdf,0,,PASA
+getExecution,GET,/api/v1/executions/{execution_id},,200,application/json,0,,PASA
+getExecutionAnalysis,GET,/api/v1/executions/{execution_id}/analysis,,409,application/json,0,,PASA
+exportAnalysisCsv,GET,/api/v1/executions/{execution_id}/analysis.csv,,409,application/json,0,,PASA
+listExecutionArtifacts,GET,/api/v1/executions/{execution_id}/artifacts,,200,application/json,0,,PASA
+getExecutionProfile,GET,/api/v1/executions/{execution_id}/profile,,200,application/json,0,,PASA
+getExecutionQuality,GET,/api/v1/executions/{execution_id}/quality,,200,application/json,0,,PASA
+liveness,GET,/health/live,API directa,200,application/json,0,,PASA
+readiness,GET,/health/ready,API directa,200,application/json,0,,PASA
+getInvestigationEvidence,GET,/api/v1/versions/{version_id}/investigation/evidence/{evidence_id},evidencia real,404,application/json,0,,PASA
+inspectXlsx,POST,/api/v1/projects/{project_id}/imports/xlsx/inspect,,200,application/json,0,,PASA
+inspectRelatedFiles,POST,/api/v1/projects/{project_id}/imports/related/inspect,,200,application/json,0,,PASA
+inspectRelatedFilesWithoutProject,POST,/api/v1/imports/related/inspect,,200,application/json,0,,PASA
+updateProject,PATCH,/api/v1/projects/{project_id},,200,application/json,0,,PASA
+listProjects,GET,/api/v1/projects,401 sin sesión,401,application/json,0,,PASA
+createProject,POST,/api/v1/projects,403 sin CSRF,403,application/json,0,,PASA
+getProject,GET,/api/v1/projects/{project_id},404 inexistente,404,application/json,0,,PASA
+updateProject,PATCH,/api/v1/projects/{project_id},409 revisión vieja,409,application/json,0,,PASA
+uploadCsv,POST,/api/v1/projects/{project_id}/imports,415 tipo incorrecto,415,application/json,0,,PASA
+createProject,POST,/api/v1/projects,422 cuerpo inválido,422,application/json,0,,PASA
+register,POST,/api/v1/auth/register,,201,application/json,0,,PASA
+resendEmailVerification,POST,/api/v1/auth/email-verification/resend,antes de 60 s,429,application/json,0,,PASA
+verifyEmail,POST,/api/v1/auth/email-verification,,200,application/json,0,,PASA
+logout,POST,/api/v1/auth/logout,,204,,0,,PASA
+login,POST,/api/v1/auth/login,,200,application/json,0,,PASA
+requestPasswordReset,POST,/api/v1/auth/password-reset,,202,,1,tipo  no documentado (['application/json']),FALLA
+confirmPasswordReset,POST,/api/v1/auth/password-reset/confirm,,200,application/json,0,,PASA
+uploadXlsx,POST,/api/v1/projects/{project_id}/imports/xlsx,,202,application/json,0,,PASA
+uploadRelatedFiles,POST,/api/v1/projects/{project_id}/imports/related,,202,application/json,0,,PASA
+uploadPdf,POST,/api/v1/projects/{project_id}/imports/pdf,PDF inválido,422,application/json,0,,PASA
+archiveProject,POST,/api/v1/projects/{project_id}/archive,,200,application/json,0,,PASA
+cancelImport,POST,/api/v1/executions/{execution_id}/cancel,ya terminada,409,application/json,0,,PASA
+annotateColumn,POST,/api/v1/versions/{version_id}/dictionary,,200,application/json,0,,PASA
+describeColumn,POST,/api/v1/versions/{version_id}/comprehension/meanings,,200,application/json,0,,PASA
+chooseTarget,POST,/api/v1/versions/{version_id}/comprehension/target,,200,application/json,0,,PASA
+judgeRelationship,POST,/api/v1/versions/{version_id}/comprehension/feedback,clave inexistente,404,application/json,0,,PASA
+judgeFinding,POST,/api/v1/versions/{version_id}/dashboard/feedback,elemento inexistente,404,application/json,0,,PASA
+reviewReportFinding,POST,/api/v1/versions/{version_id}/report/review,elemento inexistente,404,application/json,0,,PASA
+filterDashboard,POST,/api/v1/versions/{version_id}/dashboard/filter,,200,application/json,0,,PASA
+saveDashboardCustomization,POST,/api/v1/versions/{version_id}/dashboard/custom,,200,application/json,0,,PASA
+controlInvestigation,POST,/api/v1/versions/{version_id}/exploration/control,ya terminada,409,application/json,0,,PASA
+generateReportVersion,POST,/api/v1/versions/{version_id}/report/versions,,409,application/json,0,,PASA
+getReportVersion,GET,/api/v1/versions/{version_id}/report/versions/{execution_id},,200,application/json,0,,PASA
+getAutomaticEvidence,GET,/api/v1/versions/{version_id}/automatic-analysis/evidence/{evidence_id},evidencia inexistente,404,application/json,0,,PASA
+getOverviewAuditEvidence,GET,/api/v1/versions/{version_id}/overview-audit/evidence/{evidence_id},evidencia inexistente,404,application/json,0,,PASA
+getEvidence,GET,/api/v1/executions/{execution_id}/evidence/{evidence_id},evidencia inexistente,409,application/json,0,,PASA
+getDatabaseCopy,GET,/api/v1/database-copies/{copy_id},copia inexistente,404,application/json,0,,PASA
+inspectPostgresql,POST,/api/v1/projects/{project_id}/imports/postgresql/inspect,servidor privado,422,application/json,0,,PASA
+importPostgresql,POST,/api/v1/projects/{project_id}/imports/postgresql,servidor privado,422,application/json,0,,PASA
+inspectSqlServer,POST,/api/v1/projects/{project_id}/imports/sqlserver/inspect,servidor privado,503,application/json,0,,PASA
+importSqlServer,POST,/api/v1/projects/{project_id}/imports/sqlserver,servidor privado,503,application/json,0,,PASA

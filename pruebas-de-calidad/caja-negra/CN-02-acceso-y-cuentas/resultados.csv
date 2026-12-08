@@ -1,0 +1,33 @@
+caso,grupo,descripcion,esperado,obtenido,resultado
+R01,registro,datos válidos,201,201,PASA
+R02,registro,nombre de 1 carácter (bajo el mínimo),422,422 VALIDATION_ERROR,PASA
+R03,registro,nombre de 2 caracteres (mínimo),201,201,PASA
+R04,registro,nombre de 80 caracteres (máximo),201,201,PASA
+R05,registro,nombre de 81 caracteres (sobre el máximo),422,422 VALIDATION_ERROR,PASA
+R06,registro,nombre sólo con espacios,422,422 VALIDATION_ERROR,PASA
+R07,registro,contraseña de 11 caracteres (bajo el mínimo),422,422 VALIDATION_ERROR,PASA
+R08,registro,contraseña de 12 caracteres (mínimo),201,201,PASA
+R09,registro,contraseña de 128 caracteres (máximo),201,201,PASA
+R10,registro,contraseña de 129 caracteres (sobre el máximo),422,422 VALIDATION_ERROR,PASA
+R11,registro,correo sin @,422,422 VALIDATION_ERROR,PASA
+R12,registro,correo de 254 caracteres (máximo),201,201,PASA
+R13,registro,correo de 255 caracteres (sobre el máximo),422,422 VALIDATION_ERROR,PASA
+R14,registro,correo ya registrado,4xx (no crea otra cuenta),409 ACCOUNT_UNAVAILABLE,PASA
+V01,verificación,sin verificar no se puede crear un proyecto,4xx,403 EMAIL_NOT_VERIFIED,PASA
+V02,verificación,código de 5 dígitos (formato inválido),422,422 VALIDATION_ERROR,PASA
+V03,verificación,reenviar antes de 60 s,429,429 EMAIL_RESEND_TOO_SOON,PASA
+V04,verificación,5 códigos incorrectos,rechazados (4xx),422 EMAIL_CODE_INVALID,PASA
+V05,verificación,código correcto tras agotar los 5 intentos,4xx (bloqueado),422 EMAIL_CODE_EXPIRED,PASA
+V06,verificación,código correcto al primer intento,200,200,PASA
+V07,verificación,verificada ya puede crear un proyecto,201,201,PASA
+L01,inicio de sesión,credenciales correctas,200,200,PASA
+L02,inicio de sesión,contraseña incorrecta,401,401 INVALID_CREDENTIALS,PASA
+L03,inicio de sesión,correo inexistente: misma respuesta que L02,401 y mismo mensaje,401 INVALID_CREDENTIALS mismo_mensaje=True,PASA
+L04,inicio de sesión,16 intentos seguidos con un correo (límite 15),15×401 y 429 en el 16.º,"15×401, 16.º=429",PASA
+P01,recuperación,pedir código para un correo existente,202,202,PASA
+P02,recuperación,pedir código para un correo inexistente,202 (no revela),202,PASA
+P03,recuperación,nueva contraseña de 11 caracteres,422,422 VALIDATION_ERROR,PASA
+P04,recuperación,código correcto y contraseña válida,200,200,PASA
+P05,recuperación,la contraseña anterior deja de servir,401,401 INVALID_CREDENTIALS,PASA
+P06,recuperación,la contraseña nueva sirve,200,200,PASA
+P07,recuperación,reutilizar el mismo código,4xx,422 RESET_CODE_INVALID,PASA

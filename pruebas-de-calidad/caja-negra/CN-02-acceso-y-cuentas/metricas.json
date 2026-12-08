@@ -1,0 +1,13 @@
+{
+  "prueba": "CN-02",
+  "casos": 32,
+  "casos_que_pasan": 32,
+  "porcentaje": 100.0,
+  "por_grupo": {
+    "registro": "14/14",
+    "verificación": "7/7",
+    "inicio de sesión": "4/4",
+    "recuperación": "7/7"
+  },
+  "veredicto": "PASA"
+}

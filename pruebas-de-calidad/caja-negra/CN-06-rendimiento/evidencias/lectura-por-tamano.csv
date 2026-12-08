@@ -1,0 +1,5 @@
+filas,mib,estado,segundos,us_por_fila
+1000,0.03,succeeded,4.27,4267.16
+10000,0.32,succeeded,5.29,528.57
+100000,3.32,succeeded,13.65,136.51
+1000000,34.17,succeeded,106.38,106.38

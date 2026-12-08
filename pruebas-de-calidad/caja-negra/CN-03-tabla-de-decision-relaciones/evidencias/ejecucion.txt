@@ -1,0 +1,10 @@
+R1 C1 sí · C2 sí · C3 sí                            esperado=unida N:1; pedidos=hechos                  obtenido=joined (En la vista general, cada «cli); papeles={'pedidos.csv': 'fact PASA
+R2 C1 sí · C2 no · C3 sí                            esperado=sin unir; tablas separadas                 obtenido=not_joined (2 valor(es) de «cliente_id» no); papeles={'pedidos.csv': ' PASA
+R3 C1 sí · C2 sí · C3 no (clave con repetidos)      esperado=sin unir; tablas separadas                 obtenido=sin relación; papeles={'pedidos.csv': 'separate', 'clientes.csv': 'sep PASA
+R4 C1 no (otro nombre) · C2 sí · C3 sí              esperado=sin unir; tablas separadas                 obtenido=sin relación; papeles={'pedidos.csv': 'separate', 'clientes.csv': 'sep PASA
+R5 C1 sí por id_<tabla> · C2 sí · C3 sí             esperado=unida N:1; pedidos=hechos                  obtenido=joined (En la vista general, cada «cli); papeles={'pedidos.csv': 'fact PASA
+R6 dos tablas de hechos → vista general por entidad esperado=clientes=entidad; se abre la vista general (10 reg.) obtenido=papeles={'pedidos.csv': 'fact', 'devoluciones.csv': 'fact', 'clientes. PASA
+R7 vista de hechos a dos pasos (líneas → productos → categorías) esperado=la vista incluye nombre_producto y categoria obtenido=columnas=['linea', 'producto_id', 'cantidad', 'nombre_producto', 'cate PASA
+R8 la vista de hechos conserva los registros (N:1)  esperado=40 registros (= líneas)                    obtenido=40 registros                                                           PASA
+R9 sin relaciones se abre la tabla mayor            esperado=sin vistas; se abre pedidos.csv (30 reg.)  obtenido=vistas=0; abierta=pedidos.csv (None reg.) http=202                     PASA
+exit=0; duracion_s=9

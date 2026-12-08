@@ -1,0 +1,14 @@
+{
+  "fecha_utc": "2026-12-07T22:39:18+00:00",
+  "commit": "d90327095e8fbe6a102812d0ab242a1a76a80ca6",
+  "rama": "feat/pruebas-de-calidad",
+  "codigo_sin_cambios_locales": true,
+  "sistema": "Windows 10 (10.0.19045)",
+  "procesador": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "cpus_logicas": 6,
+  "python": "3.12.10",
+  "node": "v24.20.0",
+  "postgresql": "postgres (PostgreSQL) 17.11",
+  "base_de_datos": "dataflow_calidad",
+  "proveedor_ia": ""
+}

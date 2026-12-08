@@ -1,0 +1,1 @@
+exit=0; duracion_s=3.08

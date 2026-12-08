@@ -1,0 +1,1431 @@
+Run started:2026-12-07 21:45:11.950014
+
+Test results:
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\comprehension_job.py:212:4
+211	    run = lease.execution
+212	    assert run.plan
+213	    key = uuid5(lease.execution_id, "comprehension@1")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\comprehension_job.py:309:4
+308	    base = runs[0]
+309	    assert base.plan and base.input_artifact_id and base.input_artifact_sha256
+310	    given = base.plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\comprehension_job.py:359:4
+358	    base = runs[0]
+359	    assert base.plan and base.input_artifact_id and base.input_artifact_sha256
+360	    given = base.plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\comprehension_job.py:398:8
+397	        run = lease.execution
+398	        assert run.plan and run.input_artifact_id
+399	        self.projects.require(run.owner_id, run.project_id, writable=True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\comprehension_job.py:651:8
+650	        plan = lease.execution.plan
+651	        assert plan
+652	        given = plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\comprehension_job.py:1011:12
+1010	        if result.rules_version in GROUNDED:
+1011	            assert run.plan
+1012	            source = str(run.plan.content["input"]["source_key"])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\comprehension_job.py:1043:8
+1042	        ProjectPermissions(self.db).require(owner, run.project_id, writable=True)
+1043	        assert run.plan
+1044	        source = str(run.plan.content["input"]["source_key"])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\comprehension_job.py:1079:8
+1078	        ProjectPermissions(self.db).require(owner, run.project_id, writable=True)
+1079	        assert run.plan
+1080	        self.meanings.add(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\comprehension_job.py:1122:8
+1121	        ProjectPermissions(self.db).require(owner, run.project_id, writable=True)
+1122	        assert run.plan
+1123	        source = str(run.plan.content["input"]["source_key"])
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: apps/api/src\dataflow\bootstrap\connector.py:110:13
+109	        create_app(settings),
+110	        host="0.0.0.0",  # noqa: S104 - sólo en su red interna de Compose
+111	        port=settings.connector_port,
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\dashboard_job.py:131:4
+130	    run = lease.execution
+131	    assert run.plan and run.input_artifact_id
+132	    given = run.plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\dashboard_job.py:202:8
+201	        run = lease.execution
+202	        assert run.plan and run.input_artifact_id
+203	        self.projects.require(run.owner_id, run.project_id, writable=True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\dashboard_job.py:302:8
+301	        plan = lease.execution.plan
+302	        assert plan
+303	        given = plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\dashboard_job.py:456:4
+455	    base = runs[0]
+456	    assert base.plan and base.input_artifact_id and base.input_artifact_sha256
+457	    content = base.plan.content
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\dashboard_job.py:557:8
+556	        dashboard = found[0]
+557	        assert run.plan
+558	        given = run.plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\dashboard_job.py:611:8
+610	        run, dashboard = self.ready(owner, version)
+611	        assert run.plan
+612	        given = run.plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\delivery_job.py:103:4
+102	    run = lease.execution
+103	    assert run.plan and run.input_artifact_id
+104	    analysis = executions.artifact(lease.owner_id, run.input_artifact_id)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\delivery_job.py:202:8
+201	        run = lease.execution
+202	        assert run.plan and run.input_artifact_id
+203	        self.projects.require(run.owner_id, run.project_id, writable=True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\delivery_job.py:515:8
+514	        run = lease.execution
+515	        assert run.plan and run.input_artifact_id
+516	        self.projects.require(run.owner_id, run.project_id, writable=True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\delivery_job.py:996:8
+995	            )
+996	        assert self.db is not None
+997	        project = self.datasets.get(owner, version).project_id
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\delivery_job.py:1019:8
+1018	            )
+1019	        assert self.db is not None
+1020	        ProjectPermissions(self.db).require(owner, runs[0].project_id, writable=True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\exploration_job.py:133:4
+132	    run = lease.execution
+133	    assert run.plan and run.input_artifact_id
+134	    given = run.plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\exploration_job.py:218:4
+217	    base = runs[0]
+218	    assert base.plan and base.input_artifact_id and base.input_artifact_sha256
+219	    given = base.plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\exploration_job.py:264:4
+263	    base = runs[0]
+264	    assert base.plan and base.input_artifact_id and base.input_artifact_sha256
+265	    given = {k: v for k, v in base.plan.content["input"].items() if k != "resume"}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\exploration_job.py:303:8
+302	        run = lease.execution
+303	        assert run.plan and run.input_artifact_id
+304	        self.projects.require(run.owner_id, run.project_id, writable=True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\exploration_job.py:352:8
+351	        plan = lease.execution.plan
+352	        assert plan
+353	        given = plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\exploration_job.py:578:8
+577	        plan = lease.execution.plan
+578	        assert plan
+579	        given = plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\exploration_job.py:983:12
+982	            found = self.result(owner, run)
+983	            assert run.plan
+984	            items.append(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\exploration_job.py:1015:8
+1014	        investigar. Lo anterior se conserva siempre."""
+1015	        assert self.db is not None and self.controls is not None
+1016	        run = self.latest(owner, version)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\inspection_job.py:165:8
+164	        run = lease.execution
+165	        assert run.plan and run.input_artifact_id
+166	        self.projects.require(run.owner_id, run.project_id, writable=True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\inspection_job.py:241:8
+240	        plan = lease.execution.plan
+241	        assert plan
+242	        config = ProcessingConfig.model_validate(plan.content["config"])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\inspection_job.py:258:8
+257	        plan = lease.execution.plan
+258	        assert plan
+259	        given = plan.content["input"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\inspection_job.py:395:8
+394	            )
+395	        assert run.plan
+396	        source = str(run.plan.content["input"]["source_key"])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\inspection_job.py:426:8
+425	            raise ApplicationError("UNKNOWN_COLUMN", "La columna no existe en esta versión.", 404)
+426	        assert run.plan
+427	        source = str(run.plan.content["input"]["source_key"])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\investigation_job.py:107:4
+106	        return
+107	    assert lease.execution.plan
+108	    content = {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\investigation_job.py:164:8
+163	        run = lease.execution
+164	        assert run.plan and run.input_artifact_id
+165	        self.projects.require(run.owner_id, run.project_id, writable=True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\investigation_job.py:312:8
+311	        plan = lease.execution.plan
+312	        assert plan and lease.execution.input_artifact_id
+313	        bounds = InvestigationLimits.model_validate(step.parameters.get("limits", {}))
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\null_cleaning_job.py:67:4
+66	    misma tabla con los mismos pasos devuelve la ejecución existente."""
+67	    assert inspection_run.plan
+68	    steps = null_steps(inspection, annotations)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\overview_audit.py:67:4
+66	    # resultado pudo facturarse antes de una caída. El dashboard no depende de este trabajo.
+67	    assert lease.execution.plan
+68	    content = {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\overview_audit.py:146:8
+145	    def prepare(self, lease: Lease) -> StepInput:
+146	        assert lease.execution.plan and lease.execution.input_artifact_id
+147	        run = lease.execution
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\overview_audit.py:148:8
+147	        run = lease.execution
+148	        assert run.plan and run.input_artifact_id
+149	        self.projects.require(run.owner_id, run.project_id, writable=True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\overview_audit.py:193:8
+192	        profile = DatasetProfile.model_validate_json(self.objects.read(source.content))
+193	        assert lease.execution.plan and lease.execution.input_artifact_id
+194	        if profile.overview is None or profile.source_sha256 != source.source_sha256:
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: apps/api/src\dataflow\bootstrap\run.py:4:0
+3	import argparse
+4	import subprocess
+5	import sys
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: apps/api/src\dataflow\bootstrap\run.py:31:8
+30	    worker = (
+31	        subprocess.Popen([sys.executable, "-m", "dataflow.bootstrap.worker"])
+32	        if args.with_worker
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\bootstrap\services.py:425:12
+424	        elif kind == "null_cleaning":
+425	            assert lease.execution.plan
+426	            self.derived(
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: apps/api/src\dataflow\integrations\sources\postgresql_reader.py:121:29
+120	        if rows < 0:  # nunca analizada: se cuenta
+121	            cursor.execute(f"SELECT count(*) FROM {quote(schema)}.{quote(name)}")
+122	            rows = int(cursor.fetchall()[0][0])
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: apps/api/src\dataflow\integrations\sources\postgresql_reader.py:137:10
+136	    cursor.execute(
+137	        f"SELECT {names} FROM {quote(table.schema)}.{quote(table.name)} LIMIT {max_rows + 1}"
+138	    )
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: apps/api/src\dataflow\integrations\sources\sqlserver_reader.py:308:10
+307	    cursor.execute(
+308	        f"SELECT TOP ({max_rows + 1}) {names} FROM {quote(table.schema)}.{quote(table.name)}"
+309	    )
+
+--------------------------------------------------
+>> Issue: [B405:blacklist] Using Element to parse untrusted XML data is known to be vulnerable to XML attacks. Replace Element with the equivalent defusedxml package, or make sure defusedxml.defuse_stdlib() is called.
+   Severity: Low   Confidence: High
+   CWE: CWE-20 (https://cwe.mitre.org/data/definitions/20.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_imports.html#b405-import-xml-etree
+   Location: apps/api/src\dataflow\integrations\sources\xlsx_reader.py:25:0
+24	from typing import IO
+25	from xml.etree.ElementTree import Element, iterparse
+26	
+
+--------------------------------------------------
+>> Issue: [B314:blacklist] Using xml.etree.ElementTree.iterparse to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.iterparse with its defusedxml equivalent function or make sure defusedxml.defuse_stdlib() is called
+   Severity: Medium   Confidence: High
+   CWE: CWE-20 (https://cwe.mitre.org/data/definitions/20.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_calls.html#b313-b320-xml-bad-elementtree
+   Location: apps/api/src\dataflow\integrations\sources\xlsx_reader.py:276:34
+275	            try:
+276	                for _, element in iterparse(handle, events=("end",)):
+277	                    yield element
+
+--------------------------------------------------
+>> Issue: [B314:blacklist] Using xml.etree.ElementTree.iterparse to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.iterparse with its defusedxml equivalent function or make sure defusedxml.defuse_stdlib() is called
+   Severity: Medium   Confidence: High
+   CWE: CWE-20 (https://cwe.mitre.org/data/definitions/20.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_calls.html#b313-b320-xml-bad-elementtree
+   Location: apps/api/src\dataflow\integrations\sources\xlsx_reader.py:330:42
+329	                with self.stream(self.styles_path) as handle:
+330	                    for event, element in iterparse(handle, events=("start", "end")):
+331	                        name = local(element.tag)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:200:4
+199	    time_column = next(iter(time_columns))
+200	    assert time_column is not None
+201	    if table.kinds[time_column] != "date":
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:302:12
+301	        if content.semi_additive is not None:
+302	            assert content.time_column_id is not None
+303	            snapshot_position = table.position(content.time_column_id)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:316:16
+315	            if in_period is not None:
+316	                assert time_position is not None
+317	                when = row[time_position]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:346:16
+345	            if by_time:
+346	                assert time_position is not None
+347	                raw += (memo_part(row[time_position]),)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:360:20
+359	                if by_time:
+360	                    assert parameters.time_grain is not None and time_position is not None
+361	                    day = row[time_position]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:411:8
+410	    if content.aggregation == "sum_product":
+411	        assert content.second_measure_column_id is not None
+412	        columns = (content.measure_column_id, content.second_measure_column_id)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:649:4
+648	    grain = parameters.time_grain
+649	    assert grain is not None
+650	    starts: dict[str, date | None] = {}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:784:4
+783	    ranking = parameters.ranking
+784	    assert ranking is not None
+785	    number = next(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:833:4
+832	    result = run_extended(headers, rows, columns, metrics, parameters, scope, 2)
+833	    assert isinstance(result, AnalysisResultV2)
+834	    return result
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:852:4
+851	    result = run_extended(headers, rows, columns, metrics, parameters, scope, 3)
+852	    assert isinstance(result, AnalysisResultV3)
+853	    return result
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:932:8
+931	    if parameters.comparisons:
+932	        assert time_column is not None and parameters.time_grain is not None
+933	        bases = [
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\engine.py:1049:4
+1048	    grain = parameters.time_grain
+1049	    assert grain is not None
+1050	    current_period = part.components[len(parameters.dimensions)]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\infrastructure.py:69:8
+68	        family = self.db.get(MetricFamilyRecord, record.family_id)
+69	        assert family
+70	        return MetricRevision(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\infrastructure.py:129:8
+128	        revision = self.db.get(MetricRevisionRecord, record.revision_id)
+129	        assert revision
+130	        return self.view(revision)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\infrastructure.py:136:8
+135	        record = self.db.get(MetricFamilyRecord, family)
+136	        assert record
+137	        if record.head_revision != expected:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\infrastructure.py:177:8
+176	        revision = self.db.get(MetricRevisionRecord, record.head_revision_id)
+177	        assert revision
+178	        return self.view(revision), record.head_revision
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\steps.py:69:8
+68	            raise ApplicationError("UNSUPPORTED_OPERATION", "Análisis no disponible.", 409)
+69	        assert lease.execution.plan
+70	        parameters = query_parameters(step)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\steps.py:108:8
+107	        plan = lease.execution.plan
+108	        assert plan
+109	        metrics = self.prepared.pop((lease.attempt_id, step.id), None)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\analytics\steps.py:201:8
+200	        plan = lease.execution.plan
+201	        assert plan
+202	        scope = AutomaticScope(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\application.py:155:8
+154	        run = self.preview_run(owner, execution)
+155	        assert run.plan
+156	        effect: dict[str, Any] | None = None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\application.py:203:12
+202	            run = self.preview_run(owner, execution)
+203	            assert run.plan
+204	            self.plans.require_write(owner, run.project_id)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\application.py:320:8
+319	        producer = self.executions.get(owner, lineage.producer_execution_id)
+320	        assert producer.plan
+321	        effect, _ = self.effect(owner, producer)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\repository.py:111:8
+110	        record = self.db.get(CleaningApprovalRecord, approval)
+111	        assert record is not None
+112	        record.revoked_at = at
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\steps.py:116:8
+115	        require_table(source)
+116	        assert lease.execution.plan
+117	        parameters = parse(TrimWhitespaceParameters, step.parameters)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\steps.py:135:8
+134	        require_table(source)
+135	        assert lease.execution.plan
+136	        parameters = parse(FilterRowsParameters, step.parameters)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\steps.py:156:8
+155	        require_table(source)
+156	        assert lease.execution.plan
+157	        parameters = parse(NormalizeNullTokensParameters, step.parameters)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\steps.py:176:8
+175	        require_table(source)
+176	        assert lease.execution.plan
+177	        parameters = parse(DeduplicateParameters, step.parameters)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\steps.py:197:8
+196	        require_table(source)
+197	        assert lease.execution.plan
+198	        parameters = parse(CastParameters, step.parameters)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\steps.py:231:4
+230	    plan = lease.execution.plan
+231	    assert plan
+232	    check_counts(result.counts)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\steps.py:256:8
+255	    ) -> tuple[EffectResult, EffectManifest, str]:
+256	        assert lease.execution.plan
+257	        if not final.lineage:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\cleaning\steps.py:403:8
+402	    def prepare(self, lease: Lease) -> None:
+403	        assert lease.execution.plan
+404	        operations = {s.get("operation") for s in lease.execution.plan.content.get("steps", [])}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\datasets\infrastructure.py:265:8
+264	        version = self.db.get(VersionRecord, version_id)
+265	        assert version is not None
+266	        self.db.scalar(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\datasets\infrastructure.py:295:8
+294	        )
+295	        assert dataset is not None
+296	        number = (
+
+--------------------------------------------------
+>> Issue: [B406:blacklist] Using escape to parse untrusted XML data is known to be vulnerable to XML attacks. Replace escape with the equivalent defusedxml package, or make sure defusedxml.defuse_stdlib() is called.
+   Severity: Low   Confidence: High
+   CWE: CWE-20 (https://cwe.mitre.org/data/definitions/20.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_imports.html#b406-import-xml-sax
+   Location: apps/api/src\dataflow\modules\delivery\pdf.py:11:0
+10	from typing import Any
+11	from xml.sax.saxutils import escape
+12	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\executions\application.py:227:12
+226	        try:
+227	            assert lease.execution.plan
+228	            content = lease.execution.plan.content
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\executions\application.py:320:8
+319	        # timeout_seconds, de modo que la lease (120 s) cubre cálculo + margen de publicación.
+320	        assert lease.execution.plan
+321	        return time.monotonic() + lease.execution.plan.config.timeout_seconds
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\executions\infrastructure.py:557:12
+556	            attempt = self.db.get(AttemptRecord, record.active_attempt_id)
+557	            assert attempt
+558	            attempt.state, attempt.finished_at, attempt.lease_until = "cancelled", now, None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\executions\infrastructure.py:635:8
+634	        snapshot = self.view(record)
+635	        assert snapshot.plan
+636	        if digest("plan", snapshot.plan.content) != snapshot.plan.content_sha256:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\executions\infrastructure.py:648:12
+647	            previous = self.db.get(AttemptRecord, record.active_attempt_id)
+648	            assert previous
+649	            previous.state, previous.finished_at, previous.lease_until = "expired", now, None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\executions\infrastructure.py:814:8
+813	        record, attempt = current
+814	        assert lease.execution.plan
+815	        now = datetime.now(UTC)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\engine.py:234:16
+233	            else:
+234	                assert query.measure
+235	                numbers = [
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\engine.py:253:12
+252	        elif query.kind == "ratio":
+253	            assert query.measure and query.measure_b
+254	            a = [decimal(data[query.measure][i]) for i in members]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\engine.py:273:12
+272	        else:  # correlation_by_group
+273	            assert query.measure and query.measure_b
+274	            pairs = [
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\engine.py:509:4
+508	def compute_outliers(content: bytes, query: ExploreQuery, execution: str) -> ExploreResult | str:
+509	    assert query.measure
+510	    names = [
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\engine.py:585:4
+584	    valores numéricos; cada intervalo cuenta sus registros."""
+585	    assert query.measure
+586	    values = [
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\engine.py:629:4
+628	    muestra a intervalos regulares del orden de las filas (determinista)."""
+629	    assert query.measure and query.measure_b
+630	    data = columns(content, [query.measure, query.measure_b])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\engine.py:714:4
+713	    que suele ser el caso que interesa (bajas, rechazos, impagos)."""
+714	    assert query.target
+715	    data = columns(content, [query.target, *query.dimensions])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\engine.py:766:4
+765	    """Registros por año de una fecha que describe al registro (p. ej. ingresos por año)."""
+766	    assert query.target
+767	    data = columns(content, [query.target])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\engine.py:803:4
+802	    target = query.target or query.measure
+803	    assert target
+804	    data = columns(content, [target, *extra])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\engine.py:823:4
+822	    target = query.target or query.measure
+823	    assert target
+824	    groups: dict[tuple[str, ...], list[float]] = defaultdict(list)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\plan.py:279:4
+278	    target = catalog.target
+279	    assert target
+280	    if target.kind == "rate":
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\plan.py:988:8
+987	        test = results[item.key or ""].test
+988	        assert test is not None
+989	        values.append(float(test.p_value))
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\exploration\plan.py:994:8
+993	        result = results[item.key or ""]
+994	        assert result.test is not None
+995	        result = result.model_copy(
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: '$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHQxMjM0NTY3OA$6CbXU6jzb1O4T9PZ5WVypR7sLE4E21BCbRfOcNK5D/8'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b105_hardcoded_password_string.html
+   Location: apps/api/src\dataflow\modules\identity\application.py:323:4
+322	DUMMY_PASSWORD_HASH = (
+323	    "$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHQxMjM0NTY3OA$"
+324	    "6CbXU6jzb1O4T9PZ5WVypR7sLE4E21BCbRfOcNK5D/8"
+325	)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\application.py:75:8
+74	    def diagnostic(self) -> Diagnostic:
+75	        assert self.profile is not None
+76	        return Diagnostic(profile=self.profile, quality=self.quality)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\application.py:437:12
+436	            selection = inspection.selection
+437	            assert selection is not None
+438	            parameters = ReadXlsxParameters(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\application.py:626:8
+625	        el modelo o el error) queda en el registro de la copia."""
+626	        assert self.copies is not None
+627	        try:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\application.py:761:8
+760	        registrarlas) o sólo el modelo (la «foto» del esquema)."""
+761	        assert self.inspector is not None
+762	        payload = {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\application.py:1064:12
+1063	        for view in related.views if related else []:
+1064	            assert related is not None
+1065	            data = related.csv[view.name].encode("utf-8")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\application.py:1108:8
+1107	        rest = [m for m in [*members, *views] if m is not main]
+1108	        assert main.content is not None and main.name is not None
+1109	        return self._register(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\application.py:1352:12
+1351	        else:
+1352	            assert binding.profile_artifact_id and binding.quality_artifact_id
+1353	            result = Diagnostic(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\application.py:1430:8
+1429	            rule, column = issue.rule, issue.column
+1430	        assert binding.table_artifact_id
+1431	        table = self.executions.artifact(owner, binding.table_artifact_id)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\executor.py:53:8
+52	        run = lease.execution
+53	        assert run.plan
+54	        version = self.datasets.get(run.owner_id, run.version_id)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\executor.py:80:8
+79	        run = lease.execution
+80	        assert run.plan and run.input_artifact_id
+81	        version = self.datasets.get(run.owner_id, run.version_id)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\executor.py:146:8
+145	        self.require(source, "source")
+146	        assert lease.execution.plan
+147	        parameters = ReadCsvParameters.model_validate(step.parameters)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\executor.py:166:8
+165	        self.require(source, "source")
+166	        assert lease.execution.plan
+167	        parameters = ReadCsvV2Parameters.model_validate(step.parameters)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\executor.py:188:8
+187	        self.require(source, "source")
+188	        assert lease.execution.plan
+189	        result = self.analyzer.read_xlsx(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\executor.py:209:8
+208	        self.require(source, "source")
+209	        assert lease.execution.plan
+210	        result = self.analyzer.read_pdf(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\executor.py:252:8
+251	        self.require(source, "table")
+252	        assert lease.execution.plan
+253	        if step.version == 4:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\executor.py:298:8
+297	        self.require(source, "table")
+298	        assert lease.execution.plan
+299	        if step.version == 3:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\ingestion\executor.py:357:8
+356	        self.require(source, "table")
+357	        assert lease.execution.plan
+358	        revision = self.prepared.pop((lease.attempt_id, step.id), None)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\inspection\domain.py:301:4
+300	    match = DATE_LIKE.fullmatch(value.strip())
+301	    assert match
+302	    return int(match.group(1)) != int(match.group(2))
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\inspection\engine.py:249:8
+248	    if frequency in {"daily", "monthly", "quarterly", "yearly"}:
+249	        assert frequency is not None
+250	        seen = {period_key(d, frequency) for d in distinct}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\inspection\engine.py:658:8
+657	    if value_domain is not None and outside is not None and value_domain.outside:
+658	        assert numbers is not None
+659	        bad = numbers.filter(outside)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\quality\domain.py:117:4
+116	        return f"«{joined}» tiene un valor fuera del catálogo permitido."
+117	    assert isinstance(rule, ConvertibleRule)
+118	    return f"«{joined}» no cumple el formato {rule.format}."
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\quality\infrastructure.py:75:8
+74	        family = self.db.get(QualityRulesetFamilyRecord, record.family_id)
+75	        assert family
+76	        return RulesetRevision(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\quality\infrastructure.py:136:8
+135	        revision = self.db.get(QualityRulesetRevisionRecord, record.revision_id)
+136	        assert revision
+137	        return self.view(revision)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\quality\infrastructure.py:143:8
+142	        record = self.db.get(QualityRulesetFamilyRecord, family)
+143	        assert record
+144	        if record.head_revision != expected:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\quality\infrastructure.py:180:8
+179	        revision = self.db.get(QualityRulesetRevisionRecord, record.head_revision_id)
+180	        assert revision
+181	        return self.view(revision), record.head_revision
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\quality\rules_engine.py:75:4
+74	        ]
+75	    assert isinstance(rule, ConvertibleRule)
+76	    return [
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\understanding\application.py:205:16
+204	            else:
+205	                assert head
+206	                revision = head
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\understanding\overview.py:316:8
+315	        summary = profile.columns[column.ordinal].numeric
+316	        assert summary is not None
+317	        currency = f" ({column.currency_code})" if column.currency_code else ""
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\understanding\overview.py:331:8
+330	        summary = profile.columns[column.ordinal].numeric
+331	        assert summary is not None
+332	        with exact_context():
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\understanding\semantic_repository.py:92:8
+91	        record = self.db.get(SemanticRevisionRecord, family.head_revision_id)
+92	        assert record
+93	        return self.view(record)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\understanding\semantic_repository.py:143:8
+142	        revision = self.db.get(SemanticRevisionRecord, record.revision_id)
+143	        assert revision
+144	        return self.view(revision)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\modules\understanding\semantic_repository.py:150:8
+149	        record = self.db.get(SemanticFamilyRecord, family)
+150	        assert record
+151	        if record.head_revision != expected:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: apps/api/src\dataflow\platform\conversion.py:92:4
+91	    exponent = original.as_tuple().exponent
+92	    assert isinstance(exponent, int)
+93	    integer_digits = max(len(original.as_tuple().digits) + exponent, 0)
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: apps/api/src\dataflow\platform\isolation.py:5:0
+4	import os
+5	import subprocess
+6	import sys
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: apps/api/src\dataflow\platform\isolation.py:71:21
+70	        try:
+71	            result = subprocess.run(
+72	                # `-P`: el directorio de trabajo (los archivos de entrada) no entra en sys.path.
+73	                [sys.executable, "-P", "-m", module, "--output", str(directory), *resolved],
+74	                timeout=timeout,
+75	                stdout=subprocess.DEVNULL,
+76	                stderr=subprocess.DEVNULL,
+77	                env=isolated_environment(),
+78	                cwd=directory,
+79	                check=False,
+80	            )
+81	        except subprocess.TimeoutExpired as exc:
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 43303
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 134
+		Medium: 6
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 5
+		High: 135
+Files skipped (0):

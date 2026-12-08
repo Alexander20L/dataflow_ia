@@ -1,0 +1,11 @@
+{
+  "prueba": "CB-02",
+  "funciones": 4,
+  "caminos_independientes": 19,
+  "casos": 21,
+  "casos_que_pasan": 21,
+  "sentencias_cubiertas": "51/51",
+  "ramas_cubiertas": "30/30",
+  "cobertura_funciones_%": 100.0,
+  "veredicto": "PASA"
+}

@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- D:\dataflow_ia\pruebas-de-calidad\.venv\Scripts\python.exe
+hypothesis profile 'default'
+rootdir: D:\dataflow_ia
+plugins: anyio-4.15.1, hypothesis-6.140.2, platformdirs-4.14.9
+collecting ... collected 18 items
+
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_BH_L0_bucle_cero_vueltas PASSED [  5%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_BH_L1_bucle_una_vuelta PASSED [ 11%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_BH_L2_bucle_dos_vueltas PASSED [ 16%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_BH_Ln_tipico_contra_scipy PASSED [ 22%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_BH_DU_previous_impone_monotonia PASSED [ 27%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_BH_DU_tope_en_uno PASSED [ 33%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_CHI_L0_menos_de_dos_filas_utiles PASSED [ 38%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_CHI_sin_variacion PASSED [ 44%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_CHI_L2_tabla_2x2_contra_scipy PASSED [ 50%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_CHI_Ln_tabla_kx2_contra_scipy PASSED [ 55%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_CHI_filas_de_una_sola_observacion_cuentan PASSED [ 61%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_CHI_fila_vacia_en_medio_no_cuenta PASSED [ 66%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_KW_menos_de_dos_grupos PASSED [ 72%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_KW_interno_cero_vueltas_sin_empates PASSED [ 77%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_KW_interno_una_vuelta_un_empate_doble PASSED [ 83%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_KW_interno_varias_vueltas_empates_largos PASSED [ 88%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_KW_DU_correction_cero_todos_iguales PASSED [ 94%]
+pruebas-de-calidad/caja-blanca/CB-04-bucles-y-flujo-de-datos/test_bucles.py::test_KW_Ln_tipico_contra_scipy PASSED [100%]
+
+- generated xml file: D:\dataflow_ia\pruebas-de-calidad\caja-blanca\CB-04-bucles-y-flujo-de-datos\evidencias\junit.xml -
+============================= 18 passed in 3.03s ==============================
+exit=0

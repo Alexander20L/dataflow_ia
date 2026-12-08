@@ -1,0 +1,35 @@
+{
+  "prueba": "CB-05",
+  "ruff_check": {
+    "exit": 0,
+    "incidencias": 0
+  },
+  "ruff_format": {
+    "exit": 0,
+    "archivos_formateados": 343
+  },
+  "mypy_strict": {
+    "exit": 0,
+    "archivos": 206,
+    "errores": 0
+  },
+  "eslint": {
+    "exit": 0
+  },
+  "tsc": {
+    "exit": 0
+  },
+  "complejidad": {
+    "funciones_con_decisiones": 854,
+    "media": 4.59,
+    "mediana": 3.0,
+    "maxima": 39,
+    "funcion_maxima": "magnitude (modules/exploration/plan.py)",
+    "riesgo_bajo_1_10": 798,
+    "riesgo_moderado_11_20": 43,
+    "riesgo_alto_21_50": 13,
+    "riesgo_muy_alto_mas_50": 0,
+    "porcentaje_hasta_10": 93.4
+  },
+  "veredicto": "PASA"
+}

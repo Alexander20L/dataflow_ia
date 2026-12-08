@@ -1,0 +1,11 @@
+CREATE TABLE
+CREATE TRIGGER
+INSERT 0 1
+--- UPDATE (debe fallar con IMMUTABLE_RECORD)
+ERROR:  IMMUTABLE_RECORD
+CONTEXT:  PL/pgSQL function dataflow_immutable_record() line 3 at RAISE
+--- DELETE (debe fallar con IMMUTABLE_RECORD)
+ERROR:  IMMUTABLE_RECORD
+CONTEXT:  PL/pgSQL function dataflow_immutable_record() line 3 at RAISE
+--- valor que sigue intacto
+1

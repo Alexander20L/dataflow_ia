@@ -1,0 +1,12 @@
+{
+  "prueba": "CN-12",
+  "semilla": 7,
+  "filas": 800,
+  "pruebas_chi2": 5,
+  "pruebas_kruskal_verificadas": 3,
+  "cifras_comparadas": 133,
+  "coinciden": 133,
+  "porcentaje": 100.0,
+  "no_verificables": 2,
+  "veredicto": "PASA"
+}

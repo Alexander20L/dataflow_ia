@@ -1,0 +1,143 @@
+modulo,id,linea,mutacion,resultado,segundos
+dataflow.platform.destinations,destinations-001,76,embedded_ipv4: is not → is,muerto,1.77
+dataflow.platform.destinations,destinations-002,78,embedded_ipv4: in → not in,muerto,1.69
+dataflow.platform.destinations,destinations-003,80,embedded_ipv4: in → not in,sobrevive,1.63
+dataflow.platform.destinations,destinations-004,79,embedded_ipv4: & → |,muerto,1.78
+dataflow.platform.destinations,destinations-005,79,embedded_ipv4: constante 4294967295 → 4294967296,muerto,1.74
+dataflow.platform.destinations,destinations-006,93,is_public: and → or,muerto,1.93
+dataflow.platform.destinations,destinations-007,95,is_public: and → or,muerto,1.71
+dataflow.platform.destinations,destinations-008,93,is_public: is not → is,muerto,1.7
+dataflow.platform.destinations,destinations-009,93,is_public: se quita `not`,muerto,1.7
+dataflow.platform.destinations,destinations-010,94,is_public: False → True,muerto,1.73
+dataflow.platform.destinations,destinations-011,95,is_public: se quita `not`,muerto,1.67
+dataflow.platform.destinations,destinations-012,91,is_public: False → True,muerto,1.74
+dataflow.platform.destinations,destinations-013,89,is_public: constante 0 → 1,muerto,1.71
+dataflow.platform.destinations,destinations-014,89,is_public: constante 1 → 2,sobrevive,1.69
+dataflow.platform.destinations,destinations-015,115,is_denied: is not → is,muerto,1.67
+dataflow.platform.destinations,destinations-016,112,is_denied: True → False,muerto,1.72
+dataflow.platform.destinations,destinations-017,117,is_denied: and → or,muerto,1.85
+dataflow.platform.destinations,destinations-018,110,is_denied: constante 0 → 1,muerto,1.95
+dataflow.platform.destinations,destinations-019,117,is_denied: == → !=,muerto,1.76
+dataflow.platform.destinations,destinations-020,117,is_denied: in → not in,muerto,1.71
+dataflow.platform.destinations,destinations-021,110,is_denied: constante 1 → 2,sobrevive,1.56
+dataflow.platform.destinations,destinations-022,130,decide: se quita `not`,muerto,1.61
+dataflow.platform.destinations,destinations-023,134,decide: se quita `not`,muerto,1.62
+dataflow.platform.destinations,destinations-024,136,decide: se quita `not`,muerto,1.8
+dataflow.platform.destinations,destinations-025,139,decide: or → and,muerto,1.64
+dataflow.platform.destinations,destinations-026,141,decide: constante 0 → 1,muerto,1.64
+dataflow.platform.destinations,destinations-027,139,decide: se quita `not`,muerto,1.66
+dataflow.platform.destinations,destinations-028,133,decide: constante 0 → 1,muerto,1.79
+dataflow.platform.canonical,canonical-001,10,canonical: or → and,muerto,1.86
+dataflow.platform.canonical,canonical-002,14,canonical: and → or,muerto,1.95
+dataflow.platform.canonical,canonical-003,18,canonical: and → or,muerto,2.09
+dataflow.platform.canonical,canonical-004,10,canonical: is → is not,muerto,1.85
+dataflow.platform.canonical,canonical-005,14,canonical: <= → <,muerto,1.88
+dataflow.platform.canonical,canonical-006,17,canonical: + → -,muerto,1.95
+dataflow.platform.canonical,canonical-007,22,canonical: + → -,muerto,1.84
+dataflow.platform.canonical,canonical-008,14,canonical: - → +,muerto,1.95
+dataflow.platform.canonical,canonical-009,17,canonical: + → -,muerto,1.83
+dataflow.platform.canonical,canonical-010,22,canonical: + → -,muerto,2.02
+dataflow.platform.canonical,canonical-011,13,canonical: False → True,muerto,1.87
+dataflow.platform.canonical,canonical-012,14,canonical: ** → *,muerto,1.9
+dataflow.platform.canonical,canonical-013,14,canonical: constante 1 → 2,muerto,1.88
+dataflow.platform.canonical,canonical-014,19,canonical: and → or,muerto,1.88
+dataflow.platform.canonical,canonical-015,14,canonical: constante 2 → 3,muerto,1.9
+dataflow.platform.canonical,canonical-016,14,canonical: constante 53 → 54,muerto,1.9
+dataflow.platform.canonical,canonical-017,23,canonical: + → -,muerto,1.9
+dataflow.platform.canonical,canonical-018,23,canonical: + → -,muerto,1.87
+dataflow.modules.exploration.statistics,statistics-001,160,chi_square: < → <=,muerto,3.07
+dataflow.modules.exploration.statistics,statistics-002,164,chi_square: in → not in,muerto,2.98
+dataflow.modules.exploration.statistics,statistics-003,166,chi_square: constante 0.0 → 1.0,muerto,2.94
+dataflow.modules.exploration.statistics,statistics-004,172,chi_square: - → +,muerto,2.95
+dataflow.modules.exploration.statistics,statistics-005,160,chi_square: constante 2 → 3,muerto,2.91
+dataflow.modules.exploration.statistics,statistics-006,168,chi_square: + → -,muerto,2.87
+dataflow.modules.exploration.statistics,statistics-007,172,chi_square: constante 1 → 2,muerto,2.89
+dataflow.modules.exploration.statistics,statistics-008,159,chi_square: > → >=,muerto,2.93
+dataflow.modules.exploration.statistics,statistics-009,162,chi_square: + → -,muerto,3.07
+dataflow.modules.exploration.statistics,statistics-010,164,chi_square: constante 0 → 1,muerto,2.96
+dataflow.modules.exploration.statistics,statistics-011,170,chi_square: / → *,muerto,3.03
+dataflow.modules.exploration.statistics,statistics-012,171,chi_square: / → *,muerto,2.94
+dataflow.modules.exploration.statistics,statistics-013,173,chi_square: / → *,muerto,2.86
+dataflow.modules.exploration.statistics,statistics-014,159,chi_square: + → -,muerto,2.81
+dataflow.modules.exploration.statistics,statistics-015,159,chi_square: constante 0 → 1,muerto,2.99
+dataflow.modules.exploration.statistics,statistics-016,169,chi_square: - → +,muerto,3.02
+dataflow.modules.exploration.statistics,statistics-017,170,chi_square: * → /,muerto,2.85
+dataflow.modules.exploration.statistics,statistics-018,171,chi_square: ** → *,muerto,3.0
+dataflow.modules.exploration.statistics,statistics-019,171,chi_square: - → +,muerto,2.97
+dataflow.modules.exploration.statistics,statistics-020,171,chi_square: constante 2 → 3,muerto,2.92
+dataflow.modules.exploration.statistics,statistics-021,180,kruskal_wallis: < → <=,muerto,2.98
+dataflow.modules.exploration.statistics,statistics-022,184,kruskal_wallis: * → /,muerto,2.96
+dataflow.modules.exploration.statistics,statistics-023,185,kruskal_wallis: constante 0.0 → 1.0,muerto,2.92
+dataflow.modules.exploration.statistics,statistics-024,186,kruskal_wallis: constante 0 → 1,muerto,3.01
+dataflow.modules.exploration.statistics,statistics-025,187,kruskal_wallis: < → <=,muerto,2.92
+dataflow.modules.exploration.statistics,statistics-026,197,kruskal_wallis: - → +,muerto,3.32
+dataflow.modules.exploration.statistics,statistics-027,198,kruskal_wallis: <= → <,muerto,3.1
+dataflow.modules.exploration.statistics,statistics-028,200,kruskal_wallis: * → /,muerto,3.02
+dataflow.modules.exploration.statistics,statistics-029,203,kruskal_wallis: * → /,muerto,2.95
+dataflow.modules.exploration.statistics,statistics-030,204,kruskal_wallis: / → *,muerto,2.94
+dataflow.modules.exploration.statistics,statistics-031,205,kruskal_wallis: - → +,muerto,2.95
+dataflow.modules.exploration.statistics,statistics-032,180,kruskal_wallis: constante 2 → 3,muerto,2.97
+dataflow.modules.exploration.statistics,statistics-033,189,kruskal_wallis: and → or,muerto,2.93
+dataflow.modules.exploration.statistics,statistics-034,191,kruskal_wallis: + → -,muerto,2.99
+dataflow.modules.exploration.statistics,statistics-035,194,kruskal_wallis: + → -,muerto,3.17
+dataflow.modules.exploration.statistics,statistics-036,195,kruskal_wallis: - → +,muerto,3.09
+dataflow.modules.exploration.statistics,statistics-037,196,kruskal_wallis: + → -,muerto,2.95
+dataflow.modules.exploration.statistics,statistics-038,197,kruskal_wallis: constante 1 → 2,muerto,2.98
+dataflow.modules.exploration.statistics,statistics-039,197,kruskal_wallis: / → *,muerto,2.99
+dataflow.modules.exploration.statistics,statistics-040,198,kruskal_wallis: constante 0 → 1,muerto,2.84
+dataflow.modules.exploration.statistics,statistics-041,203,kruskal_wallis: / → *,muerto,2.92
+dataflow.modules.exploration.statistics,statistics-042,204,kruskal_wallis: - → +,muerto,2.88
+dataflow.modules.exploration.statistics,statistics-043,205,kruskal_wallis: constante 1 → 2,muerto,2.89
+dataflow.modules.exploration.statistics,statistics-044,184,kruskal_wallis: constante 0.0 → 1.0,sobrevive,2.72
+dataflow.modules.exploration.statistics,statistics-045,189,kruskal_wallis: < → <=,muerto,2.91
+dataflow.modules.exploration.statistics,statistics-046,189,kruskal_wallis: == → !=,muerto,2.87
+dataflow.modules.exploration.statistics,statistics-047,190,kruskal_wallis: constante 1 → 2,muerto,2.85
+dataflow.modules.exploration.statistics,statistics-048,191,kruskal_wallis: / → *,muerto,2.97
+dataflow.modules.exploration.statistics,statistics-049,191,kruskal_wallis: constante 1 → 2,muerto,2.89
+dataflow.modules.exploration.statistics,statistics-050,192,kruskal_wallis: + → -,muerto,2.87
+dataflow.modules.exploration.statistics,statistics-051,194,kruskal_wallis: - → +,muerto,2.83
+dataflow.modules.exploration.statistics,statistics-052,194,kruskal_wallis: constante 1 → 2,muerto,2.88
+dataflow.modules.exploration.statistics,statistics-053,195,kruskal_wallis: ** → *,muerto,2.88
+dataflow.modules.exploration.statistics,statistics-054,196,kruskal_wallis: constante 1 → 2,muerto,2.83
+dataflow.modules.exploration.statistics,statistics-055,197,kruskal_wallis: - → +,muerto,2.92
+dataflow.modules.exploration.statistics,statistics-056,200,kruskal_wallis: constante 0.0 → 1.0,muerto,2.83
+dataflow.modules.exploration.statistics,statistics-057,201,kruskal_wallis: True → False,sobrevive,2.85
+dataflow.modules.exploration.statistics,statistics-058,203,kruskal_wallis: constante 12 → 13,muerto,2.94
+dataflow.modules.exploration.statistics,statistics-059,203,kruskal_wallis: * → /,muerto,2.98
+dataflow.modules.exploration.statistics,statistics-060,204,kruskal_wallis: * → /,muerto,2.85
+dataflow.modules.exploration.statistics,statistics-061,206,kruskal_wallis: constante 0.0 → 1.0,muerto,2.85
+dataflow.modules.exploration.statistics,statistics-062,206,kruskal_wallis: / → *,muerto,2.97
+dataflow.modules.exploration.statistics,statistics-063,189,kruskal_wallis: + → -,muerto,2.99
+dataflow.modules.exploration.statistics,statistics-064,191,kruskal_wallis: + → -,muerto,2.84
+dataflow.modules.exploration.statistics,statistics-065,191,kruskal_wallis: constante 2 → 3,muerto,2.9
+dataflow.modules.exploration.statistics,statistics-066,192,kruskal_wallis: constante 1 → 2,muerto,2.9
+dataflow.modules.exploration.statistics,statistics-067,195,kruskal_wallis: constante 3 → 4,muerto,2.92
+dataflow.modules.exploration.statistics,statistics-068,197,kruskal_wallis: ** → *,muerto,3.23
+dataflow.modules.exploration.statistics,statistics-069,203,kruskal_wallis: + → -,muerto,3.32
+dataflow.modules.exploration.statistics,statistics-070,203,kruskal_wallis: / → *,muerto,2.84
+dataflow.modules.exploration.statistics,statistics-071,204,kruskal_wallis: constante 3 → 4,muerto,2.86
+dataflow.modules.exploration.statistics,statistics-072,204,kruskal_wallis: + → -,muerto,3.22
+dataflow.modules.exploration.statistics,statistics-073,206,kruskal_wallis: - → +,muerto,2.82
+dataflow.modules.exploration.statistics,statistics-074,189,kruskal_wallis: constante 1 → 2,muerto,2.82
+dataflow.modules.exploration.statistics,statistics-075,189,kruskal_wallis: constante 0 → 1,muerto,2.9
+dataflow.modules.exploration.statistics,statistics-076,189,kruskal_wallis: constante 0 → 1,muerto,2.87
+dataflow.modules.exploration.statistics,statistics-077,197,kruskal_wallis: constante 3 → 4,muerto,2.83
+dataflow.modules.exploration.statistics,statistics-078,203,kruskal_wallis: constante 1 → 2,muerto,3.07
+dataflow.modules.exploration.statistics,statistics-079,203,kruskal_wallis: * → /,muerto,2.91
+dataflow.modules.exploration.statistics,statistics-080,204,kruskal_wallis: constante 1 → 2,muerto,2.95
+dataflow.modules.exploration.statistics,statistics-081,206,kruskal_wallis: constante 1 → 2,muerto,2.93
+dataflow.modules.exploration.statistics,statistics-082,189,kruskal_wallis: + → -,muerto,2.84
+dataflow.modules.exploration.statistics,statistics-083,189,kruskal_wallis: constante 1 → 2,muerto,2.9
+dataflow.modules.exploration.statistics,statistics-084,203,kruskal_wallis: True → False,sobrevive,2.72
+dataflow.modules.exploration.statistics,statistics-085,213,benjamini_hochberg: * → /,muerto,2.85
+dataflow.modules.exploration.statistics,statistics-086,214,benjamini_hochberg: constante 1.0 → 2.0,sobrevive,2.71
+dataflow.modules.exploration.statistics,statistics-087,215,benjamini_hochberg: - → +,muerto,2.8
+dataflow.modules.exploration.statistics,statistics-088,213,benjamini_hochberg: constante 0.0 → 1.0,sobrevive,2.69
+dataflow.modules.exploration.statistics,statistics-089,215,benjamini_hochberg: constante 1 → 2,muerto,2.8
+dataflow.modules.exploration.statistics,statistics-090,215,benjamini_hochberg: constante 1 → 2,muerto,2.77
+dataflow.modules.exploration.statistics,statistics-091,215,benjamini_hochberg: constante 1 → 2,muerto,2.83
+dataflow.modules.exploration.statistics,statistics-092,217,benjamini_hochberg: / → *,muerto,2.83
+dataflow.modules.exploration.statistics,statistics-093,218,benjamini_hochberg: constante 1.0 → 2.0,sobrevive,2.74
+dataflow.modules.exploration.statistics,statistics-094,217,benjamini_hochberg: * → /,muerto,2.67
+dataflow.modules.exploration.statistics,statistics-095,217,benjamini_hochberg: + → -,muerto,2.63
+dataflow.modules.exploration.statistics,statistics-096,217,benjamini_hochberg: constante 1 → 2,muerto,2.79

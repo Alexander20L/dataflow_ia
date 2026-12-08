@@ -1,0 +1,5 @@
+funcion,sentencias,sentencias_cubiertas,ramas,ramas_cubiertas,cobertura_%
+platform/destinations.py:decide,12,12,10,10,100.0
+platform/destinations.py:is_public,8,8,2,2,100.0
+platform/destinations.py:is_denied,9,9,2,2,100.0
+platform/destinations.py:embedded_ipv4,9,9,8,8,100.0

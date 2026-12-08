@@ -1,0 +1,20 @@
+{
+  "dataflow.modules.exploration.statistics": {
+    "mutantes": 96,
+    "muertos": 90,
+    "sobrevivientes": 6,
+    "puntuacion_%": 93.8
+  },
+  "dataflow.platform.destinations": {
+    "mutantes": 28,
+    "muertos": 25,
+    "sobrevivientes": 3,
+    "puntuacion_%": 89.3
+  },
+  "dataflow.platform.canonical": {
+    "mutantes": 18,
+    "muertos": 18,
+    "sobrevivientes": 0,
+    "puntuacion_%": 100.0
+  }
+}

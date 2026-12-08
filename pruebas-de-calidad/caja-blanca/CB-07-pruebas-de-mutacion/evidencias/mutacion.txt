@@ -1,0 +1,164 @@
+destinations-001       l.76   embedded_ipv4: is not → is                              muerto
+destinations-002       l.78   embedded_ipv4: in → not in                              muerto
+destinations-003       l.80   embedded_ipv4: in → not in                              sobrevive
+destinations-004       l.79   embedded_ipv4: & → |                                    muerto
+destinations-005       l.79   embedded_ipv4: constante 4294967295 → 4294967296        muerto
+destinations-006       l.93   is_public: and → or                                     muerto
+destinations-007       l.95   is_public: and → or                                     muerto
+destinations-008       l.93   is_public: is not → is                                  muerto
+destinations-009       l.93   is_public: se quita `not`                               muerto
+destinations-010       l.94   is_public: False → True                                 muerto
+destinations-011       l.95   is_public: se quita `not`                               muerto
+destinations-012       l.91   is_public: False → True                                 muerto
+destinations-013       l.89   is_public: constante 0 → 1                              muerto
+destinations-014       l.89   is_public: constante 1 → 2                              sobrevive
+destinations-015       l.115  is_denied: is not → is                                  muerto
+destinations-016       l.112  is_denied: True → False                                 muerto
+destinations-017       l.117  is_denied: and → or                                     muerto
+destinations-018       l.110  is_denied: constante 0 → 1                              muerto
+destinations-019       l.117  is_denied: == → !=                                      muerto
+destinations-020       l.117  is_denied: in → not in                                  muerto
+destinations-021       l.110  is_denied: constante 1 → 2                              sobrevive
+destinations-022       l.130  decide: se quita `not`                                  muerto
+destinations-023       l.134  decide: se quita `not`                                  muerto
+destinations-024       l.136  decide: se quita `not`                                  muerto
+destinations-025       l.139  decide: or → and                                        muerto
+destinations-026       l.141  decide: constante 0 → 1                                 muerto
+destinations-027       l.139  decide: se quita `not`                                  muerto
+destinations-028       l.133  decide: constante 0 → 1                                 muerto
+canonical-001          l.10   canonical: or → and                                     muerto
+canonical-002          l.14   canonical: and → or                                     muerto
+canonical-003          l.18   canonical: and → or                                     muerto
+canonical-004          l.10   canonical: is → is not                                  muerto
+canonical-005          l.14   canonical: <= → <                                       muerto
+canonical-006          l.17   canonical: + → -                                        muerto
+canonical-007          l.22   canonical: + → -                                        muerto
+canonical-008          l.14   canonical: - → +                                        muerto
+canonical-009          l.17   canonical: + → -                                        muerto
+canonical-010          l.22   canonical: + → -                                        muerto
+canonical-011          l.13   canonical: False → True                                 muerto
+canonical-012          l.14   canonical: ** → *                                       muerto
+canonical-013          l.14   canonical: constante 1 → 2                              muerto
+canonical-014          l.19   canonical: and → or                                     muerto
+canonical-015          l.14   canonical: constante 2 → 3                              muerto
+canonical-016          l.14   canonical: constante 53 → 54                            muerto
+canonical-017          l.23   canonical: + → -                                        muerto
+canonical-018          l.23   canonical: + → -                                        muerto
+statistics-001         l.160  chi_square: < → <=                                      muerto
+statistics-002         l.164  chi_square: in → not in                                 muerto
+statistics-003         l.166  chi_square: constante 0.0 → 1.0                         muerto
+statistics-004         l.172  chi_square: - → +                                       muerto
+statistics-005         l.160  chi_square: constante 2 → 3                             muerto
+statistics-006         l.168  chi_square: + → -                                       muerto
+statistics-007         l.172  chi_square: constante 1 → 2                             muerto
+statistics-008         l.159  chi_square: > → >=                                      muerto
+statistics-009         l.162  chi_square: + → -                                       muerto
+statistics-010         l.164  chi_square: constante 0 → 1                             muerto
+statistics-011         l.170  chi_square: / → *                                       muerto
+statistics-012         l.171  chi_square: / → *                                       muerto
+statistics-013         l.173  chi_square: / → *                                       muerto
+statistics-014         l.159  chi_square: + → -                                       muerto
+statistics-015         l.159  chi_square: constante 0 → 1                             muerto
+statistics-016         l.169  chi_square: - → +                                       muerto
+statistics-017         l.170  chi_square: * → /                                       muerto
+statistics-018         l.171  chi_square: ** → *                                      muerto
+statistics-019         l.171  chi_square: - → +                                       muerto
+statistics-020         l.171  chi_square: constante 2 → 3                             muerto
+statistics-021         l.180  kruskal_wallis: < → <=                                  muerto
+statistics-022         l.184  kruskal_wallis: * → /                                   muerto
+statistics-023         l.185  kruskal_wallis: constante 0.0 → 1.0                     muerto
+statistics-024         l.186  kruskal_wallis: constante 0 → 1                         muerto
+statistics-025         l.187  kruskal_wallis: < → <=                                  muerto
+statistics-026         l.197  kruskal_wallis: - → +                                   muerto
+statistics-027         l.198  kruskal_wallis: <= → <                                  muerto
+statistics-028         l.200  kruskal_wallis: * → /                                   muerto
+statistics-029         l.203  kruskal_wallis: * → /                                   muerto
+statistics-030         l.204  kruskal_wallis: / → *                                   muerto
+statistics-031         l.205  kruskal_wallis: - → +                                   muerto
+statistics-032         l.180  kruskal_wallis: constante 2 → 3                         muerto
+statistics-033         l.189  kruskal_wallis: and → or                                muerto
+statistics-034         l.191  kruskal_wallis: + → -                                   muerto
+statistics-035         l.194  kruskal_wallis: + → -                                   muerto
+statistics-036         l.195  kruskal_wallis: - → +                                   muerto
+statistics-037         l.196  kruskal_wallis: + → -                                   muerto
+statistics-038         l.197  kruskal_wallis: constante 1 → 2                         muerto
+statistics-039         l.197  kruskal_wallis: / → *                                   muerto
+statistics-040         l.198  kruskal_wallis: constante 0 → 1                         muerto
+statistics-041         l.203  kruskal_wallis: / → *                                   muerto
+statistics-042         l.204  kruskal_wallis: - → +                                   muerto
+statistics-043         l.205  kruskal_wallis: constante 1 → 2                         muerto
+statistics-044         l.184  kruskal_wallis: constante 0.0 → 1.0                     sobrevive
+statistics-045         l.189  kruskal_wallis: < → <=                                  muerto
+statistics-046         l.189  kruskal_wallis: == → !=                                 muerto
+statistics-047         l.190  kruskal_wallis: constante 1 → 2                         muerto
+statistics-048         l.191  kruskal_wallis: / → *                                   muerto
+statistics-049         l.191  kruskal_wallis: constante 1 → 2                         muerto
+statistics-050         l.192  kruskal_wallis: + → -                                   muerto
+statistics-051         l.194  kruskal_wallis: - → +                                   muerto
+statistics-052         l.194  kruskal_wallis: constante 1 → 2                         muerto
+statistics-053         l.195  kruskal_wallis: ** → *                                  muerto
+statistics-054         l.196  kruskal_wallis: constante 1 → 2                         muerto
+statistics-055         l.197  kruskal_wallis: - → +                                   muerto
+statistics-056         l.200  kruskal_wallis: constante 0.0 → 1.0                     muerto
+statistics-057         l.201  kruskal_wallis: True → False                            sobrevive
+statistics-058         l.203  kruskal_wallis: constante 12 → 13                       muerto
+statistics-059         l.203  kruskal_wallis: * → /                                   muerto
+statistics-060         l.204  kruskal_wallis: * → /                                   muerto
+statistics-061         l.206  kruskal_wallis: constante 0.0 → 1.0                     muerto
+statistics-062         l.206  kruskal_wallis: / → *                                   muerto
+statistics-063         l.189  kruskal_wallis: + → -                                   muerto
+statistics-064         l.191  kruskal_wallis: + → -                                   muerto
+statistics-065         l.191  kruskal_wallis: constante 2 → 3                         muerto
+statistics-066         l.192  kruskal_wallis: constante 1 → 2                         muerto
+statistics-067         l.195  kruskal_wallis: constante 3 → 4                         muerto
+statistics-068         l.197  kruskal_wallis: ** → *                                  muerto
+statistics-069         l.203  kruskal_wallis: + → -                                   muerto
+statistics-070         l.203  kruskal_wallis: / → *                                   muerto
+statistics-071         l.204  kruskal_wallis: constante 3 → 4                         muerto
+statistics-072         l.204  kruskal_wallis: + → -                                   muerto
+statistics-073         l.206  kruskal_wallis: - → +                                   muerto
+statistics-074         l.189  kruskal_wallis: constante 1 → 2                         muerto
+statistics-075         l.189  kruskal_wallis: constante 0 → 1                         muerto
+statistics-076         l.189  kruskal_wallis: constante 0 → 1                         muerto
+statistics-077         l.197  kruskal_wallis: constante 3 → 4                         muerto
+statistics-078         l.203  kruskal_wallis: constante 1 → 2                         muerto
+statistics-079         l.203  kruskal_wallis: * → /                                   muerto
+statistics-080         l.204  kruskal_wallis: constante 1 → 2                         muerto
+statistics-081         l.206  kruskal_wallis: constante 1 → 2                         muerto
+statistics-082         l.189  kruskal_wallis: + → -                                   muerto
+statistics-083         l.189  kruskal_wallis: constante 1 → 2                         muerto
+statistics-084         l.203  kruskal_wallis: True → False                            sobrevive
+statistics-085         l.213  benjamini_hochberg: * → /                               muerto
+statistics-086         l.214  benjamini_hochberg: constante 1.0 → 2.0                 sobrevive
+statistics-087         l.215  benjamini_hochberg: - → +                               muerto
+statistics-088         l.213  benjamini_hochberg: constante 0.0 → 1.0                 sobrevive
+statistics-089         l.215  benjamini_hochberg: constante 1 → 2                     muerto
+statistics-090         l.215  benjamini_hochberg: constante 1 → 2                     muerto
+statistics-091         l.215  benjamini_hochberg: constante 1 → 2                     muerto
+statistics-092         l.217  benjamini_hochberg: / → *                               muerto
+statistics-093         l.218  benjamini_hochberg: constante 1.0 → 2.0                 sobrevive
+statistics-094         l.217  benjamini_hochberg: * → /                               muerto
+statistics-095         l.217  benjamini_hochberg: + → -                               muerto
+statistics-096         l.217  benjamini_hochberg: constante 1 → 2                     muerto
+{
+  "dataflow.modules.exploration.statistics": {
+    "mutantes": 96,
+    "muertos": 90,
+    "sobrevivientes": 6,
+    "puntuacion_%": 93.8
+  },
+  "dataflow.platform.destinations": {
+    "mutantes": 28,
+    "muertos": 25,
+    "sobrevivientes": 3,
+    "puntuacion_%": 89.3
+  },
+  "dataflow.platform.canonical": {
+    "mutantes": 18,
+    "muertos": 18,
+    "sobrevivientes": 0,
+    "puntuacion_%": 100.0
+  }
+}
+exit=0
+duracion_s=371

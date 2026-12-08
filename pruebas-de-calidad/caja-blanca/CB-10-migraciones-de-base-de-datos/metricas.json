@@ -1,0 +1,31 @@
+{
+  "prueba": "CB-10",
+  "pruebas_de_migracion": {
+    "casos": 25,
+    "fallidos": 0,
+    "errores": 0,
+    "archivos": 24
+  },
+  "upgrade_head": {
+    "exit": 0,
+    "duracion_s": 3.08,
+    "revision": "0032 (head)"
+  },
+  "migraciones": 32,
+  "alembic_check": {
+    "exit": 0,
+    "sin_diferencias": true
+  },
+  "tablas_tras_upgrade": 60,
+  "tablas_con_trigger_inmutable": 35,
+  "inmutabilidad": {
+    "update_rechazado": true,
+    "delete_rechazado": true
+  },
+  "downgrade_base": {
+    "exit": 0,
+    "duracion_s": 3.01,
+    "tablas_restantes": 1
+  },
+  "veredicto": "PASA"
+}

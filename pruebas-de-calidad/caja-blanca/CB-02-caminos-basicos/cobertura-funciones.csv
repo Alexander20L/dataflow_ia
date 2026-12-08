@@ -1,0 +1,5 @@
+funcion,sentencias,sentencias_cubiertas,ramas,ramas_cubiertas,cobertura_%
+modules/copilot/domain.py:verify_explanation,22,22,10,10,100.0
+platform/canonical.py:canonical,11,11,10,10,100.0
+modules/ingestion/relations.py:affinity,10,10,6,6,100.0
+modules/ingestion/relations.py:containment,8,8,4,4,100.0
