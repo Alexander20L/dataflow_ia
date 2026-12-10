@@ -38,7 +38,7 @@ get_settings().require_email()  # Fase 35: verificación obligatoria sin correo:
 get_settings().require_database_isolation()
 app = FastAPI(
     title="DataFlow AI API",
-    version="0.48.0",
+    version="0.48.1",
     description="DataFlow AI: análisis automático de archivos propios (sin intervención manual).",
     responses={
         status: {"model": ErrorResponse}
