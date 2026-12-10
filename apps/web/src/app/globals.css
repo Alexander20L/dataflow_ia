@@ -2558,6 +2558,8 @@ tbody tr:hover {
   margin: 0 4px;
 }
 .dialog {
+  /* Fase 39: el reinicio de márgenes quitaba el centrado nativo de <dialog>. */
+  margin: auto;
   padding: 24px;
   background: var(--surface);
   color: var(--foreground);

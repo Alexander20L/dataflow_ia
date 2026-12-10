@@ -1,0 +1,1 @@
+Base E2E preparada: dataflow_e2e; las migraciones se aplican al iniciar Playwright.

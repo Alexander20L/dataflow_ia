@@ -1,0 +1,16 @@
+{
+  "prueba": "CN-07",
+  "casos": 31,
+  "casos_que_pasan": 30,
+  "porcentaje": 96.8,
+  "por_grupo": {
+    "aislamiento": "7/7",
+    "sesión": "6/6",
+    "cabeceras": "1/2",
+    "destinos": "13/13",
+    "entradas": "3/3"
+  },
+  "observados": ["H01"],
+  "fallan": [],
+  "veredicto": "OBSERVADO"
+}

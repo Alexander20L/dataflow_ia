@@ -1,0 +1,53 @@
+metrica,publicado,oraculo,detalle,resultado
+resumen.filas,2025,2025,,PASA
+resumen.columnas,5,5,,PASA
+resumen.celdas,10125,10125,,PASA
+resumen.celdas_vacias,216,216,,PASA
+resumen.completitud_%,97.87,97.86666666666667,dif=0.00333333 tol=0.005,PASA
+resumen.filas_repetidas,25,25,,PASA
+pedido.nulos,0,0,,PASA
+pedido.distintos,2000,2000,,PASA
+importe.nulos,74,74,,PASA
+importe.distintos,1763,1763,,PASA
+unidades.nulos,37,37,,PASA
+unidades.distintos,60,60,,PASA
+region.nulos,85,85,,PASA
+region.distintos,5,5,,PASA
+fecha.nulos,20,20,,PASA
+fecha.distintos,365,365,,PASA
+importe.count,1951,1951,,PASA
+importe.minimum,6.17,6.17,dif=0 tol=0.005,PASA
+importe.maximum,368.61,368.61,dif=0 tol=0.005,PASA
+importe.mean,63.268047,63.26804715530498,dif=1.55305e-07 tol=5.01e-07,PASA
+importe.median,53.94,53.94,dif=0 tol=0.005,PASA
+importe.std,40.088133,40.088132928232284,dif=7.17677e-08 tol=5.01e-07,PASA
+importe.q1,35.965,35.965,dif=0 tol=0.000500001,PASA
+importe.q3,79.45,79.45,dif=0 tol=0.005,PASA
+importe.histograma.intervalos,12,12,,PASA
+importe.histograma.cuentas,"[507, 722, 416, 186, 65, 27, 11, 5, 5, 3, 2, 2]","[507, 722, 416, 186, 65, 27, 11, 5, 5, 3, 2, 2]",,PASA
+importe.atipicos_tukey,68,68,,PASA
+unidades.count,1988,1988,,PASA
+unidades.minimum,1,1.0,dif=0 tol=0.5,PASA
+unidades.maximum,60,60.0,dif=0 tol=0.5,PASA
+unidades.mean,30.590543,30.590543259557343,dif=2.59557e-07 tol=5.01e-07,PASA
+unidades.median,31,31.0,dif=0 tol=0.5,PASA
+unidades.std,17.33803,17.338030411416305,dif=4.11416e-07 tol=5.001e-06,PASA
+unidades.q1,15,15.0,dif=0 tol=0.5,PASA
+unidades.q3,46,46.0,dif=0 tol=0.5,PASA
+unidades.histograma.intervalos,12,12,,PASA
+unidades.histograma.cuentas,"[150, 184, 180, 160, 161, 135, 170, 178, 159, 178, 173, 160]","[150, 184, 180, 160, 161, 135, 170, 178, 159, 178, 173, 160]",,PASA
+unidades.atipicos_tukey,0,0,,PASA
+region.top[Norte].cuenta,667,667,,PASA
+region.top[Norte].%,32.94,32.93827160493827,dif=0.0017284 tol=0.005,PASA
+region.top[Sur].cuenta,494,494,,PASA
+region.top[Sur].%,24.40,24.395061728395063,dif=0.00493827 tol=0.005,PASA
+region.top[Este].cuenta,385,385,,PASA
+region.top[Este].%,19.01,19.012345679012345,dif=0.00234568 tol=0.005,PASA
+region.top[Oeste].cuenta,300,300,,PASA
+region.top[Oeste].%,14.81,14.814814814814815,dif=0.00481481 tol=0.005,PASA
+region.top[Centro].cuenta,94,94,,PASA
+region.top[Centro].%,4.64,4.6419753086419755,dif=0.00197531 tol=0.005,PASA
+region.orden_del_top,"['Norte', 'Sur', 'Este', 'Oeste', 'Centro']","['Norte', 'Sur', 'Este', 'Oeste', 'Centro']",,PASA
+fecha.minimo,2025-01-01,2025-01-01,,PASA
+fecha.maximo,2025-12-31,2025-12-31,,PASA
+fecha.dias,364,364,,PASA

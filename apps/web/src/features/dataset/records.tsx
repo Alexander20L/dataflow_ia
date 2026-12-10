@@ -119,8 +119,8 @@ export function RecordsView({
         <>
           <p className="muted" role="status">
             {search
-              ? `${formatNumber(total)} registros contienen «${search}».`
-              : `${formatNumber(total)} registros.`}{" "}
+              ? `${formatNumber(total)} ${total === 1 ? "registro contiene" : "registros contienen"} «${search}».`
+              : `${formatNumber(total)} ${total === 1 ? "registro" : "registros"}.`}{" "}
             Los valores se muestran tal como se leyeron; las celdas sin valor
             aparecen como <span className="null-cell">nulo</span>.
           </p>

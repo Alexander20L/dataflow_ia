@@ -1,0 +1,4 @@
+{'funcion': 'modules/copilot/domain.py:verify_explanation', 'sentencias': 22, 'sentencias_cubiertas': 22, 'ramas': 10, 'ramas_cubiertas': 10, 'cobertura_%': 100.0}
+{'funcion': 'platform/canonical.py:canonical', 'sentencias': 11, 'sentencias_cubiertas': 11, 'ramas': 10, 'ramas_cubiertas': 10, 'cobertura_%': 100.0}
+{'funcion': 'modules/ingestion/relations.py:affinity', 'sentencias': 10, 'sentencias_cubiertas': 10, 'ramas': 6, 'ramas_cubiertas': 6, 'cobertura_%': 100.0}
+{'funcion': 'modules/ingestion/relations.py:containment', 'sentencias': 8, 'sentencias_cubiertas': 8, 'ramas': 4, 'ramas_cubiertas': 4, 'cobertura_%': 100.0}

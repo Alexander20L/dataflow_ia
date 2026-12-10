@@ -1,0 +1,2 @@
+Found 2 known vulnerabilities in 2 packages
+exit=1

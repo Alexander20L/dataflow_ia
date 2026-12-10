@@ -1,0 +1,141 @@
+regla,nombre,severidad,confianza,archivo,linea,texto
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/comprehension_job.py,212,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/comprehension_job.py,309,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/comprehension_job.py,359,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/comprehension_job.py,398,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/comprehension_job.py,651,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/comprehension_job.py,1011,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/comprehension_job.py,1043,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/comprehension_job.py,1079,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/comprehension_job.py,1122,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/dashboard_job.py,131,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/dashboard_job.py,202,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/dashboard_job.py,302,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/dashboard_job.py,456,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/dashboard_job.py,557,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/dashboard_job.py,611,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/delivery_job.py,103,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/delivery_job.py,202,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/delivery_job.py,515,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/delivery_job.py,996,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/delivery_job.py,1019,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/exploration_job.py,133,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/exploration_job.py,218,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/exploration_job.py,264,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/exploration_job.py,303,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/exploration_job.py,352,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/exploration_job.py,578,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/exploration_job.py,983,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/exploration_job.py,1015,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/inspection_job.py,165,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/inspection_job.py,241,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/inspection_job.py,258,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/inspection_job.py,395,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/inspection_job.py,426,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/investigation_job.py,107,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/investigation_job.py,164,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/investigation_job.py,312,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/null_cleaning_job.py,67,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/overview_audit.py,67,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/overview_audit.py,146,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/overview_audit.py,148,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/overview_audit.py,193,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/bootstrap/services.py,425,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,200,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,302,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,316,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,346,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,360,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,411,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,649,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,784,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,833,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,852,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,932,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/engine.py,1049,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/infrastructure.py,69,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/infrastructure.py,129,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/infrastructure.py,136,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/infrastructure.py,177,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/steps.py,69,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/steps.py,108,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/analytics/steps.py,201,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/application.py,155,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/application.py,203,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/application.py,320,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/repository.py,111,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/steps.py,116,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/steps.py,135,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/steps.py,156,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/steps.py,176,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/steps.py,197,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/steps.py,231,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/steps.py,256,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/cleaning/steps.py,403,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/datasets/infrastructure.py,265,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/datasets/infrastructure.py,295,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/executions/application.py,227,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/executions/application.py,320,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/executions/infrastructure.py,557,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/executions/infrastructure.py,635,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/executions/infrastructure.py,648,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/executions/infrastructure.py,814,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/engine.py,234,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/engine.py,253,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/engine.py,273,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/engine.py,509,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/engine.py,585,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/engine.py,629,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/engine.py,714,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/engine.py,766,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/engine.py,803,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/engine.py,823,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/plan.py,279,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/plan.py,988,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/exploration/plan.py,994,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/application.py,75,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/application.py,437,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/application.py,626,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/application.py,761,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/application.py,1064,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/application.py,1108,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/application.py,1352,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/application.py,1430,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/executor.py,53,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/executor.py,80,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/executor.py,146,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/executor.py,166,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/executor.py,188,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/executor.py,209,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/executor.py,252,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/executor.py,298,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/ingestion/executor.py,357,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/inspection/domain.py,301,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/inspection/engine.py,249,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/inspection/engine.py,658,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/quality/domain.py,117,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/quality/infrastructure.py,75,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/quality/infrastructure.py,136,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/quality/infrastructure.py,143,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/quality/infrastructure.py,180,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/quality/rules_engine.py,75,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/understanding/application.py,205,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/understanding/overview.py,316,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/understanding/overview.py,331,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/understanding/semantic_repository.py,92,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/understanding/semantic_repository.py,143,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/modules/understanding/semantic_repository.py,150,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B101,assert_used,LOW,HIGH,dataflow/platform/conversion.py,92,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+B105,hardcoded_password_string,LOW,MEDIUM,dataflow/modules/identity/application.py,323,"Possible hardcoded password: '$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHQxMjM0NTY3OA$6CbXU6jzb1O4T9PZ5WVypR7sLE4E21BCbRfOcNK5D/8'"
+B404,blacklist,LOW,HIGH,dataflow/bootstrap/run.py,4,Consider possible security implications associated with the subprocess module.
+B404,blacklist,LOW,HIGH,dataflow/platform/isolation.py,5,Consider possible security implications associated with the subprocess module.
+B405,blacklist,LOW,HIGH,dataflow/integrations/sources/xlsx_reader.py,25,"Using Element to parse untrusted XML data is known to be vulnerable to XML attacks. Replace Element with the equivalent defusedxml package, or make sure defusedxml.defuse_stdlib() is called."
+B406,blacklist,LOW,HIGH,dataflow/modules/delivery/pdf.py,11,"Using escape to parse untrusted XML data is known to be vulnerable to XML attacks. Replace escape with the equivalent defusedxml package, or make sure defusedxml.defuse_stdlib() is called."
+B603,subprocess_without_shell_equals_true,LOW,HIGH,dataflow/bootstrap/run.py,31,subprocess call - check for execution of untrusted input.
+B603,subprocess_without_shell_equals_true,LOW,HIGH,dataflow/platform/isolation.py,71,subprocess call - check for execution of untrusted input.
+B104,hardcoded_bind_all_interfaces,MEDIUM,MEDIUM,dataflow/bootstrap/connector.py,110,Possible binding to all interfaces.
+B314,blacklist,MEDIUM,HIGH,dataflow/integrations/sources/xlsx_reader.py,276,Using xml.etree.ElementTree.iterparse to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.iterparse with its defusedxml equivalent function or make sure defusedxml.defuse_stdlib() is called
+B314,blacklist,MEDIUM,HIGH,dataflow/integrations/sources/xlsx_reader.py,330,Using xml.etree.ElementTree.iterparse to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.iterparse with its defusedxml equivalent function or make sure defusedxml.defuse_stdlib() is called
+B608,hardcoded_sql_expressions,MEDIUM,MEDIUM,dataflow/integrations/sources/postgresql_reader.py,121,Possible SQL injection vector through string-based query construction.
+B608,hardcoded_sql_expressions,MEDIUM,MEDIUM,dataflow/integrations/sources/postgresql_reader.py,137,Possible SQL injection vector through string-based query construction.
+B608,hardcoded_sql_expressions,MEDIUM,MEDIUM,dataflow/integrations/sources/sqlserver_reader.py,308,Possible SQL injection vector through string-based query construction.

@@ -1,0 +1,11 @@
+ecosistema,paquete,version_o_severidad,id_o_directa,corregida_en_o_corregible
+PyPI,opentelemetry-api,1.45.1,GHSA-mf5v-w3w3-f6cg,1.45.2
+PyPI,dnspython,2.9.0,GHSA-vvf4-9x63-8xvv,2.9.2
+npm,@typescript-eslint/eslint-plugin,moderate,False,True
+npm,@typescript-eslint/parser,moderate,False,True
+npm,@typescript-eslint/type-utils,moderate,False,True
+npm,@typescript-eslint/typescript-estree,moderate,False,True
+npm,@typescript-eslint/utils,moderate,False,True
+npm,cross-spawn,critical,False,True
+npm,minimatch,moderate,False,True
+npm,typescript-eslint,moderate,False,True

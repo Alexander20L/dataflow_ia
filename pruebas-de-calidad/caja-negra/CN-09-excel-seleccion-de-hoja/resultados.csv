@@ -1,0 +1,11 @@
+caso,descripcion,esperado,obtenido,resultado
+X01,una sola hoja,"hoja Única, cabecera 1",hoja=Única tabla=None cabecera=1,PASA
+X02,dos hojas: gana la de más celdas,hoja Grande,hoja=Grande tabla=None cabecera=1,PASA
+X03,la hoja oculta mayor no se elige,hoja Visible,hoja=Visible tabla=None cabecera=1,PASA
+X04,todas ocultas: se elige entre todas,hoja B (más celdas),hoja=B tabla=None cabecera=1,PASA
+X05,títulos sobre la cabecera se saltan,cabecera en la fila 4,hoja=Informe tabla=None cabecera=4,PASA
+X06,una tabla con nombre gana a una hoja mayor sin tabla,tabla Ventas,hoja=ConTabla tabla=Ventas cabecera=1,PASA
+X07,entre dos tablas gana la de mayor área,tabla Mayor,hoja=Tablas tabla=Mayor cabecera=8,PASA
+X08,empate: orden del libro,hoja Primera,hoja=Primera tabla=None cabecera=1,PASA
+X09,un CSV renombrado a .xlsx se rechaza al subir,422 con código,422 UNSUPPORTED_FORMAT,PASA
+X10,v2: otra tabla válida se analiza aparte; las notas se omiten,Ventas + Clientes; Notas omitida,principal=Ventas juntas=['Clientes'] omitidas=['Notas'] versiones=2,PASA

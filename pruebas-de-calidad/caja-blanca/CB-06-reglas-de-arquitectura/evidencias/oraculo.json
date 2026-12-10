@@ -1,0 +1,18 @@
+{
+  "archivos_analizados": 145,
+  "modulos": 20,
+  "dependencias_entre_modulos": 39,
+  "imports_entre_modulos": 96,
+  "ciclos": [],
+  "imports_fuera_de_public_o_contracts": 0,
+  "modulos_sin_dependencias": [
+    "audit",
+    "comprehension",
+    "copilot",
+    "curation",
+    "dashboards",
+    "datasets",
+    "identity",
+    "reports"
+  ]
+}

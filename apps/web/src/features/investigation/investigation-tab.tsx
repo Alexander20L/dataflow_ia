@@ -575,8 +575,9 @@ export function InvestigationTab({ versionId }: { versionId: string }) {
               <small className="muted">
                 {" "}
                 · {result.consumption.nodes} calculadas en esta ejecución ·{" "}
-                {result.consumption.ai_calls} llamadas a la IA ·{" "}
-                {number(String(result.consumption.elapsed_ms / 1000))} s
+                {result.consumption.ai_calls}{" "}
+                {result.consumption.ai_calls === 1 ? "llamada" : "llamadas"} a
+                la IA · {number(String(result.consumption.elapsed_ms / 1000))} s
               </small>
             )}
           </div>
@@ -679,6 +680,19 @@ export function InvestigationTab({ versionId }: { versionId: string }) {
               {running
                 ? "El plan aparecerá cuando termine esta ejecución."
                 : "No hay resultados en esta ejecución."}
+              {/* Fase 39: la investigación anterior sigue disponible mientras tanto. */}
+              {running && (
+                <>
+                  {" "}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setSubview("history")}
+                  >
+                    Ver las investigaciones anteriores
+                  </Button>
+                </>
+              )}
             </p>
           ) : legacy ? (
             <LegacyEvidence result={result} />

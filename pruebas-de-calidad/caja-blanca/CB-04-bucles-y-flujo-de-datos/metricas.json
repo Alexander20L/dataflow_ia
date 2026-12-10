@@ -1,0 +1,12 @@
+{
+  "prueba": "CB-04",
+  "funciones": 3,
+  "bucles_probados": 6,
+  "pares_definicion_uso": 4,
+  "casos": 18,
+  "casos_que_pasan": 18,
+  "sentencias_cubiertas": "52/52",
+  "ramas_cubiertas": "22/22",
+  "tolerancia_frente_a_scipy": { "estadistico": 1e-9, "valor_p": 1e-7 },
+  "veredicto": "PASA"
+}

@@ -1,0 +1,141 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- D:\dataflow_ia\pruebas-de-calidad\.venv\Scripts\python.exe
+hypothesis profile 'default'
+rootdir: D:\dataflow_ia
+plugins: anyio-4.15.1, hypothesis-6.140.2, platformdirs-4.14.9
+collecting ... collected 12 items
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P01_canonical_es_json_valido_e_ida_y_vuelta PASSED [  8%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P02_canonical_no_depende_del_orden_de_las_claves PASSED [ 16%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P03_digest_distingue_valores_distintos PASSED [ 25%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P04_canonical_decimal_conserva_el_valor_y_la_escala PASSED [ 33%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P05_format_number_se_puede_leer_de_vuelta PASSED [ 41%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P06_benjamini_hochberg_acota_y_conserva_el_orden PASSED [ 50%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P07_benjamini_hochberg_es_equivariante_a_permutaciones PASSED [ 58%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P08_kruskal_wallis_no_depende_del_orden_de_los_grupos PASSED [ 66%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P09_kruskal_wallis_es_invariante_a_transformaciones_monotonas PASSED [ 75%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P10_chi_cuadrado_simetrico_en_columnas_y_filas PASSED [ 83%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P11_relate_no_depende_del_orden_de_las_tablas PASSED [ 91%]
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P12_la_vista_de_hechos_no_cambia_el_numero_de_registros PASSED [100%]
+
+- generated xml file: D:\dataflow_ia\pruebas-de-calidad\caja-blanca\CB-08-pruebas-basadas-en-propiedades\evidencias\junit.xml -
+============================ Hypothesis Statistics ============================
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P01_canonical_es_json_valido_e_ida_y_vuelta:
+
+  - during generate phase (2.11 seconds):
+    - Typical runtimes: ~ 0-15 ms, of which ~ 0-11 ms in data generation
+    - 300 passing examples, 0 failing examples, 43 invalid examples
+    - Events:
+      * 10.20%, Retried draw from <hypothesis.strategies._internal.core.CompositeStrategy object at 0x000001C5CCAB8290>.filter(re.compile('[a-z][a-z0-9_]{0,8}').fullmatch).filter(not_yet_in_unique_list) to satisfy filter
+      * 1.17%, Draw for recursive(one_of(none(), booleans(), integers(min_value=-9_007_199_254_740_991, max_value=9_007_199_254_740_991), text(alphabet=characters(blacklist_categories=('Cs',)), max_size=20)), lambda hijos: st.lists(hijos, max_size=4) | st.dictionaries(CLAVE, hijos, max_size=4), max_leaves=15) exceeded max_leaves and had to be retried
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P02_canonical_no_depende_del_orden_de_las_claves:
+
+  - during generate phase (1.72 seconds):
+    - Typical runtimes: ~ 1-6 ms, of which ~ 0-4 ms in data generation
+    - 300 passing examples, 0 failing examples, 111 invalid examples
+    - Events:
+      * 25.55%, Retried draw from <hypothesis.strategies._internal.core.CompositeStrategy object at 0x000001C5CCAB8290>.filter(re.compile('[a-z][a-z0-9_]{0,8}').fullmatch).filter(not_yet_in_unique_list) to satisfy filter
+      * 0.24%, invalid because: Aborted test because unable to satisfy <hypothesis.strategies._internal.core.CompositeStrategy object at 0x000001C5CCAB8290>.filter(re.compile('[a-z][a-z0-9_]{0,8}').fullmatch).filter(not_yet_in_unique_list)
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P03_digest_distingue_valores_distintos:
+
+  - during generate phase (2.85 seconds):
+    - Typical runtimes: ~ 0-27 ms, of which ~ 0-20 ms in data generation
+    - 300 passing examples, 0 failing examples, 34 invalid examples
+    - Events:
+      * 6.89%, Draw for recursive(one_of(none(), booleans(), integers(min_value=-9_007_199_254_740_991, max_value=9_007_199_254_740_991), text(alphabet=characters(blacklist_categories=('Cs',)), max_size=20)), lambda hijos: st.lists(hijos, max_size=4) | st.dictionaries(CLAVE, hijos, max_size=4), max_leaves=15) exceeded max_leaves and had to be retried
+      * 6.59%, Retried draw from <hypothesis.strategies._internal.core.CompositeStrategy object at 0x000001C5CCAB8290>.filter(re.compile('[a-z][a-z0-9_]{0,8}').fullmatch).filter(not_yet_in_unique_list) to satisfy filter
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P04_canonical_decimal_conserva_el_valor_y_la_escala:
+
+  - during generate phase (0.29 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing examples, 0 failing examples, 0 invalid examples
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P05_format_number_se_puede_leer_de_vuelta:
+
+  - during generate phase (0.32 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing examples, 0 failing examples, 0 invalid examples
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P06_benjamini_hochberg_acota_y_conserva_el_orden:
+
+  - during generate phase (0.37 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 300 passing examples, 0 failing examples, 45 invalid examples
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P07_benjamini_hochberg_es_equivariante_a_permutaciones:
+
+  - during generate phase (0.54 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which ~ 0-1 ms in data generation
+    - 300 passing examples, 0 failing examples, 50 invalid examples
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P08_kruskal_wallis_no_depende_del_orden_de_los_grupos:
+
+  - during generate phase (0.82 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which ~ 0-2 ms in data generation
+    - 300 passing examples, 0 failing examples, 29 invalid examples
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P09_kruskal_wallis_es_invariante_a_transformaciones_monotonas:
+
+  - during generate phase (0.77 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which ~ 0-2 ms in data generation
+    - 300 passing examples, 0 failing examples, 27 invalid examples
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P10_chi_cuadrado_simetrico_en_columnas_y_filas:
+
+  - during generate phase (0.43 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 300 passing examples, 0 failing examples, 58 invalid examples
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P11_relate_no_depende_del_orden_de_las_tablas:
+
+  - during generate phase (0.87 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which < 1ms in data generation
+    - 300 passing examples, 0 failing examples, 98 invalid examples
+
+  - Stopped because settings.max_examples=300
+
+
+pruebas-de-calidad/caja-blanca/CB-08-pruebas-basadas-en-propiedades/test_propiedades.py::test_P12_la_vista_de_hechos_no_cambia_el_numero_de_registros:
+
+  - during generate phase (0.51 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 300 passing examples, 0 failing examples, 33 invalid examples
+
+  - Stopped because settings.max_examples=300
+
+
+============================= 12 passed in 12.18s =============================
+exit=0

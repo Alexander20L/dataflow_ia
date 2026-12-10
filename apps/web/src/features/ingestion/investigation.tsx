@@ -226,7 +226,8 @@ export function InvestigationPanel({
             <p>
               Terminó porque {STOPPED[result.stopped] ?? result.stopped}.{" "}
               {result.iterations} iteraciones · {result.consumption.ai_calls}{" "}
-              llamadas a la IA · US$ {capDecimals(result.consumption.cost_usd)}.
+              {result.consumption.ai_calls === 1 ? "llamada" : "llamadas"} a la
+              IA · US$ {capDecimals(result.consumption.cost_usd)}.
             </p>
             <ul>
               {result.limitations.map((text) => (

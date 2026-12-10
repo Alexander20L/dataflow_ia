@@ -1,0 +1,4 @@
+{'funcion': 'platform/destinations.py:decide', 'sentencias': 12, 'sentencias_cubiertas': 12, 'ramas': 10, 'ramas_cubiertas': 10, 'cobertura_%': 100.0}
+{'funcion': 'platform/destinations.py:is_public', 'sentencias': 8, 'sentencias_cubiertas': 8, 'ramas': 2, 'ramas_cubiertas': 2, 'cobertura_%': 100.0}
+{'funcion': 'platform/destinations.py:is_denied', 'sentencias': 9, 'sentencias_cubiertas': 9, 'ramas': 2, 'ramas_cubiertas': 2, 'cobertura_%': 100.0}
+{'funcion': 'platform/destinations.py:embedded_ipv4', 'sentencias': 9, 'sentencias_cubiertas': 9, 'ramas': 8, 'ramas_cubiertas': 8, 'cobertura_%': 100.0}

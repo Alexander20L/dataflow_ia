@@ -1,0 +1,26 @@
+{
+  "prueba": "CB-01",
+  "bateria": {
+    "pruebas": 834,
+    "fallidas": 0,
+    "errores": 0,
+    "omitidas": 1,
+    "duracion_s": 1231
+  },
+  "cobertura": {
+    "sentencias": 20743,
+    "sentencias_cubiertas": 19236,
+    "sentencias_%": 92.73,
+    "ramas": 5604,
+    "ramas_cubiertas": 4545,
+    "ramas_%": 81.1,
+    "combinada_%": 90.26,
+    "archivos": 201,
+    "archivos_bajo_60_%": 5
+  },
+  "umbrales": {
+    "sentencias_%": 80,
+    "ramas_%": 70
+  },
+  "veredicto": "PASA"
+}

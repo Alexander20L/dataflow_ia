@@ -91,6 +91,12 @@ test("CSV real: dashboard automático, descarga íntegra y versiones independien
   await expect(
     page.getByRole("option", { name: /v1 · ventas_privadas.csv/ }),
   ).toHaveCount(1);
+
+  // Fase 39: la lista de proyectos muestra la última versión y sus registros.
+  await page.goto("/projects");
+  const row = page.getByRole("row", { name: /Calidad de mis ventas CSV/ });
+  await expect(row).toContainText("ventas_v2.csv · 2 versiones");
+  await expect(row.getByRole("cell", { name: "1", exact: true })).toBeVisible();
 });
 
 test("un CSV inválido muestra un error real y conserva su original", async ({

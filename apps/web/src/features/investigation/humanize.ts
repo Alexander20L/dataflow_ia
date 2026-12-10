@@ -29,7 +29,10 @@ export function humanizer(column?: string | null, counted?: string | null) {
     text
       .replace(rate, (found) => keep(found, percent))
       .replace(share, (found) => keep(found, percent))
-      .replace(category, `${column} = ${counted}`);
+      .replace(category, `${column} = ${counted}`)
+      // Fase 39: «de el %» → «del %» y «a el %» → «al %» tras sustituir.
+      .replace(/\bde el %/g, "del %")
+      .replace(/\ba el %/g, "al %");
 }
 
 export const SayContext = createContext<(text: string) => string>(

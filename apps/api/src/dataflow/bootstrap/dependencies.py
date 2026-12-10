@@ -14,6 +14,7 @@ from dataflow.bootstrap.exploration_job import ExplorationAccess
 from dataflow.bootstrap.inspection_job import InspectionAccess
 from dataflow.bootstrap.investigation_job import InvestigationAccess
 from dataflow.bootstrap.overview_audit import OverviewAuditAccess
+from dataflow.bootstrap.project_data import ProjectData
 from dataflow.bootstrap.services import (
     make_analysis,
     make_cleaning,
@@ -93,6 +94,14 @@ def project_service(request: Request, db: Db) -> ProjectService:
 
 
 Projects = Annotated[ProjectService, Depends(project_service)]
+
+
+def project_data_service(db: Db) -> ProjectData:
+    return ProjectData(db)
+
+
+# Fase 39: la última versión de cada proyecto para su lista.
+ProjectsData = Annotated[ProjectData, Depends(project_data_service)]
 
 
 def object_store() -> LocalObjects:

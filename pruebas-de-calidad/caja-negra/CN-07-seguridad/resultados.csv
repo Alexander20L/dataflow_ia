@@ -1,0 +1,32 @@
+caso,grupo,descripcion,esperado,obtenido,resultado
+A01,aislamiento,la cuenta B lee projects…86611311-5091-4b5d-b0db-f9b8075b9353 de A,404 (no revela que existe),404 PROJECT_NOT_FOUND,PASA
+A02,aislamiento,la cuenta B lee versions…79dee34c-2ab9-4f97-ba16-f0c6e10d951e de A,404 (no revela que existe),404 VERSION_NOT_FOUND,PASA
+A03,aislamiento,la cuenta B lee versions…preview de A,404 (no revela que existe),404 VERSION_NOT_FOUND,PASA
+A04,aislamiento,la cuenta B lee versions…original de A,404 (no revela que existe),404 VERSION_NOT_FOUND,PASA
+A05,aislamiento,la cuenta B lee versions…dashboard de A,404 (no revela que existe),404 VERSION_NOT_FOUND,PASA
+A06,aislamiento,la cuenta B archiva el proyecto de A,404,404 PROJECT_NOT_FOUND,PASA
+A07,aislamiento,la lista de proyectos de B no incluye los de A,sin el proyecto de A,0 proyectos,PASA
+S01,sesión,pedir proyectos sin sesión,401,401 UNAUTHENTICATED,PASA
+S02,sesión,POST con sesión pero sin cabecera X-CSRF-Token,403,403 CSRF_INVALID,PASA
+S03,sesión,POST con un token CSRF falso,403,403 CSRF_INVALID,PASA
+S04,sesión,POST desde un Origin no permitido,403,403 ORIGIN_FORBIDDEN,PASA
+S05,sesión,la cookie de sesión es HttpOnly y SameSite=Lax,HttpOnly y SameSite=Lax,"HttpOnly, SameSite=Lax, Path=/",PASA
+S06,sesión,tras cerrar sesión la cookie deja de servir,200 → 401,200 → 401,PASA
+H01,cabeceras,"la web envía X-Content-Type-Options, X-Frame-Options y Referrer-Policy",las 3 (o el proxy),ninguna (las añade Caddy),OBSERVADO
+H02,cabeceras,la web no anuncia su tecnología (X-Powered-By),ausente,ausente,PASA
+D00,destinos,modo de acceso a PostgreSQL de los servidores de prueba,public,public,PASA
+D01,destinos,inspeccionar una base en 127.0.0.1,DATABASE_HOST_PRIVATE,422 DATABASE_HOST_PRIVATE,PASA
+D02,destinos,inspeccionar una base en localhost,DATABASE_HOST_PRIVATE,422 DATABASE_HOST_PRIVATE,PASA
+D03,destinos,inspeccionar una base en 10.0.0.5,DATABASE_HOST_PRIVATE,422 DATABASE_HOST_PRIVATE,PASA
+D04,destinos,inspeccionar una base en 192.168.1.10,DATABASE_HOST_PRIVATE,422 DATABASE_HOST_PRIVATE,PASA
+D05,destinos,inspeccionar una base en 169.254.169.254,DATABASE_HOST_PRIVATE,422 DATABASE_HOST_PRIVATE,PASA
+D06,destinos,inspeccionar una base en ::1,VALIDATION_ERROR,422 VALIDATION_ERROR,PASA
+D07,destinos,inspeccionar una base en no-existe.invalid,DATABASE_HOST_UNKNOWN,422 DATABASE_HOST_UNKNOWN,PASA
+D08,destinos,inspeccionar una base en 0.0.0.0,DATABASE_HOST_PRIVATE,422 DATABASE_HOST_PRIVATE,PASA
+D09,destinos,inspeccionar una base en 2130706433,RECHAZO,422 DATABASE_HOST_UNKNOWN,PASA
+D10,destinos,inspeccionar una base en 127.1,RECHAZO,422 DATABASE_HOST_UNKNOWN,PASA
+D11,destinos,inspeccionar una base en 0x7f.0.0.1,RECHAZO,422 DATABASE_HOST_UNKNOWN,PASA
+D12,destinos,inspeccionar una base en localtest.me,RECHAZO,422 DATABASE_HOST_PRIVATE,PASA
+I01,entradas,búsqueda con inyección SQL «' OR 1=1 --»,200 y 0 coincidencias,200 total=0,PASA
+I02,entradas,nombre de archivo con ruta «../../etc/passwd.csv»,sin «..» ni «/» en el nombre,422 «»,PASA
+I03,entradas,cuerpo JSON de 2 MB en el inicio de sesión,4xx (413 o 422),413 BODY_TOO_LARGE,PASA

@@ -1,0 +1,778 @@
+{
+  "scope": {
+    "execution_id": "ddb7dd92-b4bc-4392-b0df-6cc3b371545e",
+    "version_id": "4198b58e-bfe3-414d-baea-bec74554ce84",
+    "table_sha256": "bbf3b84bece4a43a6ba7f5cf990a191eca3f865aeac5e5549783ec71e6c341cc",
+    "profile_sha256": "77d6f467f249141605524370ec4eb746a3ae22f87651c1e505e182d75d01991c",
+    "rules": "dataset-inspection-v4",
+    "computed_at": "2026-12-07T22:34:55.233228Z"
+  },
+  "summary": {
+    "rows": 2025,
+    "columns": 5,
+    "cells": 10125,
+    "missing_cells": 216,
+    "completeness_percent": "97.87",
+    "duplicate_rows": 25,
+    "memory_bytes": 49150,
+    "groups": {
+      "numeric": 3,
+      "categorical": 1,
+      "temporal": 1,
+      "identifier": 0,
+      "other": 0
+    },
+    "duplicate_rows_without_ids": null,
+    "identifier_columns": [],
+    "personal_columns": []
+  },
+  "columns": [
+    {
+      "id": "8b7e1a93-fd6c-5e50-88e5-235fb7e3adc2",
+      "ordinal": 0,
+      "name": "pedido",
+      "technical_type": "integer",
+      "nature": "discrete",
+      "nature_reason": "Medida con valores enteros: se cuenta, no se mide.",
+      "role": "measure",
+      "role_evidence": [
+        "2025 valores no nulos de 2025.",
+        "Todos los valores son números: medida candidata.",
+        "Sin evidencia de aditividad: no se suma."
+      ],
+      "group": "numeric",
+      "count": 2025,
+      "nulls": 0,
+      "null_percent": "0.00",
+      "distinct": 2000,
+      "distinct_percent": "98.77",
+      "examples": [
+        "1",
+        "2",
+        "3"
+      ],
+      "missing": {
+        "nulls": 0,
+        "empty_strings": 0,
+        "whitespace": 0,
+        "tokens": []
+      },
+      "leading_zeros": 0,
+      "mixed": null,
+      "numeric": {
+        "count": 2025,
+        "minimum": "1",
+        "maximum": "2000",
+        "mean": "1001.145185",
+        "median": "999",
+        "std": "577.820134",
+        "q1": "501",
+        "q3": "1503",
+        "histogram": [
+          {
+            "label": "[1, 167.583333)",
+            "lower": "1",
+            "upper": "167.583333",
+            "count": 168
+          },
+          {
+            "label": "[167.583333, 334.166667)",
+            "lower": "167.583333",
+            "upper": "334.166667",
+            "count": 168
+          },
+          {
+            "label": "[334.166667, 500.75)",
+            "lower": "334.166667",
+            "upper": "500.75",
+            "count": 170
+          },
+          {
+            "label": "[500.75, 667.333333)",
+            "lower": "500.75",
+            "upper": "667.333333",
+            "count": 170
+          },
+          {
+            "label": "[667.333333, 833.916667)",
+            "lower": "667.333333",
+            "upper": "833.916667",
+            "count": 169
+          },
+          {
+            "label": "[833.916667, 1000.5)",
+            "lower": "833.916667",
+            "upper": "1000.5",
+            "count": 169
+          },
+          {
+            "label": "[1000.5, 1167.083333)",
+            "lower": "1000.5",
+            "upper": "1167.083333",
+            "count": 169
+          },
+          {
+            "label": "[1167.083333, 1333.666667)",
+            "lower": "1167.083333",
+            "upper": "1333.666667",
+            "count": 166
+          },
+          {
+            "label": "[1333.666667, 1500.25)",
+            "lower": "1333.666667",
+            "upper": "1500.25",
+            "count": 167
+          },
+          {
+            "label": "[1500.25, 1666.833333)",
+            "lower": "1500.25",
+            "upper": "1666.833333",
+            "count": 167
+          },
+          {
+            "label": "[1666.833333, 1833.416667)",
+            "lower": "1666.833333",
+            "upper": "1833.416667",
+            "count": 171
+          },
+          {
+            "label": "[1833.416667, 2000]",
+            "lower": "1833.416667",
+            "upper": "2000",
+            "count": 171
+          }
+        ],
+        "method": "Sobre todos los valores no nulos; cuartiles por interpolación lineal; desviación estándar muestral (n − 1). 12 intervalos de igual ancho (regla de Sturges, máximo 20).",
+        "outliers": {
+          "mild_lower": "-1002",
+          "mild_upper": "3006",
+          "extreme_lower": "-2505",
+          "extreme_upper": "4509",
+          "count": 0,
+          "extreme": 0,
+          "method": "Vallas de Tukey: atípico fuera de [Q1 − 1,5·IQR, Q3 + 1,5·IQR] y extremo fuera de [Q1 − 3·IQR, Q3 + 3·IQR], con los cuartiles de esta columna. Es un aviso: no se elimina ni se corrige ningún valor."
+        }
+      },
+      "temporal": null,
+      "categorical": null,
+      "reading": null,
+      "dichotomous": false,
+      "domain": null,
+      "ordinal_candidate": null,
+      "personal": null,
+      "date_role": null,
+      "date_role_reason": null
+    },
+    {
+      "id": "09d2dcbb-881d-5073-9aa3-1fda2448b296",
+      "ordinal": 1,
+      "name": "importe",
+      "technical_type": "decimal",
+      "nature": "continuous",
+      "nature_reason": "Medida con decimales: puede tomar cualquier valor de un rango.",
+      "role": "measure",
+      "role_evidence": [
+        "1951 valores no nulos de 2025.",
+        "Todos los valores son números: medida candidata.",
+        "Importe o cantidad: se puede sumar entre registros.",
+        "Moneda no identificada: no se inventa."
+      ],
+      "group": "numeric",
+      "count": 1951,
+      "nulls": 74,
+      "null_percent": "3.65",
+      "distinct": 1763,
+      "distinct_percent": "87.06",
+      "examples": [
+        "19.40",
+        "90.10",
+        "131.94"
+      ],
+      "missing": {
+        "nulls": 74,
+        "empty_strings": 0,
+        "whitespace": 0,
+        "tokens": []
+      },
+      "leading_zeros": 0,
+      "mixed": null,
+      "numeric": {
+        "count": 1951,
+        "minimum": "6.17",
+        "maximum": "368.61",
+        "mean": "63.268047",
+        "median": "53.94",
+        "std": "40.088133",
+        "q1": "35.965",
+        "q3": "79.45",
+        "histogram": [
+          {
+            "label": "[6.17, 36.373333)",
+            "lower": "6.17",
+            "upper": "36.373333",
+            "count": 507
+          },
+          {
+            "label": "[36.373333, 66.576667)",
+            "lower": "36.373333",
+            "upper": "66.576667",
+            "count": 722
+          },
+          {
+            "label": "[66.576667, 96.78)",
+            "lower": "66.576667",
+            "upper": "96.78",
+            "count": 416
+          },
+          {
+            "label": "[96.78, 126.983333)",
+            "lower": "96.78",
+            "upper": "126.983333",
+            "count": 186
+          },
+          {
+            "label": "[126.983333, 157.186667)",
+            "lower": "126.983333",
+            "upper": "157.186667",
+            "count": 65
+          },
+          {
+            "label": "[157.186667, 187.39)",
+            "lower": "157.186667",
+            "upper": "187.39",
+            "count": 27
+          },
+          {
+            "label": "[187.39, 217.593333)",
+            "lower": "187.39",
+            "upper": "217.593333",
+            "count": 11
+          },
+          {
+            "label": "[217.593333, 247.796667)",
+            "lower": "217.593333",
+            "upper": "247.796667",
+            "count": 5
+          },
+          {
+            "label": "[247.796667, 278)",
+            "lower": "247.796667",
+            "upper": "278",
+            "count": 5
+          },
+          {
+            "label": "[278, 308.203333)",
+            "lower": "278",
+            "upper": "308.203333",
+            "count": 3
+          },
+          {
+            "label": "[308.203333, 338.406667)",
+            "lower": "308.203333",
+            "upper": "338.406667",
+            "count": 2
+          },
+          {
+            "label": "[338.406667, 368.61]",
+            "lower": "338.406667",
+            "upper": "368.61",
+            "count": 2
+          }
+        ],
+        "method": "Sobre todos los valores no nulos; cuartiles por interpolación lineal; desviación estándar muestral (n − 1). 12 intervalos de igual ancho (regla de Sturges, máximo 20).",
+        "outliers": {
+          "mild_lower": "-29.2625",
+          "mild_upper": "144.6775",
+          "extreme_lower": "-94.49",
+          "extreme_upper": "209.905",
+          "count": 68,
+          "extreme": 20,
+          "method": "Vallas de Tukey: atípico fuera de [Q1 − 1,5·IQR, Q3 + 1,5·IQR] y extremo fuera de [Q1 − 3·IQR, Q3 + 3·IQR], con los cuartiles de esta columna. Es un aviso: no se elimina ni se corrige ningún valor."
+        }
+      },
+      "temporal": null,
+      "categorical": null,
+      "reading": null,
+      "dichotomous": false,
+      "domain": null,
+      "ordinal_candidate": null,
+      "personal": null,
+      "date_role": null,
+      "date_role_reason": null
+    },
+    {
+      "id": "da63eeef-757a-5775-82f6-79d9e45b0cec",
+      "ordinal": 2,
+      "name": "unidades",
+      "technical_type": "integer",
+      "nature": "discrete",
+      "nature_reason": "Medida con valores enteros: se cuenta, no se mide.",
+      "role": "measure",
+      "role_evidence": [
+        "1988 valores no nulos de 2025.",
+        "Todos los valores son números: medida candidata.",
+        "Importe o cantidad: se puede sumar entre registros."
+      ],
+      "group": "numeric",
+      "count": 1988,
+      "nulls": 37,
+      "null_percent": "1.83",
+      "distinct": 60,
+      "distinct_percent": "2.96",
+      "examples": [
+        "6",
+        "26",
+        "41"
+      ],
+      "missing": {
+        "nulls": 37,
+        "empty_strings": 0,
+        "whitespace": 0,
+        "tokens": []
+      },
+      "leading_zeros": 0,
+      "mixed": null,
+      "numeric": {
+        "count": 1988,
+        "minimum": "1",
+        "maximum": "60",
+        "mean": "30.590543",
+        "median": "31",
+        "std": "17.33803",
+        "q1": "15",
+        "q3": "46",
+        "histogram": [
+          {
+            "label": "[1, 5.916667)",
+            "lower": "1",
+            "upper": "5.916667",
+            "count": 150
+          },
+          {
+            "label": "[5.916667, 10.833333)",
+            "lower": "5.916667",
+            "upper": "10.833333",
+            "count": 184
+          },
+          {
+            "label": "[10.833333, 15.75)",
+            "lower": "10.833333",
+            "upper": "15.75",
+            "count": 180
+          },
+          {
+            "label": "[15.75, 20.666667)",
+            "lower": "15.75",
+            "upper": "20.666667",
+            "count": 160
+          },
+          {
+            "label": "[20.666667, 25.583333)",
+            "lower": "20.666667",
+            "upper": "25.583333",
+            "count": 161
+          },
+          {
+            "label": "[25.583333, 30.5)",
+            "lower": "25.583333",
+            "upper": "30.5",
+            "count": 135
+          },
+          {
+            "label": "[30.5, 35.416667)",
+            "lower": "30.5",
+            "upper": "35.416667",
+            "count": 170
+          },
+          {
+            "label": "[35.416667, 40.333333)",
+            "lower": "35.416667",
+            "upper": "40.333333",
+            "count": 178
+          },
+          {
+            "label": "[40.333333, 45.25)",
+            "lower": "40.333333",
+            "upper": "45.25",
+            "count": 159
+          },
+          {
+            "label": "[45.25, 50.166667)",
+            "lower": "45.25",
+            "upper": "50.166667",
+            "count": 178
+          },
+          {
+            "label": "[50.166667, 55.083333)",
+            "lower": "50.166667",
+            "upper": "55.083333",
+            "count": 173
+          },
+          {
+            "label": "[55.083333, 60]",
+            "lower": "55.083333",
+            "upper": "60",
+            "count": 160
+          }
+        ],
+        "method": "Sobre todos los valores no nulos; cuartiles por interpolación lineal; desviación estándar muestral (n − 1). 12 intervalos de igual ancho (regla de Sturges, máximo 20).",
+        "outliers": {
+          "mild_lower": "-31.5",
+          "mild_upper": "92.5",
+          "extreme_lower": "-78",
+          "extreme_upper": "139",
+          "count": 0,
+          "extreme": 0,
+          "method": "Vallas de Tukey: atípico fuera de [Q1 − 1,5·IQR, Q3 + 1,5·IQR] y extremo fuera de [Q1 − 3·IQR, Q3 + 3·IQR], con los cuartiles de esta columna. Es un aviso: no se elimina ni se corrige ningún valor."
+        }
+      },
+      "temporal": null,
+      "categorical": null,
+      "reading": null,
+      "dichotomous": false,
+      "domain": {
+        "kind": "non_negative",
+        "lower": "0",
+        "upper": null,
+        "outside": 0,
+        "reason": "El nombre indica una cantidad («unidades»): no se espera negativa."
+      },
+      "ordinal_candidate": null,
+      "personal": null,
+      "date_role": null,
+      "date_role_reason": null
+    },
+    {
+      "id": "ababe520-c3d9-506a-8f47-3d7b659ed29b",
+      "ordinal": 3,
+      "name": "region",
+      "technical_type": "string",
+      "nature": "nominal",
+      "nature_reason": "Texto con categorías sin orden conocido.",
+      "role": "dimension",
+      "role_evidence": [
+        "1940 valores no nulos de 2025.",
+        "5 valores distintos que se repiten: dimensión para agrupar."
+      ],
+      "group": "categorical",
+      "count": 1940,
+      "nulls": 85,
+      "null_percent": "4.20",
+      "distinct": 5,
+      "distinct_percent": "0.25",
+      "examples": [
+        "Norte",
+        "Oeste",
+        "Este"
+      ],
+      "missing": {
+        "nulls": 85,
+        "empty_strings": 0,
+        "whitespace": 0,
+        "tokens": []
+      },
+      "leading_zeros": 0,
+      "mixed": null,
+      "numeric": null,
+      "temporal": null,
+      "categorical": {
+        "distinct": 5,
+        "top": [
+          {
+            "value": "Norte",
+            "count": 667,
+            "percent": "32.94"
+          },
+          {
+            "value": "Sur",
+            "count": 494,
+            "percent": "24.40"
+          },
+          {
+            "value": "Este",
+            "count": 385,
+            "percent": "19.01"
+          },
+          {
+            "value": "Oeste",
+            "count": 300,
+            "percent": "14.81"
+          },
+          {
+            "value": "Centro",
+            "count": 94,
+            "percent": "4.64"
+          }
+        ],
+        "others": 0
+      },
+      "reading": null,
+      "dichotomous": false,
+      "domain": null,
+      "ordinal_candidate": null,
+      "personal": null,
+      "date_role": null,
+      "date_role_reason": null
+    },
+    {
+      "id": "3edb4a87-a26b-50fd-86eb-f6cd2bbbdb86",
+      "ordinal": 4,
+      "name": "fecha",
+      "technical_type": "date",
+      "nature": "temporal",
+      "nature_reason": "Todos los valores son fechas válidas.",
+      "role": "time",
+      "role_evidence": [
+        "2005 valores no nulos de 2025.",
+        "Fechas ISO reconocibles en todos los valores."
+      ],
+      "group": "temporal",
+      "count": 2005,
+      "nulls": 20,
+      "null_percent": "0.99",
+      "distinct": 365,
+      "distinct_percent": "18.02",
+      "examples": [
+        "2025-06-13",
+        "2025-11-01",
+        "2025-05-24"
+      ],
+      "missing": {
+        "nulls": 20,
+        "empty_strings": 0,
+        "whitespace": 0,
+        "tokens": []
+      },
+      "leading_zeros": 0,
+      "mixed": null,
+      "numeric": null,
+      "temporal": {
+        "minimum": "2025-01-01",
+        "maximum": "2025-12-31",
+        "span_days": 364,
+        "frequency": "daily",
+        "distinct_periods": 365,
+        "missing_periods": 0,
+        "missing_sample": [],
+        "method": "Frecuencia: la diferencia más común entre fechas distintas consecutivas. Periodos faltantes: los del calendario entre la primera y la última fecha que no aparecen (sólo con frecuencia diaria, mensual, trimestral o anual)."
+      },
+      "categorical": null,
+      "reading": null,
+      "dichotomous": false,
+      "domain": null,
+      "ordinal_candidate": null,
+      "personal": null,
+      "date_role": "events",
+      "date_role_reason": "«fecha» registra eventos (mediana de 165,5 registros por mes)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "duplicate_rows:",
+      "dimension": "uniqueness",
+      "kind": "duplicate_rows",
+      "title": "Filas duplicadas",
+      "columns": [],
+      "affected_rows": 25,
+      "percent": "1.23",
+      "examples": [],
+      "sample_rows": [
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010
+      ],
+      "description": "Copias exactas de una fila anterior (todas las columnas iguales). No se elimina ninguna: el recuento es de las copias, sin la primera aparición.",
+      "severity": "medium",
+      "source": "dataset-inspection-v4"
+    },
+    {
+      "id": "missing_values:fecha",
+      "dimension": "completeness",
+      "kind": "missing_values",
+      "title": "Valores nulos en «fecha»",
+      "columns": [
+        "fecha"
+      ],
+      "affected_rows": 20,
+      "percent": "0.99",
+      "examples": [],
+      "sample_rows": [
+        92,
+        157,
+        247,
+        309,
+        404,
+        577,
+        760,
+        784,
+        1204,
+        1224
+      ],
+      "description": "Celdas sin valor en el original (una celda vacía se lee como nula).",
+      "severity": "low",
+      "source": "dataset-inspection-v4"
+    },
+    {
+      "id": "missing_values:importe",
+      "dimension": "completeness",
+      "kind": "missing_values",
+      "title": "Valores nulos en «importe»",
+      "columns": [
+        "importe"
+      ],
+      "affected_rows": 74,
+      "percent": "3.65",
+      "examples": [],
+      "sample_rows": [
+        22,
+        39,
+        42,
+        63,
+        144,
+        158,
+        185,
+        190,
+        200,
+        212
+      ],
+      "description": "Celdas sin valor en el original (una celda vacía se lee como nula).",
+      "severity": "low",
+      "source": "dataset-inspection-v4"
+    },
+    {
+      "id": "missing_values:region",
+      "dimension": "completeness",
+      "kind": "missing_values",
+      "title": "Valores nulos en «region»",
+      "columns": [
+        "region"
+      ],
+      "affected_rows": 85,
+      "percent": "4.20",
+      "examples": [],
+      "sample_rows": [
+        1,
+        5,
+        78,
+        89,
+        91,
+        103,
+        106,
+        132,
+        160,
+        167
+      ],
+      "description": "Celdas sin valor en el original (una celda vacía se lee como nula).",
+      "severity": "low",
+      "source": "dataset-inspection-v4"
+    },
+    {
+      "id": "missing_values:unidades",
+      "dimension": "completeness",
+      "kind": "missing_values",
+      "title": "Valores nulos en «unidades»",
+      "columns": [
+        "unidades"
+      ],
+      "affected_rows": 37,
+      "percent": "1.83",
+      "examples": [],
+      "sample_rows": [
+        209,
+        222,
+        248,
+        270,
+        369,
+        386,
+        403,
+        435,
+        528,
+        609
+      ],
+      "description": "Celdas sin valor en el original (una celda vacía se lee como nula).",
+      "severity": "low",
+      "source": "dataset-inspection-v4"
+    },
+    {
+      "id": "outliers:importe",
+      "dimension": "validity",
+      "kind": "outliers",
+      "title": "Valores atípicos en «importe»",
+      "columns": [
+        "importe"
+      ],
+      "affected_rows": 68,
+      "percent": "3.36",
+      "examples": [
+        "368.61",
+        "344.05",
+        "328.11",
+        "318.64",
+        "304.44"
+      ],
+      "sample_rows": [
+        36,
+        57,
+        89,
+        104,
+        155,
+        163,
+        168,
+        182,
+        210,
+        219
+      ],
+      "description": "68 valores fuera de [-29.2625, 144.6775] (Q1 − 1,5·IQR, Q3 + 1,5·IQR); 20 de ellos extremos (fuera de [-94.49, 209.905]). Un valor atípico no es un error: se conserva para que lo revises.",
+      "severity": "info",
+      "source": "dataset-inspection-v4"
+    }
+  ],
+  "periods": [],
+  "file": {
+    "file_name": "ventas-semilla.csv",
+    "format": "csv",
+    "uploaded_at": "2026-12-07T22:34:49.993177Z",
+    "size_bytes": 59312,
+    "sha256": "76fe93b6a91711484eb2c165a129be58bc14c27a0669ba8af0a028f989753b20",
+    "encoding": "utf-8-sig",
+    "separator": ",",
+    "decimal_convention": null,
+    "date_convention": null,
+    "header": "Primera fila del archivo (5 columnas)",
+    "blank_lines": 0,
+    "sheets": [],
+    "sheet": null,
+    "table": null,
+    "used_range": null,
+    "empty_rows": null,
+    "empty_columns": [],
+    "formula_cells": null,
+    "date_cells": null,
+    "inexact_numbers": null,
+    "selection_rule": null,
+    "converted": [],
+    "kept_as_text": [],
+    "rules": [
+      "regional-values-v1",
+      "Celda vacía = nulo (no se inventan valores)",
+      "dataset-inspection-v4",
+      "source-facts-v1"
+    ],
+    "problems": []
+  },
+  "limitations": [
+    "Todas las cifras se calculan sobre los 2025 registros leídos, sin muestras.",
+    "Las columnas que la lectura regional convirtió se muestran en su formato canónico (por ejemplo, 1234.5); el original se puede descargar sin cambios.",
+    "El orden de una variable (cualitativa ordinal) nunca se supone: las escalas candidatas se señalan y sólo cuentan si las confirmas en el Diccionario.",
+    "Los rangos esperados (porcentajes, cantidades no negativas) se deducen del nombre de la columna; los atípicos y los valores fuera de rango son avisos y no se corrigen.",
+    "Los datos personales se reconocen por el nombre de la columna y el formato de los valores; esas columnas nunca se envían a la IA.",
+    "La memoria es la estimación de Polars para la tabla leída."
+  ]
+}

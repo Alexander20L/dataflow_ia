@@ -1,0 +1,567 @@
+{
+  "R1": {
+    "rule": "relations-v1",
+    "main": "pedidos (tablas unidas)",
+    "tables": [
+      {
+        "label": "pedidos.csv",
+        "rows": 30,
+        "columns": 3,
+        "headers": [
+          "pedido",
+          "cliente_id",
+          "importe"
+        ],
+        "keys": [],
+        "role": "fact",
+        "reason": "Tabla de hechos: apunta a otras y nadie apunta a ella."
+      },
+      {
+        "label": "clientes.csv",
+        "rows": 10,
+        "columns": 3,
+        "headers": [
+          "cliente_id",
+          "nombre",
+          "segmento"
+        ],
+        "keys": [
+          "cliente_id"
+        ],
+        "role": "entity",
+        "reason": "Entidad principal: a ella apuntan las tablas de hechos."
+      }
+    ],
+    "relations": [
+      {
+        "table": "pedidos.csv",
+        "column": "cliente_id",
+        "references_table": "clientes.csv",
+        "references_column": "cliente_id",
+        "origin": "detected",
+        "cardinality": "N:1",
+        "status": "joined",
+        "reason": "En la vista general, cada «clientes.csv» resume sus registros de «pedidos.csv» (registros en pedidos, promedio de pedido (pedidos), promedio de importe (pedidos)). Cada registro de «pedidos.csv» tiene un solo «clientes.csv» («cliente_id» → «cliente_id»).",
+        "added_columns": [
+          "nombre",
+          "segmento"
+        ]
+      }
+    ],
+    "views": [
+      {
+        "name": "pedidos (tablas unidas)",
+        "kind": "fact",
+        "base": "pedidos.csv",
+        "tables": [
+          "pedidos.csv",
+          "clientes.csv"
+        ],
+        "rows": 30,
+        "columns": 5,
+        "headers": [
+          "pedido",
+          "cliente_id",
+          "importe",
+          "nombre",
+          "segmento"
+        ],
+        "description": "Cada registro de «pedidos.csv» con los datos de clientes.csv; los registros no cambian."
+      },
+      {
+        "name": "clientes (vista general)",
+        "kind": "entity",
+        "base": "clientes.csv",
+        "tables": [
+          "clientes.csv",
+          "pedidos.csv"
+        ],
+        "rows": 10,
+        "columns": 6,
+        "headers": [
+          "cliente_id",
+          "nombre",
+          "segmento",
+          "registros en pedidos",
+          "promedio de pedido (pedidos)",
+          "promedio de importe (pedidos)"
+        ],
+        "description": "Un registro por cada «clientes.csv», con métricas de pedidos.csv (registros, promedios y porcentajes)."
+      }
+    ],
+    "omitted": []
+  },
+  "R2": {
+    "rule": "relations-v1",
+    "main": null,
+    "tables": [
+      {
+        "label": "pedidos.csv",
+        "rows": 30,
+        "columns": 3,
+        "headers": [
+          "pedido",
+          "cliente_id",
+          "importe"
+        ],
+        "keys": [],
+        "role": "separate",
+        "reason": "2 valor(es) de «cliente_id» no están en «clientes.csv.cliente_id»: unirlas dejaría registros sin pareja."
+      },
+      {
+        "label": "clientes.csv",
+        "rows": 10,
+        "columns": 3,
+        "headers": [
+          "cliente_id",
+          "nombre",
+          "segmento"
+        ],
+        "keys": [
+          "cliente_id"
+        ],
+        "role": "separate",
+        "reason": "2 valor(es) de «cliente_id» no están en «clientes.csv.cliente_id»: unirlas dejaría registros sin pareja."
+      }
+    ],
+    "relations": [
+      {
+        "table": "pedidos.csv",
+        "column": "cliente_id",
+        "references_table": "clientes.csv",
+        "references_column": "cliente_id",
+        "origin": "detected",
+        "cardinality": "N:1",
+        "status": "not_joined",
+        "reason": "2 valor(es) de «cliente_id» no están en «clientes.csv.cliente_id»: unirlas dejaría registros sin pareja.",
+        "added_columns": []
+      }
+    ],
+    "views": [],
+    "omitted": []
+  },
+  "R3": {
+    "rule": "relations-v1",
+    "main": null,
+    "tables": [
+      {
+        "label": "pedidos.csv",
+        "rows": 30,
+        "columns": 3,
+        "headers": [
+          "pedido",
+          "cliente_id",
+          "importe"
+        ],
+        "keys": [],
+        "role": "separate",
+        "reason": "No se encontró una clave común con las demás tablas."
+      },
+      {
+        "label": "clientes.csv",
+        "rows": 11,
+        "columns": 3,
+        "headers": [
+          "cliente_id",
+          "nombre",
+          "segmento"
+        ],
+        "keys": [],
+        "role": "separate",
+        "reason": "No se encontró una clave común con las demás tablas."
+      }
+    ],
+    "relations": [],
+    "views": [],
+    "omitted": []
+  },
+  "R4": {
+    "rule": "relations-v1",
+    "main": null,
+    "tables": [
+      {
+        "label": "pedidos.csv",
+        "rows": 30,
+        "columns": 3,
+        "headers": [
+          "pedido",
+          "comprador",
+          "importe"
+        ],
+        "keys": [],
+        "role": "separate",
+        "reason": "No se encontró una clave común con las demás tablas."
+      },
+      {
+        "label": "clientes.csv",
+        "rows": 10,
+        "columns": 3,
+        "headers": [
+          "cliente_id",
+          "nombre",
+          "segmento"
+        ],
+        "keys": [
+          "cliente_id"
+        ],
+        "role": "separate",
+        "reason": "No se encontró una clave común con las demás tablas."
+      }
+    ],
+    "relations": [],
+    "views": [],
+    "omitted": []
+  },
+  "R5": {
+    "rule": "relations-v1",
+    "main": "pedidos (tablas unidas)",
+    "tables": [
+      {
+        "label": "pedidos.csv",
+        "rows": 30,
+        "columns": 3,
+        "headers": [
+          "pedido",
+          "id_clientes",
+          "importe"
+        ],
+        "keys": [],
+        "role": "fact",
+        "reason": "Tabla de hechos: apunta a otras y nadie apunta a ella."
+      },
+      {
+        "label": "clientes.csv",
+        "rows": 10,
+        "columns": 2,
+        "headers": [
+          "id",
+          "nombre"
+        ],
+        "keys": [
+          "id"
+        ],
+        "role": "entity",
+        "reason": "Entidad principal: a ella apuntan las tablas de hechos."
+      }
+    ],
+    "relations": [
+      {
+        "table": "pedidos.csv",
+        "column": "id_clientes",
+        "references_table": "clientes.csv",
+        "references_column": "id",
+        "origin": "detected",
+        "cardinality": "N:1",
+        "status": "joined",
+        "reason": "En la vista general, cada «clientes.csv» resume sus registros de «pedidos.csv» (registros en pedidos, promedio de pedido (pedidos), promedio de importe (pedidos)). Cada registro de «pedidos.csv» tiene un solo «clientes.csv» («id_clientes» → «id»).",
+        "added_columns": [
+          "nombre"
+        ]
+      }
+    ],
+    "views": [
+      {
+        "name": "pedidos (tablas unidas)",
+        "kind": "fact",
+        "base": "pedidos.csv",
+        "tables": [
+          "pedidos.csv",
+          "clientes.csv"
+        ],
+        "rows": 30,
+        "columns": 4,
+        "headers": [
+          "pedido",
+          "id_clientes",
+          "importe",
+          "nombre"
+        ],
+        "description": "Cada registro de «pedidos.csv» con los datos de clientes.csv; los registros no cambian."
+      },
+      {
+        "name": "clientes (vista general)",
+        "kind": "entity",
+        "base": "clientes.csv",
+        "tables": [
+          "clientes.csv",
+          "pedidos.csv"
+        ],
+        "rows": 10,
+        "columns": 5,
+        "headers": [
+          "id",
+          "nombre",
+          "registros en pedidos",
+          "promedio de pedido (pedidos)",
+          "promedio de importe (pedidos)"
+        ],
+        "description": "Un registro por cada «clientes.csv», con métricas de pedidos.csv (registros, promedios y porcentajes)."
+      }
+    ],
+    "omitted": []
+  },
+  "R6": {
+    "rule": "relations-v1",
+    "main": "clientes (vista general)",
+    "tables": [
+      {
+        "label": "pedidos.csv",
+        "rows": 30,
+        "columns": 3,
+        "headers": [
+          "pedido",
+          "cliente_id",
+          "importe"
+        ],
+        "keys": [],
+        "role": "fact",
+        "reason": "Tabla de hechos: apunta a otras y nadie apunta a ella."
+      },
+      {
+        "label": "devoluciones.csv",
+        "rows": 12,
+        "columns": 3,
+        "headers": [
+          "devolucion",
+          "cliente_id",
+          "motivo"
+        ],
+        "keys": [],
+        "role": "fact",
+        "reason": "Tabla de hechos: apunta a otras y nadie apunta a ella."
+      },
+      {
+        "label": "clientes.csv",
+        "rows": 10,
+        "columns": 3,
+        "headers": [
+          "cliente_id",
+          "nombre",
+          "segmento"
+        ],
+        "keys": [
+          "cliente_id"
+        ],
+        "role": "entity",
+        "reason": "Entidad principal: a ella apuntan las tablas de hechos."
+      }
+    ],
+    "relations": [
+      {
+        "table": "devoluciones.csv",
+        "column": "cliente_id",
+        "references_table": "clientes.csv",
+        "references_column": "cliente_id",
+        "origin": "detected",
+        "cardinality": "N:1",
+        "status": "joined",
+        "reason": "En la vista general, cada «clientes.csv» resume sus registros de «devoluciones.csv» (registros en devoluciones, promedio de devolucion (devoluciones)). Cada registro de «devoluciones.csv» tiene un solo «clientes.csv» («cliente_id» → «cliente_id»).",
+        "added_columns": [
+          "nombre",
+          "segmento"
+        ]
+      },
+      {
+        "table": "pedidos.csv",
+        "column": "cliente_id",
+        "references_table": "clientes.csv",
+        "references_column": "cliente_id",
+        "origin": "detected",
+        "cardinality": "N:1",
+        "status": "joined",
+        "reason": "En la vista general, cada «clientes.csv» resume sus registros de «pedidos.csv» (registros en pedidos, promedio de pedido (pedidos), promedio de importe (pedidos)). Cada registro de «pedidos.csv» tiene un solo «clientes.csv» («cliente_id» → «cliente_id»).",
+        "added_columns": [
+          "nombre",
+          "segmento"
+        ]
+      }
+    ],
+    "views": [
+      {
+        "name": "pedidos (tablas unidas)",
+        "kind": "fact",
+        "base": "pedidos.csv",
+        "tables": [
+          "pedidos.csv",
+          "clientes.csv"
+        ],
+        "rows": 30,
+        "columns": 5,
+        "headers": [
+          "pedido",
+          "cliente_id",
+          "importe",
+          "nombre",
+          "segmento"
+        ],
+        "description": "Cada registro de «pedidos.csv» con los datos de clientes.csv; los registros no cambian."
+      },
+      {
+        "name": "devoluciones (tablas unidas)",
+        "kind": "fact",
+        "base": "devoluciones.csv",
+        "tables": [
+          "devoluciones.csv",
+          "clientes.csv"
+        ],
+        "rows": 12,
+        "columns": 5,
+        "headers": [
+          "devolucion",
+          "cliente_id",
+          "motivo",
+          "nombre",
+          "segmento"
+        ],
+        "description": "Cada registro de «devoluciones.csv» con los datos de clientes.csv; los registros no cambian."
+      },
+      {
+        "name": "clientes (vista general)",
+        "kind": "entity",
+        "base": "clientes.csv",
+        "tables": [
+          "clientes.csv",
+          "devoluciones.csv",
+          "pedidos.csv"
+        ],
+        "rows": 10,
+        "columns": 8,
+        "headers": [
+          "cliente_id",
+          "nombre",
+          "segmento",
+          "registros en devoluciones",
+          "promedio de devolucion (devoluciones)",
+          "registros en pedidos",
+          "promedio de pedido (pedidos)",
+          "promedio de importe (pedidos)"
+        ],
+        "description": "Un registro por cada «clientes.csv», con métricas de devoluciones.csv, pedidos.csv (registros, promedios y porcentajes)."
+      }
+    ],
+    "omitted": []
+  },
+  "R7": {
+    "rule": "relations-v1",
+    "main": "lineas (tablas unidas)",
+    "tables": [
+      {
+        "label": "lineas.csv",
+        "rows": 40,
+        "columns": 3,
+        "headers": [
+          "linea",
+          "producto_id",
+          "cantidad"
+        ],
+        "keys": [],
+        "role": "fact",
+        "reason": "Tabla de hechos: apunta a otras y nadie apunta a ella."
+      },
+      {
+        "label": "productos.csv",
+        "rows": 6,
+        "columns": 3,
+        "headers": [
+          "producto_id",
+          "nombre_producto",
+          "categoria_id"
+        ],
+        "keys": [
+          "producto_id"
+        ],
+        "role": "entity",
+        "reason": "Entidad principal: a ella apuntan las tablas de hechos."
+      },
+      {
+        "label": "categorias.csv",
+        "rows": 3,
+        "columns": 2,
+        "headers": [
+          "categoria_id",
+          "categoria"
+        ],
+        "keys": [
+          "categoria_id"
+        ],
+        "role": "dimension",
+        "reason": "Describe a otra tabla (se une a las vistas)."
+      }
+    ],
+    "relations": [
+      {
+        "table": "lineas.csv",
+        "column": "producto_id",
+        "references_table": "productos.csv",
+        "references_column": "producto_id",
+        "origin": "detected",
+        "cardinality": "N:1",
+        "status": "joined",
+        "reason": "En la vista general, cada «productos.csv» resume sus registros de «lineas.csv» (registros en lineas, promedio de linea (lineas), promedio de cantidad (lineas)). Cada registro de «lineas.csv» tiene un solo «productos.csv» («producto_id» → «producto_id»).",
+        "added_columns": [
+          "nombre_producto",
+          "categoria_id"
+        ]
+      },
+      {
+        "table": "productos.csv",
+        "column": "categoria_id",
+        "references_table": "categorias.csv",
+        "references_column": "categoria_id",
+        "origin": "detected",
+        "cardinality": "N:1",
+        "status": "joined",
+        "reason": "Cada registro de «productos.csv» tiene un solo «categorias.csv» («categoria_id» → «categoria_id»).",
+        "added_columns": [
+          "categoria"
+        ]
+      }
+    ],
+    "views": [
+      {
+        "name": "lineas (tablas unidas)",
+        "kind": "fact",
+        "base": "lineas.csv",
+        "tables": [
+          "lineas.csv",
+          "productos.csv",
+          "categorias.csv"
+        ],
+        "rows": 40,
+        "columns": 6,
+        "headers": [
+          "linea",
+          "producto_id",
+          "cantidad",
+          "nombre_producto",
+          "categoria_id",
+          "categoria"
+        ],
+        "description": "Cada registro de «lineas.csv» con los datos de productos.csv, categorias.csv; los registros no cambian."
+      },
+      {
+        "name": "productos (vista general)",
+        "kind": "entity",
+        "base": "productos.csv",
+        "tables": [
+          "productos.csv",
+          "categorias.csv",
+          "lineas.csv"
+        ],
+        "rows": 6,
+        "columns": 7,
+        "headers": [
+          "producto_id",
+          "nombre_producto",
+          "categoria_id",
+          "categoria",
+          "registros en lineas",
+          "promedio de linea (lineas)",
+          "promedio de cantidad (lineas)"
+        ],
+        "description": "Un registro por cada «productos.csv», con los datos de categorias.csv y métricas de lineas.csv (registros, promedios y porcentajes)."
+      }
+    ],
+    "omitted": []
+  }
+}

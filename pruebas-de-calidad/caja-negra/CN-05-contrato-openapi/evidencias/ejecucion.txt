@@ -1,0 +1,83 @@
+autoprueba del validador: ['PASA', 'PASA', 'PASA', 'PASA', 'PASA', 'PASA', 'PASA']
+getSession                                                  200 PASA
+createProject                                               201 PASA
+uploadCsv                                                   202 PASA
+etapas: [('analysis', 'done'), ('comprehension', 'done'), ('exploration', 'done'), ('dashboard', 'done'), ('report', 'done')]
+listProjects                                                200 PASA
+getProject                                                  200 PASA
+listVersions                                                200 PASA
+getIngestionSummary                                         200 PASA
+getDatabaseAccess                                           200 PASA
+getVersion                                                  200 PASA
+getVersionProgress                                          200 PASA
+getSourceReview                                             200 PASA
+getInspection                                               200 PASA
+previewVersion                                              200 PASA
+getComprehension                                            200 PASA
+getExploration                                              200 PASA
+getInvestigationHistory                                     200 PASA
+getInvestigation                                            404 PASA
+getDashboard                                                200 PASA
+getReport                                                   200 PASA
+getReportHistory                                            200 PASA
+getReportReview                                             200 PASA
+getDiagnostic                                               200 PASA
+getAutomaticAnalysis                                        200 PASA
+getOverviewAudit                                            200 PASA
+getVersionLineage                                           200 PASA
+listVersionExecutions                                       200 PASA
+listVersionRepresentations                                  200 PASA
+exportVersionCsv                                            200 PASA
+downloadOriginal                                            200 PASA
+downloadReport                                              200 PASA
+getExecution                                                200 PASA
+getExecutionAnalysis                                        409 PASA
+exportAnalysisCsv                                           409 PASA
+listExecutionArtifacts                                      200 PASA
+getExecutionProfile                                         200 PASA
+getExecutionQuality                                         200 PASA
+liveness                             API directa            200 PASA
+readiness                            API directa            200 PASA
+getInvestigationEvidence             evidencia real         404 PASA
+inspectXlsx                                                 200 PASA
+inspectRelatedFiles                                         200 PASA
+inspectRelatedFilesWithoutProject                           200 PASA
+updateProject                                               200 PASA
+listProjects                         401 sin sesión         401 PASA
+createProject                        403 sin CSRF           403 PASA
+getProject                           404 inexistente        404 PASA
+updateProject                        409 revisión vieja     409 PASA
+uploadCsv                            415 tipo incorrecto    415 PASA
+createProject                        422 cuerpo inválido    422 PASA
+register                                                    201 PASA
+resendEmailVerification              antes de 60 s          429 PASA
+verifyEmail                                                 200 PASA
+logout                                                      204 PASA
+login                                                       200 PASA
+requestPasswordReset                                        202 FALLA tipo  no documentado (['application/json'])
+confirmPasswordReset                                        200 PASA
+uploadXlsx                                                  202 PASA
+uploadRelatedFiles                                          202 PASA
+uploadPdf                            PDF inválido           422 PASA
+archiveProject                                              200 PASA
+cancelImport                         ya terminada           409 PASA
+annotateColumn                                              200 PASA
+describeColumn                                              200 PASA
+chooseTarget                                                200 PASA
+judgeRelationship                    clave inexistente      404 PASA
+judgeFinding                         elemento inexistente   404 PASA
+reviewReportFinding                  elemento inexistente   404 PASA
+filterDashboard                                             200 PASA
+saveDashboardCustomization                                  200 PASA
+controlInvestigation                 ya terminada           409 PASA
+generateReportVersion                                       409 PASA
+getReportVersion                                            200 PASA
+getAutomaticEvidence                 evidencia inexistente  404 PASA
+getOverviewAuditEvidence             evidencia inexistente  404 PASA
+getEvidence                          evidencia inexistente  409 PASA
+getDatabaseCopy                      copia inexistente      404 PASA
+inspectPostgresql                    servidor privado       422 PASA
+importPostgresql                     servidor privado       422 PASA
+inspectSqlServer                     servidor privado       503 PASA
+importSqlServer                      servidor privado       503 PASA
+exit=0; duracion_s=17

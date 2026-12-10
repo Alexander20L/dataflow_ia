@@ -15,3 +15,5 @@ apps/api/src/*.egg-info
 contracts/analysis/v1/schema.json
 contracts/analysis/v1/examples.json
 apps/api/tests/fixtures
+# Fase 39: salidas generadas de las pruebas de calidad; se conservan byte a byte.
+pruebas-de-calidad/**/evidencias/

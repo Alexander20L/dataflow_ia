@@ -1,0 +1,23 @@
+{
+  "prueba": "CB-07",
+  "herramienta": "mutar.py (propia, mutación sobre el AST)",
+  "modulos": 3,
+  "funciones": 8,
+  "mutantes": 142,
+  "muertos": 133,
+  "sobrevivientes": 9,
+  "sobrevivientes_equivalentes": 9,
+  "puntuacion_bruta_%": 93.7,
+  "puntuacion_efectiva_%": 100.0,
+  "primera_ejecucion": {
+    "muertos": 131,
+    "sobrevivientes": 11,
+    "huecos_reales_encontrados": 2,
+    "casos_añadidos": [
+      "CB-03 E8",
+      "CB-04 CHI_filas_de_una_sola_observacion_cuentan"
+    ]
+  },
+  "duracion_s": 371,
+  "veredicto": "PASA"
+}

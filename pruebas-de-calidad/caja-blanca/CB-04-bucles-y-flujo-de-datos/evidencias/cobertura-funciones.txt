@@ -1,0 +1,3 @@
+{'funcion': 'modules/exploration/statistics.py:benjamini_hochberg', 'sentencias': 9, 'sentencias_cubiertas': 9, 'ramas': 2, 'ramas_cubiertas': 2, 'cobertura_%': 100.0}
+{'funcion': 'modules/exploration/statistics.py:chi_square', 'sentencias': 15, 'sentencias_cubiertas': 15, 'ramas': 8, 'ramas_cubiertas': 8, 'cobertura_%': 100.0}
+{'funcion': 'modules/exploration/statistics.py:kruskal_wallis', 'sentencias': 28, 'sentencias_cubiertas': 28, 'ramas': 12, 'ramas_cubiertas': 12, 'cobertura_%': 100.0}

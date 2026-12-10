@@ -1,0 +1,141 @@
+# Pruebas de calidad de DataFlow AI
+
+Conjunto de pruebas de caja negra y de caja blanca sobre la versión `d903270` (API 0.47.0, rama
+`develop`, igual en contenido a `main`). Cada prueba vive en su propia carpeta con todo lo necesario
+para **repetirla** (scripts), **verificarla** (evidencias) y **medirla** (métricas). El plan, con la
+matriz y una hoja por prueba, está en [`plan-de-pruebas.xlsx`](plan-de-pruebas.xlsx).
+
+## Estructura
+
+```text
+pruebas-de-calidad/
+├── README.md                 este documento
+├── plan-de-pruebas.xlsx      matriz de pruebas y una hoja por prueba
+├── requirements.txt          herramientas sólo de calidad (no son dependencias de la aplicación)
+├── comun/                    entorno, servidores de prueba, cliente HTTP y utilidades compartidas
+├── caja-negra/CN-NN-…/       pruebas desde fuera (interfaz pública), sin mirar el código
+└── caja-blanca/CB-NN-…/      pruebas con conocimiento del código
+```
+
+Cada carpeta de prueba contiene:
+
+| Archivo                   | Contenido                                                                                                                                                            |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `README.md`               | objetivo, técnica, criterios de aceptación, casos, procedimiento, resultados, hallazgos y conclusión                                                                 |
+| `ejecutar.ps1`            | el único comando necesario para repetir la prueba                                                                                                                    |
+| `prueba.py`, `test_*.py`… | el código de la prueba                                                                                                                                               |
+| `resultados.csv`          | un renglón por caso o por cifra comparada, con lo esperado, lo obtenido y PASA/FALLA                                                                                 |
+| `metricas.json`           | el resumen numérico y el veredicto                                                                                                                                   |
+| `evidencias/`             | salidas completas de las herramientas, entradas generadas, respuestas de la API y `entorno.json` (fecha, commit, rama, si había cambios locales, equipo y versiones) |
+
+**Veredictos**: **PASA** (se cumplen todos los criterios), **OBSERVADO** (la prueba se ejecutó bien
+pero encontró algo que mejorar o un criterio no alcanzado) y **FALLA** (un comportamiento contradice la
+especificación).
+
+## Catálogo y resultados
+
+### Caja negra
+
+| ID    | Prueba                              | Técnica                                    | Resultado                            |
+| ----- | ----------------------------------- | ------------------------------------------ | ------------------------------------ |
+| CN-01 | Límites de carga                    | Partición de equivalencia y valores límite | PASA (15/15)                         |
+| CN-02 | Acceso y cuentas                    | Valores límite y transición de estados     | PASA (32/32)                         |
+| CN-03 | Tabla de decisión de relaciones     | Tabla de decisión                          | PASA (9/9)                           |
+| CN-04 | E2E en navegador (Playwright)       | Pruebas de extremo a extremo               | PASA (23/23)                         |
+| CN-05 | Contrato OpenAPI                    | Pruebas de contrato                        | OBSERVADO (79/80; 74/74 operaciones) |
+| CN-06 | Rendimiento                         | Carga, concurrencia y escalabilidad        | PASA (5/5)                           |
+| CN-07 | Seguridad                           | Pruebas basadas en riesgos (OWASP)         | OBSERVADO (30/31, 0 fallan)          |
+| CN-08 | CSV regionales y codificaciones     | Partición de equivalencia                  | PASA (12/12)                         |
+| CN-09 | Excel: selección de hoja            | Partición y tabla de decisión              | PASA (10/10)                         |
+| CN-10 | Métricas del Dataset contra oráculo | Oráculo independiente                      | PASA (52/52)                         |
+| CN-11 | Integridad de descargas             | Huellas SHA-256 e ida y vuelta             | PASA (13/13)                         |
+| CN-12 | Estadística contra SciPy            | Oráculo de referencia                      | PASA (133/133)                       |
+
+### Caja blanca
+
+| ID    | Prueba                            | Técnica                                    | Resultado                   |
+| ----- | --------------------------------- | ------------------------------------------ | --------------------------- |
+| CB-01 | Cobertura del backend             | Cobertura de sentencias y ramas            | PASA (92,73 % / 81,10 %)    |
+| CB-02 | Caminos básicos                   | McCabe, V(G) y caminos independientes      | PASA (21/21, 100 %)         |
+| CB-03 | MC/DC de destinos de bases        | Cobertura de condición/decisión modificada | PASA (28/28)                |
+| CB-04 | Bucles y flujo de datos           | Pruebas de bucles y def-uso                | PASA (18/18)                |
+| CB-05 | Análisis estático                 | ruff, mypy, eslint, tsc y complejidad      | PASA (0 incidencias)        |
+| CB-06 | Reglas de arquitectura            | Análisis de dependencias (AST)             | PASA (17/17, 0 ciclos)      |
+| CB-07 | Pruebas de mutación               | Mutación (operadores AST propios)          | PASA (100 % efectivo)       |
+| CB-08 | Pruebas basadas en propiedades    | Hypothesis (3 600 ejemplos)                | PASA (12/12)                |
+| CB-09 | Cobertura de códigos de error     | Cobertura de condiciones de error          | OBSERVADO (46,9 % / 56,6 %) |
+| CB-10 | Migraciones de base de datos      | Ida y vuelta e inmutabilidad               | PASA                        |
+| CB-11 | Seguridad estática y dependencias | bandit, pip-audit, npm audit               | OBSERVADO                   |
+
+## Preparación (una sola vez)
+
+Requisitos: Windows con PowerShell 7, Python 3.12, Node 24, Docker Desktop y el repositorio con
+`npm install` hecho y el entorno del backend (`apps/api/.venv`) creado como indica el README raíz.
+
+```powershell
+docker compose -f infrastructure/compose/compose.yaml up -d postgres
+py -3.12 -m venv pruebas-de-calidad/.venv
+pruebas-de-calidad/.venv/Scripts/python.exe -m pip install -c apps/api/requirements.lock -e "apps/api[dev]"
+pruebas-de-calidad/.venv/Scripts/python.exe -m pip install -r pruebas-de-calidad/requirements.txt
+```
+
+El entorno de calidad es aparte del de la aplicación: las herramientas de `requirements.txt`
+(coverage, hypothesis, scipy, bandit, pip-audit, openpyxl) no se añaden a las dependencias del
+proyecto. `pruebas-de-calidad/.venv/` está excluido de git.
+
+## Cómo ejecutar
+
+**Caja blanca**: cada prueba se ejecuta sola, sin servidores (usa la base de PostgreSQL de Docker con
+esquemas temporales, como la batería del proyecto):
+
+```powershell
+.\pruebas-de-calidad\caja-blanca\CB-01-cobertura-backend\ejecutar.ps1
+```
+
+CB-09 usa la cobertura de CB-01 (ejecutar CB-01 antes).
+
+**Caja negra**: primero se arrancan los servidores de prueba (API y worker en el puerto 8020 y web de
+producción en el 3020, contra la base aparte `dataflow_calidad`, con IA determinista y correo a un
+buzón en disco); después, cada prueba:
+
+```powershell
+. .\pruebas-de-calidad\comun\servidores.ps1
+Iniciar-Servidores
+.\pruebas-de-calidad\caja-negra\CN-01-limites-de-carga\ejecutar.ps1
+Detener-Servidores
+```
+
+CN-04 levanta sus propios servidores (8001/3100, base `dataflow_e2e`) con la configuración de
+Playwright del proyecto. CN-06 mide tiempos: ejecutarlo sin otra carga en el equipo.
+
+## Decisiones del entorno de prueba
+
+- **Límites documentados**: el `apps/api/.env` local de desarrollo rebaja los límites (5 MiB, 100 000
+  filas, 45 s). `comun/entorno.ps1` fija en los servidores de prueba los valores de `.env.example`
+  (50 MiB, 1 000 000 de filas, 300 s); las variables de entorno tienen prioridad sobre el `.env`.
+- **Variables de la batería**: la batería del proyecto (CB-01 y las demás de caja blanca) se ejecuta
+  sin `DATAFLOW_AI_PROVIDER` ni `DATAFLOW_EMAIL_PROVIDER` definidas, como en la integración continua;
+  sólo los servidores de caja negra usan la IA falsa y el buzón en disco.
+- **Límite de intentos**: la API admite 100 intentos de acceso (registro, inicio de sesión,
+  restablecimiento) por IP cada 15 minutos, y todas las pruebas salen de 127.0.0.1. Cada
+  `ejecutar.ps1` de caja negra espera, antes de empezar, a que quede margen suficiente
+  (`Esperar-Intentos`, consulta de sólo lectura).
+- **Sin datos reales ni dependencias nuevas**: todas las entradas se generan con semilla fija dentro de
+  cada prueba; ninguna prueba modifica el código de la aplicación, borra datos o migraciones existentes,
+  ni usa simulaciones dentro de la aplicación (la IA falsa es el proveedor determinista que el propio
+  proyecto usa en sus pruebas).
+
+## Hallazgos principales
+
+1. **Códigos de error sin probar (CB-09)**: 84 de 228 códigos de error no los comprueba ni los
+   provoca ninguna prueba; se concentran en los errores del proveedor de IA, de los lectores (PDF,
+   Excel, bases) y en los estados «aún no está listo» de las pestañas.
+2. **Cabeceras de seguridad delegadas al proxy (CN-07)**: la web sola no envía
+   `X-Content-Type-Options`, `X-Frame-Options` ni `Referrer-Policy`; en producción las pone Caddy.
+3. **Dependencias con avisos (CB-11)**: `opentelemetry-api` 1.45.1 y `dnspython` 2.9.0 tienen
+   versiones corregidas (1.45.2 y 2.9.2); en npm, avisos sólo en dependencias de desarrollo.
+4. **Variables derivadas de identificadores (CN-12)**: la investigación crea «cuartil de cliente» a
+   partir de un identificador correlativo.
+5. **Respuesta vacía declarada como JSON (CN-05)**: `POST /auth/password-reset` responde 202 sin
+   cuerpo ni `Content-Type`, pero el contrato declara `application/json`.
+6. **Codificación informada (CN-08)**: un CSV UTF-8 sin BOM se informa como `utf-8-sig`.

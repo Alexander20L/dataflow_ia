@@ -1,0 +1,13 @@
+{
+  "prueba": "CN-05",
+  "version_api": "0.47.0",
+  "autoprueba_validador": "7/7",
+  "operaciones_del_contrato": 74,
+  "operaciones_ejercitadas": 74,
+  "cobertura_de_operaciones_%": 100.0,
+  "respuestas_validadas": 80,
+  "respuestas_conformes": 79,
+  "conformidad_%": 98.8,
+  "no_ejercitadas": [],
+  "veredicto": "OBSERVADO"
+}

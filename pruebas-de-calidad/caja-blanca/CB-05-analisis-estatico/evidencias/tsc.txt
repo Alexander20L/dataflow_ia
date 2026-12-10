@@ -1,0 +1,9 @@
+
+> typecheck
+> npm run typecheck --workspace @dataflow/web
+
+
+> @dataflow/web@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0

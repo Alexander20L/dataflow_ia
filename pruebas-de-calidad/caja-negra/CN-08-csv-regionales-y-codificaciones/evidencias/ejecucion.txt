@@ -1,0 +1,13 @@
+E01 CSV canónico sin BOM                                         utf-8-sig sep=',' precio=10.5                                                              PASA
+E02 el BOM no forma parte del nombre de la primera columna       utf-8-sig primera columna='id'                                                             PASA
+E03 acentos y eñes en cabecera y valores                         cp1252 columnas=['Año', 'Región'] valor='Castilla y León'                                  PASA
+E04 1.234,56 · 99,90 · 0,50 con separador «;»                    sep=';' formato=decimal_comma valores=['1234.56', '99.90', '0.50']                         PASA
+E05 1,234.56 · 2,500,000.00 · 7.25 entre comillas                formato=decimal_point_grouped valores=['1234.56', '2500000.00', '7.25']                    PASA
+E06 tres columnas separadas por tabulador                        sep='\t' columnas=['id', 'nombre', 'valor']                                                PASA
+E07 31/12/2024 · 15/01/2025 · 03/02/2025 (un día > 12)           tipo=date valores=['2024-12-31', '2025-01-15', '2025-02-03']                               PASA
+E08 todas las fechas admiten día/mes y mes/día                   texto=sí motivo='Ningún valor tiene un día mayor que 12: puede ser '                       PASA
+E09 «1.234» con otra columna que prueba la coma decimal          convención=decimal_comma valores=['1234', '5678', '9012']                                  PASA
+E10 «1.234» sin otra columna que decida                          convertida=no valores=['1.234', '5.678', '9.012']                                          PASA
+E11 saltos de línea de Windows                                   filas=2 sin \r=True                                                                        PASA
+E12 byte 0x81 (no válido en UTF-8 ni en Windows-1252)            failed CSV_ENCODING                                                                        PASA
+exit=0; duracion_s=78

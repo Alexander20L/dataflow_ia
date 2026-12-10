@@ -1,0 +1,4 @@
+funcion,sentencias,sentencias_cubiertas,ramas,ramas_cubiertas,cobertura_%
+modules/exploration/statistics.py:benjamini_hochberg,9,9,2,2,100.0
+modules/exploration/statistics.py:chi_square,15,15,8,8,100.0
+modules/exploration/statistics.py:kruskal_wallis,28,28,12,12,100.0

@@ -1,0 +1,80 @@
+<testsuites id="" name="" tests="23" failures="0" skipped="0" errors="0" time="224.96043400000002">
+<testsuite name="access.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="3" failures="0" skipped="0" time="6.29" errors="0">
+<testcase name="registro desde /register e inicio de sesión desde /login terminan en el inicio" classname="access.spec.ts" time="2.367">
+</testcase>
+<testcase name="una cuenta nueva verifica su correo antes de usar la aplicación" classname="access.spec.ts" time="2.361">
+</testcase>
+<testcase name="la contraseña se puede mostrar y recuperar con un código por correo" classname="access.spec.ts" time="1.562">
+</testcase>
+</testsuite>
+<testsuite name="analysis.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="16.237" errors="0">
+<testcase name="análisis con criterio: periodo mensual, medidas y clientes limitados" classname="analysis.spec.ts" time="16.237">
+</testcase>
+</testsuite>
+<testsuite name="analyst.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="9.905" errors="0">
+<testcase name="Analista: objetivo, factores con significancia y cambio de objetivo" classname="analyst.spec.ts" time="9.905">
+</testcase>
+</testsuite>
+<testsuite name="automatic-overview.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="8.953" errors="0">
+<testcase name="subir CSV muestra el dashboard guardado sin ningún paso manual" classname="automatic-overview.spec.ts" time="8.953">
+</testcase>
+</testsuite>
+<testsuite name="comprehension.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="8.604" errors="0">
+<testcase name="Comprensión: grano, fórmulas, relaciones por familia y significado propio" classname="comprehension.spec.ts" time="8.604">
+</testcase>
+</testsuite>
+<testsuite name="criteria.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="7.67" errors="0">
+<testcase name="Criterio: fecha que describe al registro, sin evolución mensual" classname="criteria.spec.ts" time="7.67">
+</testcase>
+</testsuite>
+<testsuite name="csv.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="2" failures="0" skipped="0" time="13.67" errors="0">
+<testcase name="CSV real: dashboard automático, descarga íntegra y versiones independientes" classname="csv.spec.ts" time="11.469">
+</testcase>
+<testcase name="un CSV inválido muestra un error real y conserva su original" classname="csv.spec.ts" time="2.201">
+</testcase>
+</testsuite>
+<testsuite name="dashboard.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="10.565" errors="0">
+<testcase name="Dashboard: indicadores con origen, filtros y versión personalizada" classname="dashboard.spec.ts" time="10.565">
+</testcase>
+</testsuite>
+<testsuite name="dataset.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="2" failures="0" skipped="0" time="25.041" errors="0">
+<testcase name="Dataset: inspección completa y corrección manual persistente" classname="dataset.spec.ts" time="8.853">
+</testcase>
+<testcase name="Dataset: las correcciones cuentan y los textos sin dato crean una versión" classname="dataset.spec.ts" time="16.188">
+</testcase>
+</testsuite>
+<testsuite name="investigation.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="8.634" errors="0">
+<testcase name="Investigación: plan, árbol, evidencias e historial" classname="investigation.spec.ts" time="8.634">
+</testcase>
+</testsuite>
+<testsuite name="limits.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="2" failures="0" skipped="0" time="13.82" errors="0">
+<testcase name="La carga anuncia 50 MB y rechaza antes de enviar lo que lo supera" classname="limits.spec.ts" time="0.929">
+</testcase>
+<testcase name="Un CSV de más de 100 000 filas se carga entero" classname="limits.spec.ts" time="12.891">
+</testcase>
+</testsuite>
+<testsuite name="projects.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.581" errors="0">
+<testcase name="registro, persistencia real, edición, archivo y aislamiento al cambiar de cuenta" classname="projects.spec.ts" time="3.581">
+</testcase>
+</testsuite>
+<testsuite name="regional.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="3" failures="0" skipped="0" time="15.312" errors="0">
+<testcase name="CSV regional: se lee solo y se explica cómo" classname="regional.spec.ts" time="5.921">
+</testcase>
+<testcase name="PDF con tablas: cada tabla se analiza sola" classname="regional.spec.ts" time="8.439">
+</testcase>
+<testcase name="SQL Server desactivado: se explica sin guardar nada" classname="regional.spec.ts" time="0.952">
+</testcase>
+</testsuite>
+<testsuite name="related.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="28.76" errors="0">
+<testcase name="Archivos relacionados: foto del esquema y vista general de todas las tablas" classname="related.spec.ts" time="28.76">
+</testcase>
+</testsuite>
+<testsuite name="report.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="22.851" errors="0">
+<testcase name="Informe: vista previa, revisión, versión nueva e historial" classname="report.spec.ts" time="22.851">
+</testcase>
+</testsuite>
+<testsuite name="xlsx.spec.ts" timestamp="2026-12-07T22:54:21.989Z" hostname="chromium" tests="1" failures="0" skipped="0" time="7.491" errors="0">
+<testcase name="Excel desde el asistente: el sistema elige la hoja y lo explica" classname="xlsx.spec.ts" time="7.491">
+</testcase>
+</testsuite>
+</testsuites>

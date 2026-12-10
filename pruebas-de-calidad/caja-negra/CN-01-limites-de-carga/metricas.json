@@ -1,0 +1,9 @@
+{
+  "prueba": "CN-01",
+  "casos": 15,
+  "casos_que_pasan": 15,
+  "porcentaje": 100.0,
+  "clases_validas": 1,
+  "clases_invalidas": 6,
+  "veredicto": "PASA"
+}

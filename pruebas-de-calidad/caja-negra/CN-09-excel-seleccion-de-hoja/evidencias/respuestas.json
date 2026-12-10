@@ -1,0 +1,345 @@
+{
+  "X01": {
+    "sheet": "Única",
+    "table": null,
+    "header_row": 1,
+    "columns": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "row_count": 10,
+    "selection": {
+      "rule": "xlsx-selection-v2",
+      "sheet": "Única",
+      "table": null,
+      "header_row": 1,
+      "omitted": [],
+      "analyzed_together": []
+    },
+    "sheets": [
+      {
+        "name": "Única",
+        "hidden": false,
+        "tables": []
+      }
+    ],
+    "problem": null
+  },
+  "X02": {
+    "sheet": "Grande",
+    "table": null,
+    "header_row": 1,
+    "columns": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "row_count": 40,
+    "selection": {
+      "rule": "xlsx-selection-v2",
+      "sheet": "Grande",
+      "table": null,
+      "header_row": 1,
+      "omitted": [],
+      "analyzed_together": [
+        {
+          "sheet": "Pequeña",
+          "table": null
+        }
+      ]
+    },
+    "sheets": [
+      {
+        "name": "Pequeña",
+        "hidden": false,
+        "tables": []
+      },
+      {
+        "name": "Grande",
+        "hidden": false,
+        "tables": []
+      }
+    ],
+    "problem": null
+  },
+  "X03": {
+    "sheet": "Visible",
+    "table": null,
+    "header_row": 1,
+    "columns": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "row_count": 5,
+    "selection": {
+      "rule": "xlsx-selection-v2",
+      "sheet": "Visible",
+      "table": null,
+      "header_row": 1,
+      "omitted": [],
+      "analyzed_together": []
+    },
+    "sheets": [
+      {
+        "name": "Visible",
+        "hidden": false,
+        "tables": []
+      },
+      {
+        "name": "Oculta",
+        "hidden": true,
+        "tables": []
+      }
+    ],
+    "problem": null
+  },
+  "X04": {
+    "sheet": "B",
+    "table": null,
+    "header_row": 1,
+    "columns": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "row_count": 20,
+    "selection": {
+      "rule": "xlsx-selection-v2",
+      "sheet": "B",
+      "table": null,
+      "header_row": 1,
+      "omitted": [],
+      "analyzed_together": [
+        {
+          "sheet": "A",
+          "table": null
+        }
+      ]
+    },
+    "sheets": [
+      {
+        "name": "A",
+        "hidden": false,
+        "tables": []
+      },
+      {
+        "name": "B",
+        "hidden": false,
+        "tables": []
+      }
+    ],
+    "problem": null
+  },
+  "X05": {
+    "sheet": "Informe",
+    "table": null,
+    "header_row": 4,
+    "columns": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "row_count": 12,
+    "selection": {
+      "rule": "xlsx-selection-v2",
+      "sheet": "Informe",
+      "table": null,
+      "header_row": 4,
+      "omitted": [],
+      "analyzed_together": []
+    },
+    "sheets": [
+      {
+        "name": "Informe",
+        "hidden": false,
+        "tables": []
+      }
+    ],
+    "problem": null
+  },
+  "X06": {
+    "sheet": "ConTabla",
+    "table": "Ventas",
+    "header_row": 1,
+    "columns": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "row_count": 8,
+    "selection": {
+      "rule": "xlsx-selection-v2",
+      "sheet": "ConTabla",
+      "table": "Ventas",
+      "header_row": 1,
+      "omitted": [],
+      "analyzed_together": [
+        {
+          "sheet": "Plana",
+          "table": null
+        }
+      ]
+    },
+    "sheets": [
+      {
+        "name": "Plana",
+        "hidden": false,
+        "tables": []
+      },
+      {
+        "name": "ConTabla",
+        "hidden": false,
+        "tables": [
+          "Ventas"
+        ]
+      }
+    ],
+    "problem": null
+  },
+  "X07": {
+    "sheet": "Tablas",
+    "table": "Mayor",
+    "header_row": 8,
+    "columns": [
+      "t1",
+      "t2",
+      "t3"
+    ],
+    "row_count": 10,
+    "selection": {
+      "rule": "xlsx-selection-v2",
+      "sheet": "Tablas",
+      "table": "Mayor",
+      "header_row": 8,
+      "omitted": [],
+      "analyzed_together": [
+        {
+          "sheet": "Tablas",
+          "table": "Chica"
+        }
+      ]
+    },
+    "sheets": [
+      {
+        "name": "Tablas",
+        "hidden": false,
+        "tables": [
+          "Chica",
+          "Mayor"
+        ]
+      }
+    ],
+    "problem": null
+  },
+  "X08": {
+    "sheet": "Primera",
+    "table": null,
+    "header_row": 1,
+    "columns": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "row_count": 10,
+    "selection": {
+      "rule": "xlsx-selection-v2",
+      "sheet": "Primera",
+      "table": null,
+      "header_row": 1,
+      "omitted": [],
+      "analyzed_together": [
+        {
+          "sheet": "Segunda",
+          "table": null
+        }
+      ]
+    },
+    "sheets": [
+      {
+        "name": "Primera",
+        "hidden": false,
+        "tables": []
+      },
+      {
+        "name": "Segunda",
+        "hidden": false,
+        "tables": []
+      }
+    ],
+    "problem": null
+  },
+  "X10": {
+    "source_selection": {
+      "rule": "xlsx-selection-v2",
+      "sheet": "Ventas",
+      "table": null,
+      "header_row": 1,
+      "omitted": [
+        {
+          "sheet": "Notas",
+          "table": null
+        }
+      ],
+      "analyzed_together": [
+        {
+          "sheet": "Clientes",
+          "table": null
+        }
+      ]
+    },
+    "versiones": [
+      {
+        "id": "2dc6559c-37b5-44b2-aff1-37e6782ba08b",
+        "file_name": "X10.xlsx",
+        "row_count": 30,
+        "column_count": 4,
+        "source_selection": {
+          "rule": "xlsx-selection-v2",
+          "sheet": "Ventas",
+          "table": null,
+          "header_row": 1,
+          "omitted": [
+            {
+              "sheet": "Notas",
+              "table": null
+            }
+          ],
+          "analyzed_together": [
+            {
+              "sheet": "Clientes",
+              "table": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "f5ba2980-49d6-44aa-991c-089d00dfa9a6",
+        "file_name": "X10.xlsx",
+        "row_count": 8,
+        "column_count": 3,
+        "source_selection": {
+          "rule": "xlsx-selection-v2",
+          "sheet": "Clientes",
+          "table": null,
+          "header_row": 1,
+          "omitted": [
+            {
+              "sheet": "Notas",
+              "table": null
+            }
+          ],
+          "analyzed_together": [
+            {
+              "sheet": "Ventas",
+              "table": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
