@@ -14288,7 +14288,7 @@
   "info": {
     "description": "DataFlow AI: análisis automático de archivos propios (sin intervención manual).",
     "title": "DataFlow AI API",
-    "version": "0.48.1"
+    "version": "0.48.2"
   },
   "openapi": "3.1.0",
   "paths": {

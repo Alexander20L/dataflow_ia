@@ -131,6 +131,8 @@ Contratos objetivo: [Fase 1](docs/architecture/phase-1/README.md). Separación d
 
 ## Contenedor y CI
 
+**Actualizar desde 0.48.1:** sin migración ni cambios de contrato. Al iniciar sesión, una cuenta que no verificó su correo sigue sin verificar (`email_verified: false` en la respuesta, como en `/auth/me`): la web pide el código en lugar de mostrar la aplicación. «Te queda 1 intento.» en singular. Detalles en [Fase 39.2](docs/architecture/phase-39.md).
+
 **Actualizar desde 0.48.0:** sin migración ni cambios de contrato. Los cuartiles se nombran con coma decimal («Q2 (94,75 a 158)»); los registros de una cifra filtrada conservan su número de fila del archivo; las tarjetas de cifras del dashboard encuentran su valor con filtros o explican por qué no lo hay. Desplegar API, worker y web juntos. Detalles en [Fase 39.1](docs/architecture/phase-39.md).
 
 **Actualizar desde 0.47.0:** sin migración. Correcciones del plan de pruebas de la web: ruta nueva `POST /versions/{id}/dashboard/records` (los registros que cumplen los filtros del dashboard; «Ver los registros» con filtros abre un diálogo con ellos); `ProjectResponse` añade `latest_version` (archivo, registros, columnas y versiones de la última versión: la lista de proyectos ya no dice «Sin dataset»); informe `automatic-report-v3` (estacionalidad relevante sólo con 36 meses o más, etiquetas en español); textos de la investigación con coma decimal y decisión coherente con la clase; diálogos centrados; `/login` al cerrar sesión. Desplegar API, worker y web juntos. Detalles en [Fase 39](docs/architecture/phase-39.md).
