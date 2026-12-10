@@ -1,13 +1,13 @@
 # CN-05 — Conformidad con el contrato OpenAPI
 
-| Campo              | Valor                                                                              |
-| ------------------ | ---------------------------------------------------------------------------------- |
-| Tipo               | Caja negra                                                                         |
+| Campo              | Valor                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| Tipo               | Caja negra                                                                                  |
 | Técnica            | Pruebas de contrato: cada respuesta real se valida contra `contracts/openapi/dataflow.json` |
-| Objeto de prueba   | Las 74 operaciones de la API HTTP (OpenAPI 3.1, API 0.47.0)                        |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                         |
-| Versión probada    | commit `d903270`                                                                   |
-| Resultado          | **OBSERVADO** (79/80 respuestas conformes; 74/74 operaciones ejercitadas)         |
+| Objeto de prueba   | Las 74 operaciones de la API HTTP (OpenAPI 3.1, API 0.47.0)                                 |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                  |
+| Versión probada    | commit `d903270`                                                                            |
+| Resultado          | **OBSERVADO** (79/80 respuestas conformes; 74/74 operaciones ejercitadas)                   |
 
 ## Objetivo
 
@@ -39,18 +39,18 @@ cuerpos, en `evidencias/respuestas.json`.
 
 ## Resultados
 
-| Métrica                         | Valor                       |
-| ------------------------------- | --------------------------- |
-| Autoprueba del validador        | 7/7                         |
-| Operaciones ejercitadas         | 74/74 (100 %)               |
-| Respuestas validadas            | 80                          |
-| Respuestas conformes            | 79 (98,8 %)                 |
-| Códigos HTTP observados         | 200, 201, 202, 204, 401, 403, 404, 409, 415, 422, 429, 503 |
+| Métrica                  | Valor                                                      |
+| ------------------------ | ---------------------------------------------------------- |
+| Autoprueba del validador | 7/7                                                        |
+| Operaciones ejercitadas  | 74/74 (100 %)                                              |
+| Respuestas validadas     | 80                                                         |
+| Respuestas conformes     | 79 (98,8 %)                                                |
+| Códigos HTTP observados  | 200, 201, 202, 204, 401, 403, 404, 409, 415, 422, 429, 503 |
 
-| Operación             | Obtenido                                   | Documentado                     | Resultado |
-| --------------------- | ------------------------------------------ | ------------------------------- | --------- |
-| las demás 79 respuestas | código, tipo y cuerpo según el contrato  | —                               | PASA      |
-| `requestPasswordReset` | 202 sin cuerpo y sin `Content-Type`       | 202 con `application/json`      | FALLA     |
+| Operación               | Obtenido                                | Documentado                | Resultado |
+| ----------------------- | --------------------------------------- | -------------------------- | --------- |
+| las demás 79 respuestas | código, tipo y cuerpo según el contrato | —                          | PASA      |
+| `requestPasswordReset`  | 202 sin cuerpo y sin `Content-Type`     | 202 con `application/json` | FALLA     |
 
 ## Hallazgos
 

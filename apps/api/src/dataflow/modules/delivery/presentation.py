@@ -13,6 +13,7 @@ from dataflow.modules.curation.contracts import (
 from dataflow.modules.delivery.contracts import (
     DashboardFilterRequest,
     DashboardFilterResult,
+    DashboardRecordsRequest,
     DashboardView,
     Progress,
     ReportHistory,
@@ -20,6 +21,7 @@ from dataflow.modules.delivery.contracts import (
     ReportView,
     ReviewRequest,
 )
+from dataflow.modules.ingestion.contracts import RecordsPage
 
 router = APIRouter(prefix="/api/v1", tags=["Entrega"])
 
@@ -99,6 +101,22 @@ def filter_dashboard(
     (meses y valores de dimensiones), los indicadores y los gráficos que dependen de ellos. No
     guarda nada ni cambia el dashboard."""
     return service.filter(identity.user.id, version_id, request)
+
+
+@router.post(
+    "/versions/{version_id}/dashboard/records",
+    response_model=RecordsPage,
+    operation_id="dashboardRecords",
+)
+def dashboard_records(
+    version_id: UUID,
+    request: DashboardRecordsRequest,
+    identity: CurrentIdentity,
+    service: Dashboards,
+) -> RecordsPage:
+    """Fase 39: los registros que cumplen los filtros del dashboard, paginados: el origen de una
+    cifra filtrada («Ver los registros»). No guarda nada."""
+    return service.records(identity.user.id, version_id, request)
 
 
 @router.post(

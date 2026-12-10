@@ -1,13 +1,13 @@
 # CN-03 — Tabla de decisión de la regla de relaciones entre archivos
 
-| Campo              | Valor                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------- |
-| Tipo               | Caja negra                                                                                   |
-| Técnica            | Tabla de decisión (condiciones → acciones) más casos de papeles y vistas                     |
+| Campo              | Valor                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| Tipo               | Caja negra                                                                                    |
+| Técnica            | Tabla de decisión (condiciones → acciones) más casos de papeles y vistas                      |
 | Objeto de prueba   | Regla `relations-v1` vista desde «Ver esquema»: `POST /projects/{id}/imports/related/inspect` |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                   |
-| Versión probada    | commit `d903270`                                                                             |
-| Resultado          | **PASA** (9/9)                                                                               |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                    |
+| Versión probada    | commit `d903270`                                                                              |
+| Resultado          | **PASA** (9/9)                                                                                |
 
 ## Objetivo
 
@@ -24,23 +24,23 @@ dice la especificación, y que asigna bien los papeles (hechos, entidad) y las v
 
 ## Tabla de decisión (pedidos → clientes)
 
-| Regla | C1: el nombre coincide | C2: todos los valores existen | C3: la columna apuntada es clave | Acción esperada       |
-| ----- | ---------------------- | ----------------------------- | -------------------------------- | --------------------- |
-| R1    | sí (`cliente_id`)      | sí                            | sí                               | unir N:1; pedidos = hechos |
-| R2    | sí                     | **no** (2 clientes faltan)    | sí                               | no unir               |
-| R3    | sí                     | sí                            | **no** (clave repetida)          | no unir               |
-| R4    | **no** (`comprador`)   | sí                            | sí                               | no unir               |
-| R5    | sí (`id_clientes` → `id`) | sí                         | sí                               | unir N:1              |
+| Regla | C1: el nombre coincide    | C2: todos los valores existen | C3: la columna apuntada es clave | Acción esperada            |
+| ----- | ------------------------- | ----------------------------- | -------------------------------- | -------------------------- |
+| R1    | sí (`cliente_id`)         | sí                            | sí                               | unir N:1; pedidos = hechos |
+| R2    | sí                        | **no** (2 clientes faltan)    | sí                               | no unir                    |
+| R3    | sí                        | sí                            | **no** (clave repetida)          | no unir                    |
+| R4    | **no** (`comprador`)      | sí                            | sí                               | no unir                    |
+| R5    | sí (`id_clientes` → `id`) | sí                            | sí                               | unir N:1                   |
 
 Las tres condiciones son necesarias: basta con que una sea «no» para no unir (R2–R4), y con las tres
 «sí» se une, también por la variante `id_<tabla>` (R5). Casos complementarios:
 
-| Caso | Situación                                         | Esperado                                         |
-| ---- | ------------------------------------------------- | ------------------------------------------------ |
-| R6   | pedidos y devoluciones apuntan a clientes          | clientes = entidad; se abre la vista general (10 registros) |
-| R7   | líneas → productos → categorías                   | la vista de líneas trae `nombre_producto` y `categoria` (dos pasos) |
-| R8   | la misma vista                                    | conserva los 40 registros de líneas              |
-| R9   | sin relaciones (carga real con `POST …/related`)  | no hay vistas y se abre la tabla mayor (pedidos) |
+| Caso | Situación                                        | Esperado                                                            |
+| ---- | ------------------------------------------------ | ------------------------------------------------------------------- |
+| R6   | pedidos y devoluciones apuntan a clientes        | clientes = entidad; se abre la vista general (10 registros)         |
+| R7   | líneas → productos → categorías                  | la vista de líneas trae `nombre_producto` y `categoria` (dos pasos) |
+| R8   | la misma vista                                   | conserva los 40 registros de líneas                                 |
+| R9   | sin relaciones (carga real con `POST …/related`) | no hay vistas y se abre la tabla mayor (pedidos)                    |
 
 ## Procedimiento (replicar)
 

@@ -97,7 +97,9 @@ class ReviewItem(DeliveryModel):
 class ReportDocument(DeliveryModel):
     schema_version: Literal[1, 2] = 1
     operation: Literal["delivery.report@1", "delivery.report@2"] = "delivery.report@1"
-    rules_version: Literal["automatic-report-v1", "automatic-report-v2"] = "automatic-report-v1"
+    rules_version: Literal["automatic-report-v1", "automatic-report-v2", "automatic-report-v3"] = (
+        "automatic-report-v1"
+    )
     title: str
     source: ReportSource
     generated_at: datetime
@@ -384,6 +386,14 @@ class DashboardFilterRequest(DeliveryModel):
     period_from: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}$")
     period_to: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}$")
     categories: list[CategoryFilter] = Field(default_factory=list, max_length=3)
+
+
+class DashboardRecordsRequest(DashboardFilterRequest):
+    """Fase 39: los registros que cumplen los filtros del dashboard, paginados (el origen de una
+    cifra filtrada). Sin filtros, la tabla entera."""
+
+    limit: int = Field(default=25, ge=1, le=100)
+    offset: int = Field(default=0, ge=0)
 
 
 class FilteredItem(DeliveryModel):

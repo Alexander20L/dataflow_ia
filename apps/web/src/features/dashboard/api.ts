@@ -49,6 +49,30 @@ export function useDashboardFilter(versionId: string) {
   });
 }
 
+export type RecordsPage = components["schemas"]["RecordsPage"];
+
+/** Fase 39: los registros que cumplen los filtros aplicados (el origen de una cifra filtrada),
+ * paginados. No guarda nada. */
+export function useDashboardRecords(
+  versionId: string,
+  request: FilterRequest | null,
+  offset: number,
+  limit = 25,
+) {
+  return useQuery({
+    queryKey: ["dashboard-records", versionId, request, offset, limit],
+    enabled: request !== null,
+    queryFn: async ({ signal }) =>
+      requireData(
+        await api.POST("/api/v1/versions/{version_id}/dashboard/records", {
+          signal,
+          params: { path: { version_id: versionId } },
+          body: { ...request!, limit, offset },
+        }),
+      ),
+  });
+}
+
 /** Guarda la versión personalizada como una revisión nueva; la automática no cambia. */
 export function useSaveCustomization(versionId: string) {
   const client = useQueryClient();

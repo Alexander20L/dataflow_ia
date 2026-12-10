@@ -97,7 +97,7 @@ def test_rates_are_classified_by_points_of_difference() -> None:
     wide = result(by_area, [("A", 20, "25.00"), ("B", 20, "5.00")])
     wide = wide.model_copy(update={"columns": ["area", "Proporción de «No» (%)", "Casos", "Filas"]})
     classification, text = magnitude(by_area, wide)
-    assert classification == "relevant" and "20.00 puntos" in text
+    assert classification == "relevant" and "20,00 puntos" in text
     close = wide.model_copy(
         update={
             "rows": [

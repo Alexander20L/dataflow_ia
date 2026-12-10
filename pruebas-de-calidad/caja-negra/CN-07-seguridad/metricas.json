@@ -10,9 +10,7 @@
     "destinos": "13/13",
     "entradas": "3/3"
   },
-  "observados": [
-    "H01"
-  ],
+  "observados": ["H01"],
   "fallan": [],
   "veredicto": "OBSERVADO"
 }

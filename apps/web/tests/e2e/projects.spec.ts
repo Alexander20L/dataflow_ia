@@ -49,6 +49,7 @@ test("registro, persistencia real, edición, archivo y aislamiento al cambiar de
   await page
     .getByRole("button", { name: "Cerrar sesión", exact: true })
     .click();
+  await expect(page).toHaveURL(/\/login$/);
   await expect(
     page.getByRole("heading", { name: "Bienvenido de nuevo" }),
   ).toBeVisible();
@@ -59,6 +60,9 @@ test("registro, persistencia real, edición, archivo y aislamiento al cambiar de
   await page.getByLabel("Contraseña", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Crear cuenta", exact: true }).click();
   await verifyOnScreen(page, otherEmail);
+  // Fase 39: al cerrar sesión se pasa a /login; al entrar, al inicio.
+  await expect(page).not.toHaveURL(/\/login$/);
+  await page.goto("/settings");
   await expect(
     page.getByRole("button", { name: "Cerrar sesión", exact: true }),
   ).toBeVisible();
@@ -82,6 +86,8 @@ test("registro, persistencia real, edición, archivo y aislamiento al cambiar de
   await page
     .getByRole("button", { name: "Iniciar sesión", exact: true })
     .click();
+  await expect(page).not.toHaveURL(/\/login$/);
+  await page.goto("/settings");
   await expect(
     page.getByRole("button", { name: "Cerrar sesión", exact: true }),
   ).toBeVisible();

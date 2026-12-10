@@ -1,13 +1,13 @@
 # CN-01 — Particiones de equivalencia y valores límite de la carga de archivos
 
-| Campo              | Valor                                                                                   |
-| ------------------ | --------------------------------------------------------------------------------------- |
-| Tipo               | Caja negra (se usa la interfaz pública web → API, sin mirar el código)                  |
-| Técnica            | Partición de equivalencia y análisis de valores límite                                  |
-| Objeto de prueba   | Carga de un CSV: `POST /api/v1/projects/{id}/imports` y su lectura posterior            |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                              |
-| Versión probada    | commit `d903270` (rama `develop`, igual en contenido a `main`)                          |
-| Resultado          | **PASA** (15/15)                                                                        |
+| Campo              | Valor                                                                        |
+| ------------------ | ---------------------------------------------------------------------------- |
+| Tipo               | Caja negra (se usa la interfaz pública web → API, sin mirar el código)       |
+| Técnica            | Partición de equivalencia y análisis de valores límite                       |
+| Objeto de prueba   | Carga de un CSV: `POST /api/v1/projects/{id}/imports` y su lectura posterior |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                   |
+| Versión probada    | commit `d903270` (rama `develop`, igual en contenido a `main`)               |
+| Resultado          | **PASA** (15/15)                                                             |
 
 ## Objetivo
 
@@ -16,13 +16,13 @@ estable, todo lo que queda fuera, justo en los bordes de cada límite.
 
 ## Especificación de partida (Fase 34, ADR-053, `.env.example`)
 
-| Límite                   | Valor                              |
-| ------------------------ | ---------------------------------- |
-| Tamaño de un archivo     | 50 MiB (52 428 800 bytes)          |
-| Filas                    | 1 000 000                          |
-| Columnas                 | 128                                |
-| Caracteres de un campo   | 10 000                             |
-| Formato                  | CSV UTF-8 o Windows-1252, bien formado, con al menos una fila |
+| Límite                 | Valor                                                         |
+| ---------------------- | ------------------------------------------------------------- |
+| Tamaño de un archivo   | 50 MiB (52 428 800 bytes)                                     |
+| Filas                  | 1 000 000                                                     |
+| Columnas               | 128                                                           |
+| Caracteres de un campo | 10 000                                                        |
+| Formato                | CSV UTF-8 o Windows-1252, bien formado, con al menos una fila |
 
 ## Diseño de casos
 
@@ -30,20 +30,20 @@ Clases de equivalencia: una válida (CSV bien formado dentro de los límites) y 
 demasiado grande, sin filas, demasiadas filas/columnas/caracteres, mal formado o en otra codificación).
 Para cada límite se prueban los dos valores frontera: el máximo admitido y el máximo + 1.
 
-| Caso | Clase / frontera  | Entrada                                   | Esperado              |
-| ---- | ----------------- | ----------------------------------------- | --------------------- |
-| T1   | inválida          | archivo vacío (0 bytes)                   | rechazo 4xx           |
-| T2   | válida            | CSV mínimo (2 filas)                      | aceptado y leído      |
-| T3   | límite válido     | exactamente 52 428 800 bytes              | aceptado y leído      |
-| T4   | límite inválido   | 52 428 801 bytes                          | rechazo 413           |
-| F1   | inválida          | sólo la cabecera                          | lectura falla         |
-| F2   | límite válido     | 1 000 000 de filas                        | aceptado y leído      |
-| F3   | límite inválido   | 1 000 001 filas                           | lectura falla         |
-| C1   | límite válido     | 128 columnas                              | aceptado y leído      |
-| C2   | límite inválido   | 129 columnas                              | lectura falla         |
-| L1   | límite válido     | un campo de 10 000 caracteres             | aceptado y leído      |
-| L2   | límite inválido   | un campo de 10 001 caracteres             | lectura falla         |
-| X1–X4| inválida          | cabeceras repetidas, comillas sin cerrar, filas desiguales, UTF-16 | lectura falla |
+| Caso  | Clase / frontera | Entrada                                                            | Esperado         |
+| ----- | ---------------- | ------------------------------------------------------------------ | ---------------- |
+| T1    | inválida         | archivo vacío (0 bytes)                                            | rechazo 4xx      |
+| T2    | válida           | CSV mínimo (2 filas)                                               | aceptado y leído |
+| T3    | límite válido    | exactamente 52 428 800 bytes                                       | aceptado y leído |
+| T4    | límite inválido  | 52 428 801 bytes                                                   | rechazo 413      |
+| F1    | inválida         | sólo la cabecera                                                   | lectura falla    |
+| F2    | límite válido    | 1 000 000 de filas                                                 | aceptado y leído |
+| F3    | límite inválido  | 1 000 001 filas                                                    | lectura falla    |
+| C1    | límite válido    | 128 columnas                                                       | aceptado y leído |
+| C2    | límite inválido  | 129 columnas                                                       | lectura falla    |
+| L1    | límite válido    | un campo de 10 000 caracteres                                      | aceptado y leído |
+| L2    | límite inválido  | un campo de 10 001 caracteres                                      | lectura falla    |
+| X1–X4 | inválida         | cabeceras repetidas, comillas sin cerrar, filas desiguales, UTF-16 | lectura falla    |
 
 Los archivos se generan en `prueba.py` de forma determinista (el de 50 MiB, con filas de ~110 bytes
 para quedar lejos del límite de filas y probar sólo el tamaño).

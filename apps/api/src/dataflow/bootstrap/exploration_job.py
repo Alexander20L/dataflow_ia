@@ -452,7 +452,7 @@ class ExplorationStep:
             results.append(computed)
 
         origin = {p.key: p.origin for p in proposals if p.key}
-        judged: dict[str, tuple[bool, str]] = {}
+        judged: dict[str, tuple[bool, str | None]] = {}
         if (
             ai_state == "ready"
             and provider is not None
@@ -484,9 +484,9 @@ class ExplorationStep:
                     if found is None:
                         continue
                     allowed = [*found.columns, *[g for row in found.rows for g in row.groups]]
-                    reason = clean_reason(judgment.motivo, allowed) or (
-                        "Motivo retirado: contenía cifras que no salen del resultado."
-                    )
+                    # Fase 39: si el motivo traía cifras propias, se omite (no se muestra un aviso
+                    # interno en su lugar).
+                    reason = clean_reason(judgment.motivo, allowed) or None
                     judged[judgment.clave] = (judgment.relevante, reason)
         final: list[ExploreResult] = []
         for result in results:
@@ -730,9 +730,7 @@ class InvestigationTreeStep:
                             continue
                         result = by_node[judgment.clave]
                         allowed = [*result.columns, *[g for row in result.rows for g in row.groups]]
-                        reason = clean_reason(judgment.motivo, allowed) or (
-                            "Motivo retirado: contenía cifras que no salen del resultado."
-                        )
+                        reason = clean_reason(judgment.motivo, allowed) or None
                         found[judgment.clave] = Verdict(
                             judgment.relevante,
                             reason,

@@ -1,13 +1,13 @@
 # CN-02 — Registro, verificación del correo, inicio de sesión y recuperación de contraseña
 
-| Campo              | Valor                                                                                     |
-| ------------------ | ----------------------------------------------------------------------------------------- |
-| Tipo               | Caja negra                                                                                |
+| Campo              | Valor                                                                                                           |
+| ------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Tipo               | Caja negra                                                                                                      |
 | Técnica            | Valores límite (registro), transición de estados (verificación y recuperación) y particiones (inicio de sesión) |
-| Objeto de prueba   | `POST /auth/register`, `/auth/email-verification(/resend)`, `/auth/login`, `/auth/password-reset(/confirm)` |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                |
-| Versión probada    | commit `d903270`                                                                          |
-| Resultado          | **PASA** (32/32)                                                                          |
+| Objeto de prueba   | `POST /auth/register`, `/auth/email-verification(/resend)`, `/auth/login`, `/auth/password-reset(/confirm)`     |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                                      |
+| Versión probada    | commit `d903270`                                                                                                |
+| Resultado          | **PASA** (32/32)                                                                                                |
 
 ## Objetivo
 
@@ -28,12 +28,12 @@ revela qué correos existen.
 
 ## Casos y resultados
 
-| Grupo        | Casos   | Qué se prueba                                                                   | Resultado |
-| ------------ | ------- | ------------------------------------------------------------------------------- | --------- |
-| Registro     | R01–R14 | válido; nombre 1/2/80/81 y sólo espacios; contraseña 11/12/128/129; correo sin @, 254 y 255; repetido | 14/14 |
-| Verificación | V01–V07 | sin verificar → 403 `EMAIL_NOT_VERIFIED`; código de 5 dígitos → 422; reenvío < 60 s → 429; 5 fallos y después el correcto → bloqueado; correcto → 200; ya puede crear proyectos | 7/7 |
-| Sesión       | L01–L04 | correcta → 200; contraseña mala → 401; correo inexistente → mismo 401 y mensaje; 16 intentos → 15×401 y el 16.º 429 | 4/4 |
-| Recuperación | P01–P07 | 202 con correo existente e inexistente; contraseña de 11 → 422; confirmar → 200; la anterior deja de servir; la nueva sirve; reusar el código → 422 | 7/7 |
+| Grupo        | Casos   | Qué se prueba                                                                                                                                                                   | Resultado |
+| ------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Registro     | R01–R14 | válido; nombre 1/2/80/81 y sólo espacios; contraseña 11/12/128/129; correo sin @, 254 y 255; repetido                                                                           | 14/14     |
+| Verificación | V01–V07 | sin verificar → 403 `EMAIL_NOT_VERIFIED`; código de 5 dígitos → 422; reenvío < 60 s → 429; 5 fallos y después el correcto → bloqueado; correcto → 200; ya puede crear proyectos | 7/7       |
+| Sesión       | L01–L04 | correcta → 200; contraseña mala → 401; correo inexistente → mismo 401 y mensaje; 16 intentos → 15×401 y el 16.º 429                                                             | 4/4       |
+| Recuperación | P01–P07 | 202 con correo existente e inexistente; contraseña de 11 → 422; confirmar → 200; la anterior deja de servir; la nueva sirve; reusar el código → 422                             | 7/7       |
 
 El detalle (esperado, obtenido y código de error de cada caso) está en `resultados.csv` y la salida
 completa en `evidencias/ejecucion.txt`. Los códigos de verificación se leen del buzón en disco

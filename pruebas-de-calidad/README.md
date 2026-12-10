@@ -19,14 +19,14 @@ pruebas-de-calidad/
 
 Cada carpeta de prueba contiene:
 
-| Archivo            | Contenido                                                                          |
-| ------------------ | ---------------------------------------------------------------------------------- |
-| `README.md`        | objetivo, técnica, criterios de aceptación, casos, procedimiento, resultados, hallazgos y conclusión |
-| `ejecutar.ps1`     | el único comando necesario para repetir la prueba                                  |
-| `prueba.py`, `test_*.py`… | el código de la prueba                                                      |
-| `resultados.csv`   | un renglón por caso o por cifra comparada, con lo esperado, lo obtenido y PASA/FALLA |
-| `metricas.json`    | el resumen numérico y el veredicto                                                 |
-| `evidencias/`      | salidas completas de las herramientas, entradas generadas, respuestas de la API y `entorno.json` (fecha, commit, rama, si había cambios locales, equipo y versiones) |
+| Archivo                   | Contenido                                                                                                                                                            |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `README.md`               | objetivo, técnica, criterios de aceptación, casos, procedimiento, resultados, hallazgos y conclusión                                                                 |
+| `ejecutar.ps1`            | el único comando necesario para repetir la prueba                                                                                                                    |
+| `prueba.py`, `test_*.py`… | el código de la prueba                                                                                                                                               |
+| `resultados.csv`          | un renglón por caso o por cifra comparada, con lo esperado, lo obtenido y PASA/FALLA                                                                                 |
+| `metricas.json`           | el resumen numérico y el veredicto                                                                                                                                   |
+| `evidencias/`             | salidas completas de las herramientas, entradas generadas, respuestas de la API y `entorno.json` (fecha, commit, rama, si había cambios locales, equipo y versiones) |
 
 **Veredictos**: **PASA** (se cumplen todos los criterios), **OBSERVADO** (la prueba se ejecutó bien
 pero encontró algo que mejorar o un criterio no alcanzado) y **FALLA** (un comportamiento contradice la
@@ -36,36 +36,36 @@ especificación).
 
 ### Caja negra
 
-| ID    | Prueba                                         | Técnica                                    | Resultado |
-| ----- | ---------------------------------------------- | ------------------------------------------ | --------- |
-| CN-01 | Límites de carga                               | Partición de equivalencia y valores límite | PASA (15/15) |
-| CN-02 | Acceso y cuentas                               | Valores límite y transición de estados     | PASA (32/32) |
-| CN-03 | Tabla de decisión de relaciones                | Tabla de decisión                          | PASA (9/9) |
-| CN-04 | E2E en navegador (Playwright)                  | Pruebas de extremo a extremo               | PASA (23/23) |
-| CN-05 | Contrato OpenAPI                               | Pruebas de contrato                        | OBSERVADO (79/80; 74/74 operaciones) |
-| CN-06 | Rendimiento                                    | Carga, concurrencia y escalabilidad        | PASA (5/5) |
-| CN-07 | Seguridad                                      | Pruebas basadas en riesgos (OWASP)         | OBSERVADO (30/31, 0 fallan) |
-| CN-08 | CSV regionales y codificaciones                | Partición de equivalencia                  | PASA (12/12) |
-| CN-09 | Excel: selección de hoja                       | Partición y tabla de decisión              | PASA (10/10) |
-| CN-10 | Métricas del Dataset contra oráculo            | Oráculo independiente                      | PASA (52/52) |
-| CN-11 | Integridad de descargas                        | Huellas SHA-256 e ida y vuelta             | PASA (13/13) |
-| CN-12 | Estadística contra SciPy                       | Oráculo de referencia                      | PASA (133/133) |
+| ID    | Prueba                              | Técnica                                    | Resultado                            |
+| ----- | ----------------------------------- | ------------------------------------------ | ------------------------------------ |
+| CN-01 | Límites de carga                    | Partición de equivalencia y valores límite | PASA (15/15)                         |
+| CN-02 | Acceso y cuentas                    | Valores límite y transición de estados     | PASA (32/32)                         |
+| CN-03 | Tabla de decisión de relaciones     | Tabla de decisión                          | PASA (9/9)                           |
+| CN-04 | E2E en navegador (Playwright)       | Pruebas de extremo a extremo               | PASA (23/23)                         |
+| CN-05 | Contrato OpenAPI                    | Pruebas de contrato                        | OBSERVADO (79/80; 74/74 operaciones) |
+| CN-06 | Rendimiento                         | Carga, concurrencia y escalabilidad        | PASA (5/5)                           |
+| CN-07 | Seguridad                           | Pruebas basadas en riesgos (OWASP)         | OBSERVADO (30/31, 0 fallan)          |
+| CN-08 | CSV regionales y codificaciones     | Partición de equivalencia                  | PASA (12/12)                         |
+| CN-09 | Excel: selección de hoja            | Partición y tabla de decisión              | PASA (10/10)                         |
+| CN-10 | Métricas del Dataset contra oráculo | Oráculo independiente                      | PASA (52/52)                         |
+| CN-11 | Integridad de descargas             | Huellas SHA-256 e ida y vuelta             | PASA (13/13)                         |
+| CN-12 | Estadística contra SciPy            | Oráculo de referencia                      | PASA (133/133)                       |
 
 ### Caja blanca
 
-| ID    | Prueba                                         | Técnica                                    | Resultado |
-| ----- | ---------------------------------------------- | ------------------------------------------ | --------- |
-| CB-01 | Cobertura del backend                          | Cobertura de sentencias y ramas            | PASA (92,73 % / 81,10 %) |
-| CB-02 | Caminos básicos                                | McCabe, V(G) y caminos independientes      | PASA (21/21, 100 %) |
-| CB-03 | MC/DC de destinos de bases                     | Cobertura de condición/decisión modificada | PASA (28/28) |
-| CB-04 | Bucles y flujo de datos                        | Pruebas de bucles y def-uso                | PASA (18/18) |
-| CB-05 | Análisis estático                              | ruff, mypy, eslint, tsc y complejidad      | PASA (0 incidencias) |
-| CB-06 | Reglas de arquitectura                         | Análisis de dependencias (AST)             | PASA (17/17, 0 ciclos) |
-| CB-07 | Pruebas de mutación                            | Mutación (operadores AST propios)          | PASA (100 % efectivo) |
-| CB-08 | Pruebas basadas en propiedades                 | Hypothesis (3 600 ejemplos)                | PASA (12/12) |
-| CB-09 | Cobertura de códigos de error                  | Cobertura de condiciones de error          | OBSERVADO (46,9 % / 56,6 %) |
-| CB-10 | Migraciones de base de datos                   | Ida y vuelta e inmutabilidad               | PASA |
-| CB-11 | Seguridad estática y dependencias              | bandit, pip-audit, npm audit               | OBSERVADO |
+| ID    | Prueba                            | Técnica                                    | Resultado                   |
+| ----- | --------------------------------- | ------------------------------------------ | --------------------------- |
+| CB-01 | Cobertura del backend             | Cobertura de sentencias y ramas            | PASA (92,73 % / 81,10 %)    |
+| CB-02 | Caminos básicos                   | McCabe, V(G) y caminos independientes      | PASA (21/21, 100 %)         |
+| CB-03 | MC/DC de destinos de bases        | Cobertura de condición/decisión modificada | PASA (28/28)                |
+| CB-04 | Bucles y flujo de datos           | Pruebas de bucles y def-uso                | PASA (18/18)                |
+| CB-05 | Análisis estático                 | ruff, mypy, eslint, tsc y complejidad      | PASA (0 incidencias)        |
+| CB-06 | Reglas de arquitectura            | Análisis de dependencias (AST)             | PASA (17/17, 0 ciclos)      |
+| CB-07 | Pruebas de mutación               | Mutación (operadores AST propios)          | PASA (100 % efectivo)       |
+| CB-08 | Pruebas basadas en propiedades    | Hypothesis (3 600 ejemplos)                | PASA (12/12)                |
+| CB-09 | Cobertura de códigos de error     | Cobertura de condiciones de error          | OBSERVADO (46,9 % / 56,6 %) |
+| CB-10 | Migraciones de base de datos      | Ida y vuelta e inmutabilidad               | PASA                        |
+| CB-11 | Seguridad estática y dependencias | bandit, pip-audit, npm audit               | OBSERVADO                   |
 
 ## Preparación (una sola vez)
 

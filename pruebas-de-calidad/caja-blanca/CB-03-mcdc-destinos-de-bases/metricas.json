@@ -7,6 +7,8 @@
   "casos_que_pasan": 28,
   "sentencias_cubiertas": "38/38",
   "ramas_cubiertas": "22/22",
-  "hallazgos": ["Rama defensiva de is_denied inalcanzable desde decide (no es defecto)"],
+  "hallazgos": [
+    "Rama defensiva de is_denied inalcanzable desde decide (no es defecto)"
+  ],
   "veredicto": "PASA"
 }

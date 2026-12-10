@@ -32,6 +32,7 @@ from dataflow.modules.exploration.plan import (
     evaluate,
     lower,
     node,
+    relabel,
     rule_children,
     unanswerable,
 )
@@ -238,7 +239,7 @@ class Investigator:
             "criteria": [*parent.criteria, Criterion(name="control", assessment=check.text)]
         }
         if check.verdict == "explained" and parent.classification in {"relevant", "secondary"}:
-            update["classification"] = lower(parent.classification)
+            update |= relabel(parent, lower(parent.classification))
         state[item.parent] = parent.model_copy(update=update)
 
     def assess(
@@ -294,7 +295,7 @@ class Investigator:
                 )
                 update |= {
                     "classification": classification,
-                    "interpretation": None if overruled else verdict.reason,
+                    "interpretation": None if overruled or not verdict.reason else verdict.reason,
                 }
                 children[item.id] = verdict.children
             update["criteria"] = criteria

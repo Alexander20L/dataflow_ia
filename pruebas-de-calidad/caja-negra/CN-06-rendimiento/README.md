@@ -1,13 +1,13 @@
 # CN-06 — Rendimiento: latencia, concurrencia y escalabilidad
 
-| Campo              | Valor                                                                              |
-| ------------------ | ---------------------------------------------------------------------------------- |
-| Tipo               | Caja negra                                                                         |
-| Técnica            | Pruebas de carga (latencia p50/p95 con 1 y 10 clientes) y de escalabilidad         |
-| Objeto de prueba   | API HTTP de lectura, carga de archivos y recorrido automático completo             |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                         |
-| Versión probada    | commit `d903270`                                                                   |
-| Resultado          | **PASA** (5/5 requisitos)                                                          |
+| Campo              | Valor                                                                      |
+| ------------------ | -------------------------------------------------------------------------- |
+| Tipo               | Caja negra                                                                 |
+| Técnica            | Pruebas de carga (latencia p50/p95 con 1 y 10 clientes) y de escalabilidad |
+| Objeto de prueba   | API HTTP de lectura, carga de archivos y recorrido automático completo     |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                 |
+| Versión probada    | commit `d903270`                                                           |
+| Resultado          | **PASA** (5/5 requisitos)                                                  |
 
 ## Objetivo
 
@@ -20,13 +20,13 @@ filas hasta el máximo documentado (1 000 000).
 El proyecto no documenta requisitos de rendimiento, así que fijé umbrales razonables para una
 aplicación web interactiva y los justifico:
 
-| Req. | Criterio                                                          | Justificación                                              |
-| ---- | ----------------------------------------------------------------- | ---------------------------------------------------------- |
-| R1   | lecturas con 1 cliente: peor p95 ≤ 1 000 ms                       | límite habitual de respuesta «inmediata» para una persona  |
-| R2   | lecturas con 10 clientes simultáneos: peor p95 ≤ 2 000 ms, 0 errores | el doble de margen bajo concurrencia, sin fallos        |
-| R3   | aceptar (202) un CSV grande en ≤ 10 s                             | la carga se procesa en segundo plano; aceptar debe ser rápido |
-| R4   | leer 1 000 000 de filas dentro de `DATAFLOW_PROCESSING_TIMEOUT_SECONDS` (300 s) | el máximo documentado debe caber en el plazo |
-| R5   | el tiempo por fila de 100 000 a 1 000 000 filas crece ≤ ×2        | escalabilidad aproximadamente lineal                       |
+| Req. | Criterio                                                                        | Justificación                                                 |
+| ---- | ------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| R1   | lecturas con 1 cliente: peor p95 ≤ 1 000 ms                                     | límite habitual de respuesta «inmediata» para una persona     |
+| R2   | lecturas con 10 clientes simultáneos: peor p95 ≤ 2 000 ms, 0 errores            | el doble de margen bajo concurrencia, sin fallos              |
+| R3   | aceptar (202) un CSV grande en ≤ 10 s                                           | la carga se procesa en segundo plano; aceptar debe ser rápido |
+| R4   | leer 1 000 000 de filas dentro de `DATAFLOW_PROCESSING_TIMEOUT_SECONDS` (300 s) | el máximo documentado debe caber en el plazo                  |
+| R5   | el tiempo por fila de 100 000 a 1 000 000 filas crece ≤ ×2                      | escalabilidad aproximadamente lineal                          |
 
 ## Procedimiento (replicar)
 
@@ -48,13 +48,13 @@ Los datos se generan con semilla fija dentro de la prueba; el servidor corre en 
 
 ## Resultados
 
-| Req. | Obtenido                                         | Resultado |
-| ---- | ------------------------------------------------ | --------- |
-| R1   | peor p95 93,2 ms (`/comprehension`)              | PASA      |
+| Req. | Obtenido                                                      | Resultado |
+| ---- | ------------------------------------------------------------- | --------- |
+| R1   | peor p95 93,2 ms (`/comprehension`)                           | PASA      |
 | R2   | peor p95 333,1 ms (`/dashboard`), 0 errores en 360 peticiones | PASA      |
-| R3   | 202 en 1,24 s (CSV de 44,3 MiB)                  | PASA      |
-| R4   | 1 000 000 de filas (34,2 MiB) leídas en 106,4 s  | PASA      |
-| R5   | ×0,78 (136,5 → 106,4 µs por fila)                | PASA      |
+| R3   | 202 en 1,24 s (CSV de 44,3 MiB)                               | PASA      |
+| R4   | 1 000 000 de filas (34,2 MiB) leídas en 106,4 s               | PASA      |
+| R5   | ×0,78 (136,5 → 106,4 µs por fila)                             | PASA      |
 
 Lectura por tamaño:
 

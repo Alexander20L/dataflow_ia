@@ -24,6 +24,7 @@ import {
 import { errorMessage } from "@/lib/api";
 import { capDecimalsInText } from "@/lib/numbers";
 import { exactNumber } from "@/features/ingestion/automatic-analysis";
+import { FilteredRecords } from "./filtered-records";
 import {
   useDashboardFilter,
   useDashboardView,
@@ -140,10 +141,12 @@ function KpiCard({
   indicator,
   title,
   onOpenRecords,
+  filtered = false,
 }: {
   indicator: Indicator;
   title: string;
   onOpenRecords?: () => void;
+  filtered?: boolean;
 }) {
   const compared = indicator.comparison;
   const change = compared?.change ? Number(compared.change) : null;
@@ -155,6 +158,13 @@ function KpiCard({
     >
       <span>{title}</span>
       <strong>{number(indicator.value, indicator.unit)}</strong>
+      {indicator.value == null && (
+        <small className="muted">
+          {filtered
+            ? "No se puede calcular con estos filtros."
+            : "No se puede calcular con estos datos."}
+        </small>
+      )}
       {indicator.highlight && (
         <em className="dashboard-highlight">{indicator.highlight}</em>
       )}
@@ -489,6 +499,7 @@ function FilterBar({
               <label key={value}>
                 <input
                   type="checkbox"
+                  aria-label={`${dimension.column}: ${value}`}
                   checked={(chosen[dimension.column] ?? []).includes(value)}
                   onChange={() => toggle(dimension.column, value)}
                 />
@@ -748,6 +759,9 @@ function Board({
   );
   const [editing, setEditing] = useState(false);
   const [applied, setApplied] = useState<FilterResult | null>(null);
+  // Fase 39: los filtros aplicados, para el origen de una cifra filtrada.
+  const [request, setRequest] = useState<FilterRequest | null>(null);
+  const [tracing, setTracing] = useState(false);
   const filter = useDashboardFilter(versionId);
   const save = useSaveCustomization(versionId);
   const items = useMemo(
@@ -927,17 +941,31 @@ function Board({
         />
       ) : (
         <>
+          {tracing && request && applied && (
+            <FilteredRecords
+              versionId={versionId}
+              request={request}
+              filters={applied.filters}
+              onClose={() => setTracing(false)}
+            />
+          )}
           {v2 && (
             <FilterBar
               dashboard={dashboard}
               applied={applied}
               pending={filter.isPending}
-              onApply={(request) =>
-                filter.mutate(request, { onSuccess: setApplied })
+              onApply={(next) =>
+                filter.mutate(next, {
+                  onSuccess: (result) => {
+                    setApplied(result);
+                    setRequest(next);
+                  },
+                })
               }
               onClear={() => {
                 filter.reset();
                 setApplied(null);
+                setRequest(null);
               }}
             />
           )}
@@ -1001,7 +1029,12 @@ function Board({
                         key={key}
                         indicator={shown}
                         title={widget.title}
-                        onOpenRecords={onOpenRecords}
+                        filtered={!!applied}
+                        onOpenRecords={
+                          applied && request
+                            ? () => setTracing(true)
+                            : onOpenRecords
+                        }
                       />
                     );
                   })}

@@ -5,7 +5,7 @@ from uuid import UUID
 from fastapi import APIRouter, Query
 from pydantic import BaseModel, ConfigDict, Field
 
-from dataflow.bootstrap.dependencies import CurrentIdentity, Projects
+from dataflow.bootstrap.dependencies import CurrentIdentity, Projects, ProjectsData
 from dataflow.modules.projects.domain import ProjectStatus
 
 router = APIRouter(prefix="/api/v1/projects", tags=["Projects"])
@@ -30,16 +30,29 @@ class ArchiveProjectRequest(BaseModel):
     expected_revision: int = Field(ge=1)
 
 
+class LatestVersionResponse(BaseModel):
+    """Fase 39: la última versión del proyecto, para su lista."""
+
+    model_config = ConfigDict(from_attributes=True)
+    file_name: str
+    state: str
+    row_count: int | None
+    column_count: int | None
+    versions: int
+
+
 class ProjectResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID
     name: str
     description: str
+    # El nombre que se dio al crear el proyecto; el archivo real está en `latest_version`.
     file_name: str | None
     status: ProjectStatus
     revision: int
     created_at: datetime
     updated_at: datetime
+    latest_version: LatestVersionResponse | None = None
 
 
 class ProjectPageResponse(BaseModel):
@@ -49,10 +62,16 @@ class ProjectPageResponse(BaseModel):
     offset: int
 
 
+def latest(data: ProjectsData, owner: UUID, project: UUID) -> LatestVersionResponse | None:
+    found = data.latest(owner, project)
+    return LatestVersionResponse.model_validate(found) if found else None
+
+
 @router.get("", response_model=ProjectPageResponse, operation_id="listProjects")
 def list_projects(
     identity: CurrentIdentity,
     service: Projects,
+    data: ProjectsData,
     q: Annotated[str, Query(max_length=80)] = "",
     status: ProjectStatus | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
@@ -60,7 +79,12 @@ def list_projects(
 ) -> ProjectPageResponse:
     page = service.list(identity.user.id, q.strip(), status, limit, offset)
     return ProjectPageResponse(
-        items=[ProjectResponse.model_validate(p) for p in page.items],
+        items=[
+            ProjectResponse.model_validate(p).model_copy(
+                update={"latest_version": latest(data, identity.user.id, p.id)}
+            )
+            for p in page.items
+        ],
         total=page.total,
         limit=page.limit,
         offset=page.offset,
@@ -82,8 +106,12 @@ def create_project(
 
 
 @router.get("/{project_id}", response_model=ProjectResponse, operation_id="getProject")
-def get_project(project_id: UUID, identity: CurrentIdentity, service: Projects) -> ProjectResponse:
-    return ProjectResponse.model_validate(service.get(identity.user.id, project_id))
+def get_project(
+    project_id: UUID, identity: CurrentIdentity, service: Projects, data: ProjectsData
+) -> ProjectResponse:
+    return ProjectResponse.model_validate(service.get(identity.user.id, project_id)).model_copy(
+        update={"latest_version": latest(data, identity.user.id, project_id)}
+    )
 
 
 @router.patch("/{project_id}", response_model=ProjectResponse, operation_id="updateProject")

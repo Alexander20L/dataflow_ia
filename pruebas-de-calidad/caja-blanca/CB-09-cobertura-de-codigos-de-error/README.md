@@ -1,13 +1,13 @@
 # CB-09 — Cobertura de los códigos de error estables
 
-| Campo              | Valor                                                                                       |
-| ------------------ | ------------------------------------------------------------------------------------------- |
-| Tipo               | Caja blanca (inventario estático del código + cobertura dinámica de CB-01)                  |
-| Técnica            | Cobertura de condiciones de error (cada lugar del código que crea un error con código)       |
-| Objeto de prueba   | Todos los errores con código estable del backend (`ApplicationError` y sus fábricas)         |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                  |
-| Versión probada    | commit `d903270`                                                                            |
-| Resultado          | **OBSERVADO** (46,9 % verificados y 56,6 % ejercitados; umbral 80 %)                        |
+| Campo              | Valor                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| Tipo               | Caja blanca (inventario estático del código + cobertura dinámica de CB-01)             |
+| Técnica            | Cobertura de condiciones de error (cada lugar del código que crea un error con código) |
+| Objeto de prueba   | Todos los errores con código estable del backend (`ApplicationError` y sus fábricas)   |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                             |
+| Versión probada    | commit `d903270`                                                                       |
+| Resultado          | **OBSERVADO** (46,9 % verificados y 56,6 % ejercitados; umbral 80 %)                   |
 
 ## Objetivo
 
@@ -43,25 +43,25 @@ Criterio: al menos el 80 % de los códigos verificados y el 80 % ejercitados; si
 
 ## Resultados
 
-| Métrica                                         | Valor            |
-| ----------------------------------------------- | ---------------- |
-| Códigos distintos                               | 228              |
-| Lugares del código que crean errores            | 421              |
-| Verificados por una prueba                      | 107 (46,9 %)     |
-| Ejercitados por la batería                      | 129 (56,6 %)     |
-| Sin ninguna prueba (ni verificados ni ejercitados) | 84            |
-| Observados en las pruebas de caja negra         | 20               |
+| Métrica                                               | Valor                                                      |
+| ----------------------------------------------------- | ---------------------------------------------------------- |
+| Códigos distintos                                     | 228                                                        |
+| Lugares del código que crean errores                  | 421                                                        |
+| Verificados por una prueba                            | 107 (46,9 %)                                               |
+| Ejercitados por la batería                            | 129 (56,6 %)                                               |
+| Sin ninguna prueba (ni verificados ni ejercitados)    | 84                                                         |
+| Observados en las pruebas de caja negra               | 20                                                         |
 | Sin prueba del proyecto pero cubiertos por caja negra | 2 (`ACCOUNT_UNAVAILABLE` en CN-02, `CSV_HEADERS` en CN-01) |
 
 Códigos con alguna prueba, por módulo (`con_alguna_prueba_por_modulo`):
 
-| Módulo        | Con prueba | Módulo        | Con prueba |
-| ------------- | ---------- | ------------- | ---------- |
-| analytics     | 18/20      | identity      | 8/10       |
-| understanding | 11/12      | executions    | 6/8        |
-| cleaning      | 14/17      | projects      | 3/5        |
-| bootstrap     | 27/54      | datasets      | 2/7        |
-| ingestion     | 21/42      | integrations  | 23/41      |
+| Módulo        | Con prueba | Módulo       | Con prueba |
+| ------------- | ---------- | ------------ | ---------- |
+| analytics     | 18/20      | identity     | 8/10       |
+| understanding | 11/12      | executions   | 6/8        |
+| cleaning      | 14/17      | projects     | 3/5        |
+| bootstrap     | 27/54      | datasets     | 2/7        |
+| ingestion     | 21/42      | integrations | 23/41      |
 
 Los 84 códigos sin prueba se concentran en `bootstrap` (27: «aún no está listo» de cada pestaña,
 artefactos heredados, base de datos o entorno no disponibles), `ingestion` (21: tipos de contenido,

@@ -1,15 +1,15 @@
 # CB-07 — Pruebas de mutación
 
-| Campo              | Valor                                                                                     |
-| ------------------ | ----------------------------------------------------------------------------------------- |
-| Tipo               | Caja blanca (dinámica)                                                                    |
-| Técnica            | Pruebas de mutación: se introducen errores pequeños en el código y se mide si las pruebas los detectan |
-| Herramienta        | `mutar.py`, escrita para esta prueba (mutmut no funciona en Windows; no añade dependencias) |
+| Campo              | Valor                                                                                                    |
+| ------------------ | -------------------------------------------------------------------------------------------------------- |
+| Tipo               | Caja blanca (dinámica)                                                                                   |
+| Técnica            | Pruebas de mutación: se introducen errores pequeños en el código y se mide si las pruebas los detectan   |
+| Herramienta        | `mutar.py`, escrita para esta prueba (mutmut no funciona en Windows; no añade dependencias)              |
 | Objeto de prueba   | 8 funciones de `platform/destinations.py`, `platform/canonical.py` y `modules/exploration/statistics.py` |
-| Pruebas evaluadas  | las de CB-02 (`canonical`), CB-03 (destinos) y CB-04 (estadística)                        |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                |
-| Versión probada    | commit `d903270` (`develop`, igual en contenido a `main`)                                 |
-| Resultado          | **PASA** — 142 mutantes; 133 detectados; los 9 restantes son equivalentes (puntuación efectiva 100 %) |
+| Pruebas evaluadas  | las de CB-02 (`canonical`), CB-03 (destinos) y CB-04 (estadística)                                       |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                               |
+| Versión probada    | commit `d903270` (`develop`, igual en contenido a `main`)                                                |
+| Resultado          | **PASA** — 142 mutantes; 133 detectados; los 9 restantes son equivalentes (puntuación efectiva 100 %)    |
 
 ## Objetivo
 
@@ -42,22 +42,22 @@ Duración en el equipo de prueba: 371 s (142 ejecuciones de pytest).
 
 ## Resultados
 
-| Módulo | Mutantes | Muertos | Sobrevivientes | Equivalentes | Puntuación efectiva |
-| ------ | -------- | ------- | -------------- | ------------ | ------------------- |
-| `platform/canonical.py` | 18 | 18 | 0 | 0 | 100 % |
-| `platform/destinations.py` | 28 | 25 | 3 | 3 | 100 % |
-| `modules/exploration/statistics.py` | 96 | 90 | 6 | 6 | 100 % |
-| **Total** | **142** | **133** | **9** | **9** | **100 %** |
+| Módulo                              | Mutantes | Muertos | Sobrevivientes | Equivalentes | Puntuación efectiva |
+| ----------------------------------- | -------- | ------- | -------------- | ------------ | ------------------- |
+| `platform/canonical.py`             | 18       | 18      | 0              | 0            | 100 %               |
+| `platform/destinations.py`          | 28       | 25      | 3              | 3            | 100 %               |
+| `modules/exploration/statistics.py` | 96       | 90      | 6              | 6            | 100 %               |
+| **Total**                           | **142**  | **133** | **9**          | **9**        | **100 %**           |
 
 ### Primera ejecución: dos huecos reales
 
 La primera ejecución dejó **11** sobrevivientes. Dos no eran equivalentes y revelaron casos que faltaban
 en las pruebas de CB-03 y CB-04:
 
-| Mutante | Cambio | Qué habría pasado inadvertido | Caso añadido |
-| ------- | ------ | ----------------------------- | ------------ |
+| Mutante            | Cambio                                                  | Qué habría pasado inadvertido                                                                              | Caso añadido                                                   |
+| ------------------ | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | `destinations-017` | `is_denied`: `c.version == n.version and c in n` → `or` | Con cualquier red denegada configurada, **toda** dirección pública de la misma versión se habría rechazado | CB-03 E8: `8.8.8.8` con `10.9.0.0/16` denegada debe permitirse |
-| `statistics-015` | `chi_square`: `a + b > 0` → `a + b > 1` | Las filas con un único registro se habrían descartado del χ² | CB-04: `[(1,0),(0,1)]` → χ² = 2 |
+| `statistics-015`   | `chi_square`: `a + b > 0` → `a + b > 1`                 | Las filas con un único registro se habrían descartado del χ²                                               | CB-04: `[(1,0),(0,1)]` → χ² = 2                                |
 
 Con esos dos casos, la segunda ejecución (la registrada en `evidencias/`) los detecta.
 
@@ -76,12 +76,12 @@ añadieron.
 
 ## Evidencias
 
-| Archivo | Contenido |
-| ------- | --------- |
-| `mutar.py`, `inyectar_mutante.py` | Herramienta de mutación y plugin de inyección |
-| `evidencias/entorno.json` | Commit, versiones, equipo y fecha |
-| `evidencias/mutacion.txt` | Salida de la ejecución, mutante por mutante |
-| `evidencias/mutantes.csv` | Los 142 mutantes con línea, cambio, resultado y tiempo |
-| `evidencias/resumen-mutacion.json` | Puntuación por módulo |
-| `sobrevivientes-analizados.csv` | Clasificación y justificación de cada sobreviviente |
-| `metricas.json` | Resumen y veredicto |
+| Archivo                            | Contenido                                              |
+| ---------------------------------- | ------------------------------------------------------ |
+| `mutar.py`, `inyectar_mutante.py`  | Herramienta de mutación y plugin de inyección          |
+| `evidencias/entorno.json`          | Commit, versiones, equipo y fecha                      |
+| `evidencias/mutacion.txt`          | Salida de la ejecución, mutante por mutante            |
+| `evidencias/mutantes.csv`          | Los 142 mutantes con línea, cambio, resultado y tiempo |
+| `evidencias/resumen-mutacion.json` | Puntuación por módulo                                  |
+| `sobrevivientes-analizados.csv`    | Clasificación y justificación de cada sobreviviente    |
+| `metricas.json`                    | Resumen y veredicto                                    |
