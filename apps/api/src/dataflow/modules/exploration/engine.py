@@ -119,11 +119,17 @@ def quartile_bands(values: Sequence[object]) -> list[object]:
     if len(ordered) < 4:
         return [None] * len(values)
     q1, q2, q3 = (quartile(ordered, Decimal(q)) for q in ("0.25", "0.5", "0.75"))
+
+    def limit(value: Decimal) -> str:
+        # Fase 39.1: los límites con coma decimal, como el resto de la interfaz (el corte de
+        # cada cuartil no cambia; sólo el nombre del grupo).
+        return (text(value) or "").replace(".", ",")
+
     names = (
-        f"Q1 (hasta {text(q1)})",
-        f"Q2 ({text(q1)} a {text(q2)})",
-        f"Q3 ({text(q2)} a {text(q3)})",
-        f"Q4 (más de {text(q3)})",
+        f"Q1 (hasta {limit(q1)})",
+        f"Q2 ({limit(q1)} a {limit(q2)})",
+        f"Q3 ({limit(q2)} a {limit(q3)})",
+        f"Q4 (más de {limit(q3)})",
     )
     labels: list[object] = []
     for number in numbers:
@@ -134,6 +140,15 @@ def quartile_bands(values: Sequence[object]) -> list[object]:
                 names[0 if number <= q1 else 1 if number <= q2 else 2 if number <= q3 else 3]
             )
     return labels
+
+
+def numbered(content: bytes, column: str) -> bytes:
+    """Fase 39.1: la tabla con una columna más, `column`, con el número de fila del archivo
+    (desde 1), para que un subconjunto filtrado conserve el número original de cada fila."""
+    out = io.BytesIO()
+    table = pl.read_parquet(io.BytesIO(content)).with_row_index(column, offset=1)
+    table.with_columns(pl.col(column).cast(pl.Int64)).write_parquet(out)
+    return out.getvalue()
 
 
 def row_count(content: bytes) -> int:

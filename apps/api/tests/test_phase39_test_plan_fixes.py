@@ -22,6 +22,7 @@ from dataflow.modules.analytics.contracts import AutomaticInsight
 from dataflow.modules.datasets.objects import LocalObjects
 from dataflow.modules.delivery.report import SEASONAL_MIN_MONTHS, insight_class
 from dataflow.modules.exploration.contracts import InvestigationNode
+from dataflow.modules.exploration.engine import quartile_bands
 from dataflow.modules.exploration.plan import es, measure_words, percent, relabel
 from dataflow.platform.config import get_settings
 
@@ -31,6 +32,13 @@ from dataflow.platform.config import get_settings
 def test_numbers_in_texts_use_a_decimal_comma() -> None:
     assert es(Decimal("48.8")) == "48,8" and es("50.33") == "50,33" and es(12) == "12"
     assert percent(Decimal("0.478")) == "47,8"
+
+
+def test_quartile_labels_use_a_decimal_comma() -> None:
+    labels = quartile_bands(["1.5", "2.25", "3.75", "4.5", "10", None])
+    assert str(labels[0]).startswith("Q1 (hasta 2,25") and labels[-1] is None
+    assert str(labels[-2]).startswith("Q4 (más de 4,5")
+    assert not any("." in str(label) for label in labels)
 
 
 def test_questions_name_the_aggregation() -> None:
@@ -115,6 +123,13 @@ def test_a_filtered_figure_opens_its_own_records(
     assert body["total"] == filtered["rows"] < filtered["total_rows"]
     assert len(body["rows"]) == 5 and body["limit"] == 5
     assert all(row["values"][dimension["column"]] == value for row in body["rows"])
+    # Fase 39.1: cada registro conserva su número de fila del archivo, sin columnas internas.
+    original = list(csv.DictReader(io.StringIO(reference_csv().decode("utf-8-sig"))))
+    for row in body["rows"]:
+        assert original[row["row_number"] - 1][dimension["column"]] == value
+    numbers = [row["row_number"] for row in body["rows"]]
+    assert numbers == sorted(numbers) and numbers != list(range(1, 6))
+    assert not any(name.startswith("__") for name in body["columns"])
     assert len(body["column_ids"]) == len(body["columns"]) and all(body["column_ids"])
     # Sin filtros, la tabla entera; con un filtro inválido, 422 como en `filter`.
     everything = client.post(f"{base}/dashboard/records", json={}, headers=headers).json()
