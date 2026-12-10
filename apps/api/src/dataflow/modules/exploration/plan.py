@@ -97,8 +97,34 @@ def number(value: str | None) -> Decimal | None:
     return found if found.is_finite() else None
 
 
+def es(value: Decimal | int | str) -> str:
+    """Fase 39: una cifra de los textos con coma decimal, como el resto de la interfaz (los
+    cálculos no cambian)."""
+    return str(value).replace(".", ",")
+
+
 def percent(value: Decimal) -> str:
-    return format((value * 100).quantize(Decimal("0.1")), "f")
+    return es(format((value * 100).quantize(Decimal("0.1")), "f"))
+
+
+MEASURE_PHRASES = {"sum": "la suma de", "mean": "el promedio de", "median": "la mediana de"}
+
+
+def measure_words(measure: str | None, aggregation: str | None) -> str:
+    """«la suma de importe», «el promedio de importe» o «los registros»."""
+    if not measure or aggregation == "count":
+        return "los registros"
+    return f"{MEASURE_PHRASES.get(aggregation or 'sum', 'la suma de')} {measure}"
+
+
+def relabel(item: InvestigationNode, classification: Classification) -> dict[str, object]:
+    """Fase 39: la clase nueva de una investigación ya decidida y su decisión con la misma
+    etiqueta (antes podía decir «Hallazgo secundario» con la decisión «Hallazgo relevante: …»)."""
+    update: dict[str, object] = {"classification": classification}
+    old = CLASSES.get(item.classification) if item.classification else None
+    if old and item.decision_reason and item.decision_reason.startswith(old):
+        update["decision_reason"] = CLASSES[classification] + item.decision_reason[len(old) :]
+    return update
 
 
 def method_name(query: ExploreQuery) -> str:
@@ -506,8 +532,8 @@ def factor_magnitude(query: ExploreQuery, result: ExploreResult) -> tuple[Classi
     if query.target:
         points = high[1] - low[1]
         text = (
-            f"Va del {low[1]} % ({low[0]}) al {high[1]} % ({high[0]}): {points} puntos de "
-            "diferencia." + few(result)
+            f"Va del {es(low[1])} % ({low[0]}) al {es(high[1])} % ({high[0]}): "
+            f"{es(points)} puntos de diferencia." + few(result)
         )
         classification = "relevant" if points >= 10 else "secondary" if points >= 5 else "discarded"
     else:
@@ -574,7 +600,10 @@ def magnitude(query: ExploreQuery, result: ExploreResult) -> tuple[Classificatio
             values = main_values(result, 0)
             if not values:
                 return "inconclusive", "No hay registros con valor."
-            return "descriptive", f"{label}: {values[0][1]} % de {result.covered_rows} registros."
+            return (
+                "descriptive",
+                f"{label}: {es(values[0][1])} % de {result.covered_rows} registros.",
+            )
         values = main_values(result, 0, minimum=MIN_GROUP_ROWS)
         if len(values) < 2:
             return (
@@ -586,8 +615,8 @@ def magnitude(query: ExploreQuery, result: ExploreResult) -> tuple[Classificatio
         least = min(values, key=lambda item: item[1])
         points = most[1] - least[1]
         text = (
-            f"La {label.lower()} va del {least[1]} % ({least[0]}) al {most[1]} % ({most[0]}): "
-            f"{points} puntos de diferencia." + few(result)
+            f"La {label.lower()} va del {es(least[1])} % ({least[0]}) al {es(most[1])} % "
+            f"({most[0]}): {es(points)} puntos de diferencia." + few(result)
         )
         if points >= 10:
             return "relevant", text
@@ -641,7 +670,7 @@ def magnitude(query: ExploreQuery, result: ExploreResult) -> tuple[Classificatio
         if not values:
             return "inconclusive", "Ningún grupo tiene filas suficientes para la correlación."
         group, rho = max(values, key=lambda item: abs(item[1]))
-        text = f"La correlación más fuerte es la de {group} (Spearman {rho})."
+        text = f"La correlación más fuerte es la de {group} (Spearman {es(rho)})."
         if abs(rho) >= Decimal("0.5"):
             return "relevant", text
         if abs(rho) >= Decimal("0.3"):
@@ -676,7 +705,7 @@ def magnitude(query: ExploreQuery, result: ExploreResult) -> tuple[Classificatio
             values[0] if not query.dimensions else max(values, key=lambda item: abs(item[1]))
         )
         where = "" if not query.dimensions else f" (mayor en {group})"
-        text = f"La variación entre las dos ventanas es del {change} %{where}."
+        text = f"La variación entre las dos ventanas es del {es(change)} %{where}."
         if abs(change) >= 10:
             return "relevant", text
         if abs(change) >= 3:
@@ -693,7 +722,7 @@ def magnitude(query: ExploreQuery, result: ExploreResult) -> tuple[Classificatio
         atypical = sum((c or Decimal(0) for c, _ in counted), Decimal(0))
         rows = sum(r for _, r in counted)
         share = atypical / rows if rows else Decimal(0)
-        text = f"{atypical} de {rows} valores ({percent(share)} %) quedan fuera de la regla."
+        text = f"{es(atypical)} de {rows} valores ({percent(share)} %) quedan fuera de la regla."
         if share >= Decimal("0.05"):
             return "relevant", text
         if atypical > 0:
@@ -879,7 +908,8 @@ def rule_children(
                         limit=3,
                     ),
                     "rule",
-                    f"¿Qué {dimension} explica el cambio reciente?",
+                    f"¿Qué {dimension} explica el cambio reciente de "
+                    f"{measure_words(measure, aggregation)}?",
                     "La serie cambia: ver qué grupos lo explican.",
                     f"El cambio se concentra en algunos grupos de {dimension}.",
                     f"La variación de cada {dimension} entre las dos ventanas.",
@@ -1002,7 +1032,7 @@ def adjust(
             criteria.append(Criterion(name="significance", assessment=found))
         update: dict[str, object] = {"criteria": criteria}
         if q >= ALPHA and item.classification in {"relevant", "secondary"}:
-            update["classification"] = "inconclusive"
+            update |= relabel(item, "inconclusive")
         updated[item.id] = item.model_copy(update=update)
     # Una comprobación sólo cuenta como hallazgo mientras su factor lo sea.
     for item in list(updated.values()):

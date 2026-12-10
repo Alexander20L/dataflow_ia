@@ -4,16 +4,21 @@ import { api, requireData } from "@/lib/api";
 import type { Project } from "@/lib/project";
 
 export type ApiProject = components["schemas"]["ProjectResponse"];
+/** Fase 39: el archivo y los registros son los de la última versión (antes, el nombre que se
+ * dio al crear el proyecto y nunca los registros). */
 export function projectView(p: ApiProject): Project {
+  const latest = p.latest_version;
+  const more =
+    latest && latest.versions > 1 ? ` · ${latest.versions} versiones` : "";
   return {
     id: p.id,
     name: p.name,
     description: p.description,
-    file: p.file_name ?? "Sin dataset",
+    file: latest ? `${latest.file_name}${more}` : "Sin archivos",
     status: p.status,
     updated: p.updated_at,
-    rows: 0,
-    columns: 0,
+    rows: latest?.row_count ?? 0,
+    columns: latest?.column_count ?? 0,
   };
 }
 export function useProjects(

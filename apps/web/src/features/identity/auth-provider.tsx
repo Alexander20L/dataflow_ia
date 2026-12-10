@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import type { components } from "@dataflow/api-client";
 import { api, ApiError, requireData, setCsrfToken } from "@/lib/api";
 
@@ -22,6 +23,7 @@ export function useAuth() {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const client = useQueryClient();
+  const router = useRouter();
   const query = useQuery({
     queryKey: ["session"],
     retry: false,
@@ -96,6 +98,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           });
           client.getMutationCache().clear();
           client.setQueryData(["session"], null);
+          // Fase 39: al cerrar sesión, la dirección pasa a /login (antes se quedaba, por
+          // ejemplo, en /settings mostrando la pantalla de acceso).
+          router.replace("/login");
         },
       }}
     >

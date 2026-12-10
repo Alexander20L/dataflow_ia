@@ -1,13 +1,13 @@
 # CB-05 — Análisis estático del código
 
-| Campo                | Valor                                                                                        |
-| -------------------- | -------------------------------------------------------------------------------------------- |
-| Tipo                 | Caja blanca (estática: se examina el código sin ejecutarlo)                                  |
-| Técnica              | Análisis estático con herramientas y medición de la complejidad ciclomática de McCabe        |
-| Objeto de prueba     | Backend (`apps/api`: código, pruebas, migraciones, scripts) y frontend (`apps/web`)          |
-| Fecha de ejecución   | 2026-12-07 (ver `evidencias/entorno.json`)                                                   |
-| Versión probada      | commit `d903270` (rama `develop`, igual en contenido a `main`)                               |
-| Resultado            | **PASA**                                                                                     |
+| Campo              | Valor                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| Tipo               | Caja blanca (estática: se examina el código sin ejecutarlo)                           |
+| Técnica            | Análisis estático con herramientas y medición de la complejidad ciclomática de McCabe |
+| Objeto de prueba   | Backend (`apps/api`: código, pruebas, migraciones, scripts) y frontend (`apps/web`)   |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                            |
+| Versión probada    | commit `d903270` (rama `develop`, igual en contenido a `main`)                        |
+| Resultado          | **PASA**                                                                              |
 
 ## Objetivo
 
@@ -17,14 +17,14 @@ identificar las que tienen más caminos que probar.
 
 ## Herramientas
 
-| Herramienta       | Versión | Qué revisa                                                         |
-| ----------------- | ------- | ------------------------------------------------------------------ |
-| ruff check        | 0.17.1  | Errores, malas prácticas, imports y reglas del proyecto (Python)   |
-| ruff format       | 0.17.1  | Formato del código Python                                          |
-| mypy (`strict`)   | 1.20.2  | Tipos estáticos del backend                                        |
-| eslint            | 9.39.5  | Reglas del frontend (Next.js/React)                                |
-| tsc (`--noEmit`)  | 5.9.3   | Tipos estáticos del frontend (TypeScript estricto)                 |
-| ruff C901 (McCabe) | 0.17.1 | Complejidad ciclomática V(G) = decisiones + 1 de cada función      |
+| Herramienta        | Versión | Qué revisa                                                       |
+| ------------------ | ------- | ---------------------------------------------------------------- |
+| ruff check         | 0.17.1  | Errores, malas prácticas, imports y reglas del proyecto (Python) |
+| ruff format        | 0.17.1  | Formato del código Python                                        |
+| mypy (`strict`)    | 1.20.2  | Tipos estáticos del backend                                      |
+| eslint             | 9.39.5  | Reglas del frontend (Next.js/React)                              |
+| tsc (`--noEmit`)   | 5.9.3   | Tipos estáticos del frontend (TypeScript estricto)               |
+| ruff C901 (McCabe) | 0.17.1  | Complejidad ciclomática V(G) = decisiones + 1 de cada función    |
 
 ## Criterios de aceptación
 
@@ -45,25 +45,25 @@ final), el listado de complejidad en `complejidad.csv` y el resumen en `metricas
 
 ## Resultados
 
-| Verificación       | Resultado                                  | Criterio |
-| ------------------ | ------------------------------------------ | -------- |
-| ruff check         | 0 incidencias (exit 0)                     | Cumple   |
-| ruff format        | 343 archivos ya formateados (exit 0)       | Cumple   |
-| mypy strict        | 0 errores en 206 archivos (exit 0)         | Cumple   |
-| eslint             | 0 incidencias (exit 0)                     | Cumple   |
-| tsc                | 0 errores (exit 0)                         | Cumple   |
+| Verificación | Resultado                            | Criterio |
+| ------------ | ------------------------------------ | -------- |
+| ruff check   | 0 incidencias (exit 0)               | Cumple   |
+| ruff format  | 343 archivos ya formateados (exit 0) | Cumple   |
+| mypy strict  | 0 errores en 206 archivos (exit 0)   | Cumple   |
+| eslint       | 0 incidencias (exit 0)               | Cumple   |
+| tsc          | 0 errores (exit 0)                   | Cumple   |
 
 **Complejidad ciclomática** (854 funciones del backend con al menos una decisión; las de V(G) = 1 no se
 listan):
 
-| Métrica                         | Valor                                               |
-| ------------------------------- | --------------------------------------------------- |
-| Media / mediana                 | 4,59 / 3                                            |
-| Máxima                          | 39 — `magnitude` (`modules/exploration/plan.py`)    |
-| Riesgo bajo (1–10)              | 798 funciones (93,4 %)                              |
-| Riesgo moderado (11–20)         | 43 funciones                                        |
-| Riesgo alto (21–50)             | 13 funciones                                        |
-| Riesgo muy alto (> 50)          | 0 funciones                                         |
+| Métrica                 | Valor                                            |
+| ----------------------- | ------------------------------------------------ |
+| Media / mediana         | 4,59 / 3                                         |
+| Máxima                  | 39 — `magnitude` (`modules/exploration/plan.py`) |
+| Riesgo bajo (1–10)      | 798 funciones (93,4 %)                           |
+| Riesgo moderado (11–20) | 43 funciones                                     |
+| Riesgo alto (21–50)     | 13 funciones                                     |
+| Riesgo muy alto (> 50)  | 0 funciones                                      |
 
 Las 13 funciones de riesgo alto (detalle en `complejidad.csv`) incluyen `relate` y `candidates`
 (`ingestion/relations.py`, 24 y 23), que se prueban por caminos básicos en CB-02.
@@ -82,14 +82,14 @@ funciones y ninguna alcanza riesgo muy alto.
 
 ## Evidencias
 
-| Archivo                          | Contenido                                       |
-| -------------------------------- | ----------------------------------------------- |
-| `evidencias/entorno.json`        | Commit, versiones, equipo y fecha               |
-| `evidencias/ruff-check.txt`      | Salida completa de ruff check                   |
-| `evidencias/ruff-format.txt`     | Salida completa de ruff format --check          |
-| `evidencias/mypy.txt`            | Salida completa de mypy strict                  |
-| `evidencias/eslint.txt`          | Salida completa de eslint                       |
-| `evidencias/tsc.txt`             | Salida completa de tsc                          |
-| `evidencias/complejidad-ruff.txt`| Salida cruda de ruff C901                       |
-| `complejidad.csv`                | Complejidad de cada función con su riesgo       |
-| `metricas.json`                  | Resumen de métricas y veredicto                 |
+| Archivo                           | Contenido                                 |
+| --------------------------------- | ----------------------------------------- |
+| `evidencias/entorno.json`         | Commit, versiones, equipo y fecha         |
+| `evidencias/ruff-check.txt`       | Salida completa de ruff check             |
+| `evidencias/ruff-format.txt`      | Salida completa de ruff format --check    |
+| `evidencias/mypy.txt`             | Salida completa de mypy strict            |
+| `evidencias/eslint.txt`           | Salida completa de eslint                 |
+| `evidencias/tsc.txt`              | Salida completa de tsc                    |
+| `evidencias/complejidad-ruff.txt` | Salida cruda de ruff C901                 |
+| `complejidad.csv`                 | Complejidad de cada función con su riesgo |
+| `metricas.json`                   | Resumen de métricas y veredicto           |

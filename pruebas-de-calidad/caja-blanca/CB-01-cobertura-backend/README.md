@@ -1,13 +1,13 @@
 # CB-01 — Cobertura de sentencias y de ramas del backend
 
-| Campo              | Valor                                                                              |
-| ------------------ | ---------------------------------------------------------------------------------- |
-| Tipo               | Caja blanca (dinámica: se mide qué partes del código ejecutan las pruebas)         |
-| Técnica            | Cobertura de sentencias y de ramas (decisiones) con coverage.py                    |
-| Objeto de prueba   | Paquete `dataflow` del backend (`apps/api/src/dataflow`, 201 archivos)             |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                         |
-| Versión probada    | commit `d903270` (rama `develop`, igual en contenido a `main`)                     |
-| Resultado          | **PASA**                                                                           |
+| Campo              | Valor                                                                      |
+| ------------------ | -------------------------------------------------------------------------- |
+| Tipo               | Caja blanca (dinámica: se mide qué partes del código ejecutan las pruebas) |
+| Técnica            | Cobertura de sentencias y de ramas (decisiones) con coverage.py            |
+| Objeto de prueba   | Paquete `dataflow` del backend (`apps/api/src/dataflow`, 201 archivos)     |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                 |
+| Versión probada    | commit `d903270` (rama `develop`, igual en contenido a `main`)             |
+| Resultado          | **PASA**                                                                   |
 
 ## Objetivo
 
@@ -17,11 +17,11 @@ archivos y módulos menos probados.
 
 ## Herramientas
 
-| Herramienta | Versión | Uso                                                               |
-| ----------- | ------- | ----------------------------------------------------------------- |
-| pytest      | 9.x     | Batería de pruebas del proyecto (`apps/api/tests`, 834 pruebas)   |
-| coverage.py | 7.10.7  | Medición con `branch = True` (`.coveragerc` de esta carpeta)      |
-| PostgreSQL  | 17      | Base real de las pruebas (esquema temporal por ejecución)         |
+| Herramienta | Versión | Uso                                                             |
+| ----------- | ------- | --------------------------------------------------------------- |
+| pytest      | 9.x     | Batería de pruebas del proyecto (`apps/api/tests`, 834 pruebas) |
+| coverage.py | 7.10.7  | Medición con `branch = True` (`.coveragerc` de esta carpeta)    |
+| PostgreSQL  | 17      | Base real de las pruebas (esquema temporal por ejecución)       |
 
 ## Criterios de aceptación
 
@@ -46,37 +46,37 @@ coverage (`coverage-report.txt`, `coverage.json`, `coverage.xml`); `resumir.py` 
 
 ## Resultados
 
-| Métrica                        | Valor                                | Criterio |
-| ------------------------------ | ------------------------------------ | -------- |
-| Pruebas ejecutadas             | 834 (833 pasan, 1 omitida, 0 fallan) | Cumple   |
-| Sentencias cubiertas           | 19 236 de 20 743 → **92,73 %**       | ≥ 80 %   |
-| Ramas cubiertas                | 4 545 de 5 604 → **81,10 %**         | ≥ 70 %   |
-| Cobertura combinada            | 90,26 %                              | —        |
-| Archivos con menos del 60 %    | 5 de 201                             | —        |
+| Métrica                     | Valor                                | Criterio |
+| --------------------------- | ------------------------------------ | -------- |
+| Pruebas ejecutadas          | 834 (833 pasan, 1 omitida, 0 fallan) | Cumple   |
+| Sentencias cubiertas        | 19 236 de 20 743 → **92,73 %**       | ≥ 80 %   |
+| Ramas cubiertas             | 4 545 de 5 604 → **81,10 %**         | ≥ 70 %   |
+| Cobertura combinada         | 90,26 %                              | —        |
+| Archivos con menos del 60 % | 5 de 201                             | —        |
 
 La prueba omitida es `tests/ai/test_ai_live.py`, que sólo corre con una clave real de IA
 (`DATAFLOW_AI_LIVE_TESTS=1`).
 
 **Por módulo** (extracto de `cobertura-por-modulo.csv`):
 
-| Módulo        | Sentencias | Ramas   | Módulo        | Sentencias | Ramas   |
-| ------------- | ---------- | ------- | ------------- | ---------- | ------- |
-| quality       | 98,10 %    | 92,11 % | analytics     | 94,89 %    | 84,52 % |
-| identity      | 97,69 %    | 87,88 % | exploration   | 93,16 %    | 82,02 % |
-| inspection    | 97,03 %    | 87,50 % | copilot       | 91,32 %    | 63,04 % |
-| delivery      | 96,68 %    | 86,05 % | ingestion     | 87,39 %    | 74,19 % |
-| comprehension | 95,88 %    | 87,34 % | bootstrap     | 87,03 %    | 66,25 % |
-| platform      | 96,57 %    | 94,74 % | integrations  | 83,41 %    | 73,80 % |
+| Módulo        | Sentencias | Ramas   | Módulo       | Sentencias | Ramas   |
+| ------------- | ---------- | ------- | ------------ | ---------- | ------- |
+| quality       | 98,10 %    | 92,11 % | analytics    | 94,89 %    | 84,52 % |
+| identity      | 97,69 %    | 87,88 % | exploration  | 93,16 %    | 82,02 % |
+| inspection    | 97,03 %    | 87,50 % | copilot      | 91,32 %    | 63,04 % |
+| delivery      | 96,68 %    | 86,05 % | ingestion    | 87,39 %    | 74,19 % |
+| comprehension | 95,88 %    | 87,34 % | bootstrap    | 87,03 %    | 66,25 % |
+| platform      | 96,57 %    | 94,74 % | integrations | 83,41 %    | 73,80 % |
 
 **Archivos menos cubiertos:**
 
-| Archivo                                      | Cobertura | Motivo                                                       |
-| -------------------------------------------- | --------- | ------------------------------------------------------------ |
-| `modules/ingestion/processor.py`             | 34,35 %   | Corre en el subproceso aislado de ingesta (ver limitación)   |
-| `bootstrap/investigation_job.py`             | 34,50 %   | Seguimiento de la Fase 16, retirado de las cargas nuevas     |
-| `integrations/sources/postgresql_reader.py`  | 38,99 %   | Subproceso de ingesta y servidor PostgreSQL externo          |
-| `modules/copilot/investigation.py`           | 53,52 %   | Misma razón que `investigation_job.py`                       |
-| `integrations/ai/anthropic_provider.py`      | 55,22 %   | Sólo se ejercita con la clave real (prueba en vivo omitida)  |
+| Archivo                                     | Cobertura | Motivo                                                      |
+| ------------------------------------------- | --------- | ----------------------------------------------------------- |
+| `modules/ingestion/processor.py`            | 34,35 %   | Corre en el subproceso aislado de ingesta (ver limitación)  |
+| `bootstrap/investigation_job.py`            | 34,50 %   | Seguimiento de la Fase 16, retirado de las cargas nuevas    |
+| `integrations/sources/postgresql_reader.py` | 38,99 %   | Subproceso de ingesta y servidor PostgreSQL externo         |
+| `modules/copilot/investigation.py`          | 53,52 %   | Misma razón que `investigation_job.py`                      |
+| `integrations/ai/anthropic_provider.py`     | 55,22 %   | Sólo se ejercita con la clave real (prueba en vivo omitida) |
 
 ## Hallazgos
 

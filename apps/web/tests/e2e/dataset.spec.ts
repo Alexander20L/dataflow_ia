@@ -52,7 +52,7 @@ test("Dataset: inspección completa y corrección manual persistente", async ({
   await expect(table.getByText("nulo")).toHaveCount(1);
   await page.getByLabel("Buscar en los registros").fill("este");
   await page.getByRole("button", { name: "Buscar", exact: true }).click();
-  await expect(page.getByText("1 registros contienen «este».")).toBeVisible();
+  await expect(page.getByText("1 registro contiene «este».")).toBeVisible();
   await expect(table.getByRole("row")).toHaveCount(2);
 
   // Columnas: estadísticas que tienen sentido para cada variable.

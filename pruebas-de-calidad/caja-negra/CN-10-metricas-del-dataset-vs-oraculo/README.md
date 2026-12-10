@@ -1,13 +1,13 @@
 # CN-10 — Métricas de la pestaña Dataset contra un oráculo independiente
 
-| Campo              | Valor                                                                                   |
-| ------------------ | --------------------------------------------------------------------------------------- |
-| Tipo               | Caja negra                                                                              |
-| Técnica            | Prueba con oráculo: se recalculan las cifras con una implementación independiente       |
+| Campo              | Valor                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| Tipo               | Caja negra                                                                                  |
+| Técnica            | Prueba con oráculo: se recalculan las cifras con una implementación independiente           |
 | Objeto de prueba   | Inspección del conjunto de datos: `GET /versions/{id}/inspection` (`dataset-inspection-v4`) |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                              |
-| Versión probada    | commit `d903270`                                                                        |
-| Resultado          | **PASA** (52/52 cifras coinciden)                                                       |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                  |
+| Versión probada    | commit `d903270`                                                                            |
+| Resultado          | **PASA** (52/52 cifras coinciden)                                                           |
 
 ## Objetivo
 
@@ -40,15 +40,15 @@ oráculo, diferencia) en `resultados.csv`.
 
 ## Resultados
 
-| Grupo de cifras                         | Comparadas | Coinciden | Ejemplo (API = oráculo)                        |
-| --------------------------------------- | ---------- | --------- | ---------------------------------------------- |
-| Resumen (filas, celdas, vacías, completitud, repetidas) | 6 | 6 | 216 celdas vacías; 25 filas repetidas; 97,87 % |
-| Nulos y distintos por columna           | 10         | 10        | importe: 74 nulos, 1 763 distintos             |
-| Medida decimal `importe` (8 estadísticos, histograma y atípicos) | 11 | 11 | media 63,268047; desv. 40,088133; 12 intervalos; 68 atípicos |
-| Medida entera `unidades` (ídem)         | 11         | 11        | mediana 31; Q3 46; 0 atípicos                   |
-| Categoría `region` (recuentos, %, orden)| 11         | 11        | Norte 667 (32,94 %)                            |
-| Fecha (mínimo, máximo, días)            | 3          | 3         | 2025-01-01 a 2025-12-31, 364 días              |
-| **Total**                               | **52**     | **52**    |                                                |
+| Grupo de cifras                                                  | Comparadas | Coinciden | Ejemplo (API = oráculo)                                      |
+| ---------------------------------------------------------------- | ---------- | --------- | ------------------------------------------------------------ |
+| Resumen (filas, celdas, vacías, completitud, repetidas)          | 6          | 6         | 216 celdas vacías; 25 filas repetidas; 97,87 %               |
+| Nulos y distintos por columna                                    | 10         | 10        | importe: 74 nulos, 1 763 distintos                           |
+| Medida decimal `importe` (8 estadísticos, histograma y atípicos) | 11         | 11        | media 63,268047; desv. 40,088133; 12 intervalos; 68 atípicos |
+| Medida entera `unidades` (ídem)                                  | 11         | 11        | mediana 31; Q3 46; 0 atípicos                                |
+| Categoría `region` (recuentos, %, orden)                         | 11         | 11        | Norte 667 (32,94 %)                                          |
+| Fecha (mínimo, máximo, días)                                     | 3          | 3         | 2025-01-01 a 2025-12-31, 364 días                            |
+| **Total**                                                        | **52**     | **52**    |                                                              |
 
 ## Hallazgos
 

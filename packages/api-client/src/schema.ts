@@ -883,6 +883,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/versions/{version_id}/dashboard/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Dashboard Records
+         * @description Fase 39: los registros que cumplen los filtros del dashboard, paginados: el origen de una
+         *     cifra filtrada («Ver los registros»). No guarda nada.
+         */
+        post: operations["dashboardRecords"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/versions/{version_id}/diagnostic": {
         parameters: {
             query?: never;
@@ -2685,6 +2706,29 @@ export interface components {
             /** Widgets */
             widgets: ("kpi" | "bar" | "line" | "heatmap" | "pie" | "table" | "histogram" | "scatter")[];
         };
+        /**
+         * DashboardRecordsRequest
+         * @description Fase 39: los registros que cumplen los filtros del dashboard, paginados (el origen de una
+         *     cifra filtrada). Sin filtros, la tabla entera.
+         */
+        DashboardRecordsRequest: {
+            /** Categories */
+            categories?: components["schemas"]["CategoryFilter"][];
+            /**
+             * Limit
+             * @default 25
+             */
+            limit: number;
+            /**
+             * Offset
+             * @default 0
+             */
+            offset: number;
+            /** Period From */
+            period_from?: string | null;
+            /** Period To */
+            period_to?: string | null;
+        };
         /** DashboardScope */
         DashboardScope: {
             /** Analysis Sha256 */
@@ -4294,6 +4338,22 @@ export interface components {
             /** Unique */
             unique: boolean;
         };
+        /**
+         * LatestVersionResponse
+         * @description Fase 39: la última versión del proyecto, para su lista.
+         */
+        LatestVersionResponse: {
+            /** Column Count */
+            column_count: number | null;
+            /** File Name */
+            file_name: string;
+            /** Row Count */
+            row_count: number | null;
+            /** State */
+            state: string;
+            /** Versions */
+            versions: number;
+        };
         /** LimitedAnalysis */
         LimitedAnalysis: {
             /** Columns */
@@ -5148,6 +5208,7 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            latest_version?: components["schemas"]["LatestVersionResponse"] | null;
             /** Name */
             name: string;
             /** Revision */
@@ -5514,7 +5575,7 @@ export interface components {
              * @default automatic-report-v1
              * @enum {string}
              */
-            rules_version: "automatic-report-v1" | "automatic-report-v2";
+            rules_version: "automatic-report-v1" | "automatic-report-v2" | "automatic-report-v3";
             /**
              * Schema Version
              * @default 1
@@ -12306,6 +12367,133 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DashboardFilterResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    dashboardRecords: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DashboardRecordsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordsPage"];
                 };
             };
             /** @description Bad Request */

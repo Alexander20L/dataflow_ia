@@ -250,7 +250,7 @@ def test_upload_ends_with_a_downloadable_report(
     view = client.get(f"{base}/report").json()
     assert view["state"] == "ready" and view["file_name"] == "informe-ventas_mensuales-v1.pdf"
     assert view["evidence_count"] > 0 and view["number"] == 1
-    assert view["document"]["rules_version"] == "automatic-report-v2"
+    assert view["document"]["rules_version"] == "automatic-report-v3"
     pdf = client.get(f"{base}/report.pdf")
     assert pdf.status_code == 200 and pdf.headers["content-type"] == "application/pdf"
     assert pdf.content.startswith(b"%PDF")

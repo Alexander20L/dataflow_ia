@@ -1,13 +1,13 @@
 # CB-02 — Pruebas de caminos básicos
 
-| Campo              | Valor                                                                                     |
-| ------------------ | ----------------------------------------------------------------------------------------- |
-| Tipo               | Caja blanca (dinámica)                                                                    |
+| Campo              | Valor                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Tipo               | Caja blanca (dinámica)                                                                                             |
 | Técnica            | Prueba del camino básico (McCabe): grafo de flujo, complejidad ciclomática V(G) y un caso por camino independiente |
-| Objeto de prueba   | 4 funciones críticas del backend (ver tabla)                                              |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                |
-| Versión probada    | commit `d903270` (`develop`, igual en contenido a `main`)                                 |
-| Resultado          | **PASA** — 21/21 casos; 100 % de sentencias y de ramas en las 4 funciones                 |
+| Objeto de prueba   | 4 funciones críticas del backend (ver tabla)                                                                       |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                                         |
+| Versión probada    | commit `d903270` (`develop`, igual en contenido a `main`)                                                          |
+| Resultado          | **PASA** — 21/21 casos; 100 % de sentencias y de ramas en las 4 funciones                                          |
 
 ## Objetivo
 
@@ -15,12 +15,12 @@ Recorrer, al menos una vez, cada camino independiente de funciones de las que de
 del producto: la verificación de las cifras que escribe la IA, el hash canónico que identifica cada
 resultado y la detección de relaciones entre tablas.
 
-| Función | Archivo | Por qué es crítica | V(G) |
-| ------- | ------- | ------------------ | ---- |
-| `verify_explanation` | `modules/copilot/domain.py` | Sustituye las referencias `{{evidence:id}}` por cifras del motor y retira los números que escribe la IA | 6 |
-| `canonical` | `platform/canonical.py` | Serialización canónica de la que salen los hashes (`effect_sha256`) | 6 |
-| `affinity` | `modules/ingestion/relations.py` | Decide si una columna puede apuntar a la clave de otra tabla por su nombre | 4 |
-| `containment` | `modules/ingestion/relations.py` | Exige que todos los valores existan en la clave antes de unir tablas | 3 |
+| Función              | Archivo                          | Por qué es crítica                                                                                      | V(G) |
+| -------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------- | ---- |
+| `verify_explanation` | `modules/copilot/domain.py`      | Sustituye las referencias `{{evidence:id}}` por cifras del motor y retira los números que escribe la IA | 6    |
+| `canonical`          | `platform/canonical.py`          | Serialización canónica de la que salen los hashes (`effect_sha256`)                                     | 6    |
+| `affinity`           | `modules/ingestion/relations.py` | Decide si una columna puede apuntar a la clave de otra tabla por su nombre                              | 4    |
+| `containment`        | `modules/ingestion/relations.py` | Exige que todos los valores existan en la clave antes de unir tablas                                    | 3    |
 
 ## Método
 
@@ -59,14 +59,14 @@ flowchart TD
 
 E = 18, N = 14 → V(G) = 18 − 14 + 2 = **6**; P = 5 (D1–D5) → V(G) = 5 + 1 = **6**.
 
-| Camino | Recorrido | Caso | Entrada | Resultado esperado | Obtenido |
-| ------ | --------- | ---- | ------- | ------------------ | -------- |
-| C1 | 1-2-5-7-8-13-F | `C1_sin_referencias…` | `Las ventas suben 12 % en enero` | 1 número retirado; texto con `[cifra no verificada]` en su lugar | PASA |
-| C2 | 1-2-3-4-2-5-6-F (id inexistente) | `C2_referencia_inexistente…` | `Total {{evidence:zz}}` | `([], 0, ["{{evidence:zz}}"])`: se descarta | PASA |
-| C3 | 1-2-3-4-2-5-6-F (mal formada) | `C3_llaves_mal_formadas…` | `Total {{cifra: 5}}` | `([], 0, ["{{cifra: 5}}"])` | PASA |
-| C4 | 1-2-3-2-5-7-8-9-11-12-8-13-F | `C4_evidencia_valida…` | `Total: {{evidence:e1}}.` (e1 = 1234.5) | segmento `evidence` «1.234,5» con su id | PASA |
-| C5 | 1-2-3-2-5-7-8-9-10-12-8-13-F | `C5_etiqueta_valida…` | `En {{label:e2}}` | `En Norte, 2026-01` | PASA |
-| C6 | dos vueltas en D1 y en D4 | `C6_varias_referencias…` | `{{evidence:e1}} frente a 3 en {{label:e2}}` | cifra, número retirado y etiqueta | PASA |
+| Camino | Recorrido                        | Caso                         | Entrada                                      | Resultado esperado                                               | Obtenido |
+| ------ | -------------------------------- | ---------------------------- | -------------------------------------------- | ---------------------------------------------------------------- | -------- |
+| C1     | 1-2-5-7-8-13-F                   | `C1_sin_referencias…`        | `Las ventas suben 12 % en enero`             | 1 número retirado; texto con `[cifra no verificada]` en su lugar | PASA     |
+| C2     | 1-2-3-4-2-5-6-F (id inexistente) | `C2_referencia_inexistente…` | `Total {{evidence:zz}}`                      | `([], 0, ["{{evidence:zz}}"])`: se descarta                      | PASA     |
+| C3     | 1-2-3-4-2-5-6-F (mal formada)    | `C3_llaves_mal_formadas…`    | `Total {{cifra: 5}}`                         | `([], 0, ["{{cifra: 5}}"])`                                      | PASA     |
+| C4     | 1-2-3-2-5-7-8-9-11-12-8-13-F     | `C4_evidencia_valida…`       | `Total: {{evidence:e1}}.` (e1 = 1234.5)      | segmento `evidence` «1.234,5» con su id                          | PASA     |
+| C5     | 1-2-3-2-5-7-8-9-10-12-8-13-F     | `C5_etiqueta_valida…`        | `En {{label:e2}}`                            | `En Norte, 2026-01`                                              | PASA     |
+| C6     | dos vueltas en D1 y en D4        | `C6_varias_referencias…`     | `{{evidence:e1}} frente a 3 en {{label:e2}}` | cifra, número retirado y etiqueta                                | PASA     |
 
 C2 y C3 recorren las mismas aristas por las dos condiciones de D2 (`match is None` / id ausente).
 
@@ -94,15 +94,15 @@ flowchart TD
 
 E = 16, N = 12 → V(G) = **6**; P = 5 → V(G) = **6**.
 
-| Camino | Recorrido | Caso | Entrada | Resultado esperado | Obtenido |
-| ------ | --------- | ---- | ------- | ------------------ | -------- |
-| C1 | 1-2-4 | `C1_none` | `None` | `null` | PASA |
-| C2 | 1-2-3-4 | `C2_texto_utf8…`, `C2b_…no_codificable` | `"año"`; `"\ud800"` | `"año"` sin escapar; `UnicodeEncodeError` | PASA |
-| C3 | 1-2-4 (bool) | `C3_booleano` | `True` | `true` | PASA |
-| C4 | 1-5-6 | `C4_entero_seguro_y_limite` | 2⁵³−1; 2⁵³ | `9007199254740991`; `ValueError` (valor límite) | PASA |
-| C5 | 1-5-7-8 | `C5_lista_recursiva` | `[1, "a", None]` | `[1,"a",null]` | PASA |
-| C6 | 1-5-7-9-10 | `C6_diccionario…` | `{"b": 1, "a": [True]}` | `{"a":[true],"b":1}` (claves ordenadas) | PASA |
-| C7 | 1-5-7-9-11 | `C7_tipos_no_admitidos` | `1.5`, `{"Clave": 1}`, `{"a b": 1}` | `ValueError` | PASA |
+| Camino | Recorrido    | Caso                                    | Entrada                             | Resultado esperado                              | Obtenido |
+| ------ | ------------ | --------------------------------------- | ----------------------------------- | ----------------------------------------------- | -------- |
+| C1     | 1-2-4        | `C1_none`                               | `None`                              | `null`                                          | PASA     |
+| C2     | 1-2-3-4      | `C2_texto_utf8…`, `C2b_…no_codificable` | `"año"`; `"\ud800"`                 | `"año"` sin escapar; `UnicodeEncodeError`       | PASA     |
+| C3     | 1-2-4 (bool) | `C3_booleano`                           | `True`                              | `true`                                          | PASA     |
+| C4     | 1-5-6        | `C4_entero_seguro_y_limite`             | 2⁵³−1; 2⁵³                          | `9007199254740991`; `ValueError` (valor límite) | PASA     |
+| C5     | 1-5-7-8      | `C5_lista_recursiva`                    | `[1, "a", None]`                    | `[1,"a",null]`                                  | PASA     |
+| C6     | 1-5-7-9-10   | `C6_diccionario…`                       | `{"b": 1, "a": [True]}`             | `{"a":[true],"b":1}` (claves ordenadas)         | PASA     |
+| C7     | 1-5-7-9-11   | `C7_tipos_no_admitidos`                 | `1.5`, `{"Clave": 1}`, `{"a b": 1}` | `ValueError`                                    | PASA     |
 
 ## 3. `affinity` — V(G) = 4
 
@@ -122,12 +122,12 @@ flowchart TD
 
 E = 10, N = 8 → V(G) = **4**; P = 3 → V(G) = **4**.
 
-| Camino | Caso | Entrada (columna → clave de `clientes.csv`) | Esperado | Obtenido |
-| ------ | ---- | ------------------------------------------- | -------- | -------- |
-| C1 | `C1_nombre_vacio…` | `__` → `id` | `False` | PASA |
-| C2 | `C2_mismo_nombre…` | `carrera_id` → `carrera_id`; `id` → `id` | `True`; `False` (`id` contra `id` no cuenta) | PASA |
-| C3 | `C3_nombre_sin_clave_generica` | `comprador` → `id` | `False` | PASA |
-| C4 | `C4_clave_generica…` | `id_cliente` → `id`; `IdCliente` → `codigo` | `True`; `False` | PASA |
+| Camino | Caso                           | Entrada (columna → clave de `clientes.csv`) | Esperado                                     | Obtenido |
+| ------ | ------------------------------ | ------------------------------------------- | -------------------------------------------- | -------- |
+| C1     | `C1_nombre_vacio…`             | `__` → `id`                                 | `False`                                      | PASA     |
+| C2     | `C2_mismo_nombre…`             | `carrera_id` → `carrera_id`; `id` → `id`    | `True`; `False` (`id` contra `id` no cuenta) | PASA     |
+| C3     | `C3_nombre_sin_clave_generica` | `comprador` → `id`                          | `False`                                      | PASA     |
+| C4     | `C4_clave_generica…`           | `id_cliente` → `id`; `IdCliente` → `codigo` | `True`; `False`                              | PASA     |
 
 ## 4. `containment` — V(G) = 3
 
@@ -144,11 +144,11 @@ flowchart TD
 
 E = 7, N = 6 → V(G) = **3**; P = 2 → V(G) = **3**.
 
-| Camino | Caso | Entrada (`pedidos.id_cliente` → `clientes.id`) | Esperado | Obtenido |
-| ------ | ---- | ---------------------------------------------- | -------- | -------- |
-| C1 | `C1_menos_de_dos_valores` | `1, 1, vacío` | «tiene menos de dos valores distintos» | PASA |
-| C2 | `C2_valores_sin_pareja` | `1, 9, 8` | «2 valor(es) … no están en…» | PASA |
-| C3 | `C3_todos_los_valores_existen` | `1, 2, 1, vacío` | `None` (los vacíos no cuentan) | PASA |
+| Camino | Caso                           | Entrada (`pedidos.id_cliente` → `clientes.id`) | Esperado                               | Obtenido |
+| ------ | ------------------------------ | ---------------------------------------------- | -------------------------------------- | -------- |
+| C1     | `C1_menos_de_dos_valores`      | `1, 1, vacío`                                  | «tiene menos de dos valores distintos» | PASA     |
+| C2     | `C2_valores_sin_pareja`        | `1, 9, 8`                                      | «2 valor(es) … no están en…»           | PASA     |
+| C3     | `C3_todos_los_valores_existen` | `1, 2, 1, vacío`                               | `None` (los vacíos no cuentan)         | PASA     |
 
 ## Procedimiento (replicar)
 
@@ -158,13 +158,13 @@ E = 7, N = 6 → V(G) = **3**; P = 2 → V(G) = **3**.
 
 ## Resultados y métricas
 
-| Función | Caminos (V(G)) | Casos | Sentencias | Ramas |
-| ------- | -------------- | ----- | ---------- | ----- |
-| `verify_explanation` | 6 | 6 | 22/22 (100 %) | 10/10 (100 %) |
-| `canonical` | 6 | 8 | 11/11 (100 %) | 10/10 (100 %) |
-| `affinity` | 4 | 4 | 10/10 (100 %) | 6/6 (100 %) |
-| `containment` | 3 | 3 | 8/8 (100 %) | 4/4 (100 %) |
-| **Total** | **19** | **21** | **51/51** | **30/30** |
+| Función              | Caminos (V(G)) | Casos  | Sentencias    | Ramas         |
+| -------------------- | -------------- | ------ | ------------- | ------------- |
+| `verify_explanation` | 6              | 6      | 22/22 (100 %) | 10/10 (100 %) |
+| `canonical`          | 6              | 8      | 11/11 (100 %) | 10/10 (100 %) |
+| `affinity`           | 4              | 4      | 10/10 (100 %) | 6/6 (100 %)   |
+| `containment`        | 3              | 3      | 8/8 (100 %)   | 4/4 (100 %)   |
+| **Total**            | **19**         | **21** | **51/51**     | **30/30**     |
 
 ## Conclusión
 
@@ -173,12 +173,12 @@ calculó a mano, y todos coinciden. La cobertura de sentencias y de ramas de esa
 
 ## Evidencias
 
-| Archivo                               | Contenido                                           |
-| ------------------------------------- | --------------------------------------------------- |
-| `test_caminos.py`                     | Los 21 casos, cada uno con su camino en el nombre   |
-| `evidencias/entorno.json`             | Commit, versiones, equipo y fecha                   |
-| `evidencias/pytest.txt`, `junit.xml`  | Salida de la ejecución caso por caso                |
-| `evidencias/coverage.json`            | Cobertura completa de la ejecución (coverage.py)    |
-| `evidencias/cobertura-funciones.txt`  | Cobertura de las 4 funciones                        |
-| `cobertura-funciones.csv`             | Sentencias y ramas cubiertas por función            |
-| `metricas.json`                       | Resumen y veredicto                                 |
+| Archivo                              | Contenido                                         |
+| ------------------------------------ | ------------------------------------------------- |
+| `test_caminos.py`                    | Los 21 casos, cada uno con su camino en el nombre |
+| `evidencias/entorno.json`            | Commit, versiones, equipo y fecha                 |
+| `evidencias/pytest.txt`, `junit.xml` | Salida de la ejecución caso por caso              |
+| `evidencias/coverage.json`           | Cobertura completa de la ejecución (coverage.py)  |
+| `evidencias/cobertura-funciones.txt` | Cobertura de las 4 funciones                      |
+| `cobertura-funciones.csv`            | Sentencias y ramas cubiertas por función          |
+| `metricas.json`                      | Resumen y veredicto                               |

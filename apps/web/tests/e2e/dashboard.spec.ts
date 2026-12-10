@@ -56,6 +56,31 @@ test("Dashboard: indicadores con origen, filtros y versión personalizada", asyn
   await expect(
     board.getByText(/^Subconjunto filtrado · Periodo: /).first(),
   ).toBeVisible();
+  // Fase 39: el origen de una cifra filtrada son los registros que cumplen los filtros.
+  const filteredRows = await board
+    .getByText(/Subconjunto filtrado: [\d.]+ de/)
+    .textContent();
+  const kept = /Subconjunto filtrado: ([\d.]+) de/.exec(filteredRows ?? "")![1];
+  await board
+    .getByRole("button", { name: "Ver los registros" })
+    .first()
+    .click();
+  const trace = page.getByRole("dialog", {
+    name: "Registros de la cifra filtrada",
+  });
+  await expect(
+    trace.getByText(
+      new RegExp(`^${kept.replace(".", "\\.")} registros? cumplen?`),
+    ),
+  ).toBeVisible({ timeout: 30000 });
+  await expect(
+    trace.getByRole("table", { name: "Registros filtrados" }),
+  ).toBeVisible();
+  // El diálogo está centrado (el reinicio de márgenes ya no lo pega a la esquina).
+  const box = (await trace.boundingBox())!;
+  const viewport = page.viewportSize()!;
+  expect(Math.abs(box.x + box.width / 2 - viewport.width / 2)).toBeLessThan(4);
+  await trace.getByRole("button", { name: "Cerrar diálogo" }).click();
   await filters.getByRole("button", { name: "Quitar filtros" }).click();
   await expect(board.getByText(/Dataset completo: /)).toBeVisible();
 

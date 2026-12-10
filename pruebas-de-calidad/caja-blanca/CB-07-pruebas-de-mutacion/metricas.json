@@ -9,8 +9,15 @@
   "sobrevivientes_equivalentes": 9,
   "puntuacion_bruta_%": 93.7,
   "puntuacion_efectiva_%": 100.0,
-  "primera_ejecucion": {"muertos": 131, "sobrevivientes": 11, "huecos_reales_encontrados": 2,
-                        "casos_añadidos": ["CB-03 E8", "CB-04 CHI_filas_de_una_sola_observacion_cuentan"]},
+  "primera_ejecucion": {
+    "muertos": 131,
+    "sobrevivientes": 11,
+    "huecos_reales_encontrados": 2,
+    "casos_añadidos": [
+      "CB-03 E8",
+      "CB-04 CHI_filas_de_una_sola_observacion_cuentan"
+    ]
+  },
   "duracion_s": 371,
   "veredicto": "PASA"
 }

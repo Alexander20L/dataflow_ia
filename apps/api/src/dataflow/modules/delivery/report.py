@@ -12,6 +12,7 @@ marcados «Sin revisar». Un rechazado nunca es principal. Sin hallazgos, el inf
 inventa conclusiones.
 """
 
+import re
 from collections.abc import Mapping
 from datetime import datetime
 
@@ -50,7 +51,26 @@ from dataflow.modules.ingestion.contracts import SourceReview
 from dataflow.modules.inspection.contracts import Inspection
 from dataflow.modules.quality.contracts import QualityReport
 
-RULES = "automatic-report-v2"
+# Fase 39 (ADR-058): etiquetas en español y la estacionalidad sólo es relevante con 3 ciclos.
+RULES = "automatic-report-v3"
+SEASONAL_MIN_MONTHS = 36  # con menos, un índice por mes no separa estacionalidad de tendencia
+SCALE_LABELS = {
+    "nominal": "nominal",
+    "ordinal": "ordinal",
+    "interval": "intervalo",
+    "ratio": "razón",
+    "identifier": "identificador",
+    "text": "texto",
+    "empty": "vacía",
+}
+DIMENSION_LABELS = {
+    "completeness": "Completitud",
+    "uniqueness": "Unicidad",
+    "validity": "Validez",
+    "consistency": "Consistencia",
+    "format": "Formato",
+    "integrity": "Integridad",
+}
 OPERATION = "delivery.report@2"
 STATUS: dict[str, ReviewStatus] = {"keep": "approved", "drop": "rejected"}
 STATUS_LABEL = {"approved": "Aprobado por ti", "pending": "Sin revisar", "rejected": "Rechazado"}
@@ -79,6 +99,23 @@ CAUTION = (
 
 
 # --- Revisión humana -----------------------------------------------------------------------------
+
+
+def seasonal_months(insight: AutomaticInsight) -> int | None:
+    """Meses de la serie de un hallazgo de estacionalidad («24 meses seguidos»)."""
+    found = re.match(r"(\d+) meses", insight.coverage or "")
+    return int(found.group(1)) if found else None
+
+
+def insight_class(insight: AutomaticInsight) -> str | None:
+    """Fase 39: un hallazgo del análisis automático es relevante por su importancia, salvo la
+    estacionalidad con menos de tres ciclos: con dos años, un mes alto puede ser una tendencia o
+    un salto (no se repite), así que se presenta como descriptiva."""
+    if insight.kind == "seasonality":
+        months = seasonal_months(insight)
+        if months is None or months < SEASONAL_MIN_MONTHS:
+            return "descriptive"
+    return "relevant" if insight.importance >= INSIGHT_IMPORTANCE else None
 
 
 def review_items(
@@ -111,7 +148,7 @@ def review_items(
                 item=key,
                 title=insight.title,
                 origin="insight",
-                classification="relevant" if insight.importance >= INSIGHT_IMPORTANCE else None,
+                classification=insight_class(insight),
                 status=STATUS.get(verdicts.get(key, ""), "pending"),
                 principal=False,
             )
@@ -315,7 +352,7 @@ def dataset_section(
                     rows=[
                         [
                             scale.column,
-                            scale.scale,
+                            SCALE_LABELS.get(scale.scale, scale.scale),
                             "Desconocida (marcada por ti)"
                             if scale.column in meanings and meanings[scale.column].unknown
                             else (
@@ -367,7 +404,7 @@ def methodology_section(
                     rows=[
                         [
                             f.title,
-                            f.dimension,
+                            DIMENSION_LABELS.get(f.dimension, f.dimension),
                             ", ".join(f.columns[:4]),
                             es(str(f.affected_rows)),
                             es(f.percent, "percent"),

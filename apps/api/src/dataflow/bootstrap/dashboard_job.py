@@ -44,6 +44,7 @@ from dataflow.modules.delivery.contracts import (
     DashboardFilterRequest,
     DashboardFilterResult,
     DashboardItem,
+    DashboardRecordsRequest,
     DashboardScope,
     DashboardSection,
     DashboardView,
@@ -89,6 +90,8 @@ from dataflow.modules.executions.public import (
 )
 from dataflow.modules.exploration.contracts import Exploration, ExploreQuery, ExploreResult
 from dataflow.modules.exploration.public import compute, row_count, subset
+from dataflow.modules.ingestion.analytical import PolarsPreview
+from dataflow.modules.ingestion.contracts import RecordsPage
 from dataflow.modules.projects.public import ProjectPermissions
 from dataflow.platform.canonical import digest
 from dataflow.platform.errors import ApplicationError
@@ -681,6 +684,43 @@ class DashboardAccess:
         )
         return DashboardFilterResult(
             filters=labels, rows=rows, total_rows=total, items=items, indicators=indicators
+        )
+
+    def records(self, owner: UUID, version: UUID, request: DashboardRecordsRequest) -> RecordsPage:
+        """Fase 39: los registros que forman una cifra filtrada (mismos filtros que `filter`),
+        paginados con el lector de la pestaña Registros. No guarda nada."""
+        run, dashboard = self.ready(owner, version)
+        assert run.plan
+        given = run.plan.content["input"]
+        options = dashboard.filters
+        if options is None or "table" not in given:
+            raise ApplicationError(
+                "DASHBOARD_V2_REQUIRED", "Este dashboard no se puede filtrar.", 409
+            )
+        reason = check_filters(request, options)
+        if reason:
+            raise ApplicationError("DASHBOARD_FILTER_INVALID", reason, 422)
+        comprehension = Comprehension.model_validate_json(
+            self.objects.read(reference(given["comprehension"]))
+        )
+        content, _, _ = subset(
+            self.objects.read(reference(given["table"])),
+            period_of(comprehension),
+            request.period_from,
+            request.period_to,
+            {c.column: c.values for c in request.categories},
+        )
+        binding = self.datasets.binding(owner, version)
+        ids: dict[str, str] = {}
+        if binding.table_artifact_id:
+            described = self.executions.artifact(owner, binding.table_artifact_id).columns or []
+            ids = {str(item["name"]): str(item["id"]) for item in described}
+        page = PolarsPreview().read(content, request.limit, request.offset)
+        return RecordsPage(
+            **{
+                **page.__dict__,
+                "column_ids": [ids.get(name, "") for name in page.columns],
+            }
         )
 
     def customize(

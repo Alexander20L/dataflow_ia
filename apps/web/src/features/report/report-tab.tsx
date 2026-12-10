@@ -284,6 +284,7 @@ function Review({ versionId }: { versionId: string }) {
                 type="button"
                 className="btn btn-sm btn-outline"
                 aria-pressed={item.status === "approved"}
+                aria-label={`Aprobar ${item.title}`}
                 disabled={mark.isPending}
                 onClick={() => set(item, "approved")}
               >
@@ -293,6 +294,7 @@ function Review({ versionId }: { versionId: string }) {
                 type="button"
                 className="btn btn-sm btn-outline"
                 aria-pressed={item.status === "rejected"}
+                aria-label={`Rechazar ${item.title}`}
                 disabled={mark.isPending}
                 onClick={() => set(item, "rejected")}
               >

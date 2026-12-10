@@ -1,13 +1,13 @@
 # CB-10 — Migraciones de base de datos y registros inmutables
 
-| Campo              | Valor                                                                                     |
-| ------------------ | ----------------------------------------------------------------------------------------- |
-| Tipo               | Caja blanca (estructura interna del esquema)                                              |
-| Técnica            | Pruebas de migración (ida y vuelta) y verificación independiente del esquema              |
-| Objeto de prueba   | `apps/api/migrations/versions` (0001–0032) y los triggers `dataflow_immutable_record`     |
-| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                                |
-| Versión probada    | commit `d903270` (`develop`, igual en contenido a `main`)                                 |
-| Resultado          | **PASA**                                                                                  |
+| Campo              | Valor                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| Tipo               | Caja blanca (estructura interna del esquema)                                          |
+| Técnica            | Pruebas de migración (ida y vuelta) y verificación independiente del esquema          |
+| Objeto de prueba   | `apps/api/migrations/versions` (0001–0032) y los triggers `dataflow_immutable_record` |
+| Fecha de ejecución | 2026-12-07 (ver `evidencias/entorno.json`)                                            |
+| Versión probada    | commit `d903270` (`develop`, igual en contenido a `main`)                             |
+| Resultado          | **PASA**                                                                              |
 
 ## Objetivo
 
@@ -45,16 +45,16 @@ no toca ninguna otra.
 
 ## Resultados
 
-| Verificación | Resultado | Criterio |
-| ------------ | --------- | -------- |
-| Pruebas de migración del proyecto | 25 casos en 24 archivos, 0 fallos | Cumple |
-| `alembic upgrade head` (base vacía) | 32 migraciones aplicadas en 3,08 s; revisión `0032 (head)` | Cumple |
-| `alembic check` | «No new upgrade operations detected»: modelos y esquema idénticos | Cumple |
-| Tablas creadas | 60 | — |
-| Tablas con trigger de inmutabilidad | 35 (`BEFORE UPDATE OR DELETE`) | — |
-| `UPDATE` sobre fila protegida | `ERROR: IMMUTABLE_RECORD`; la fila no cambia | Cumple |
-| `DELETE` sobre fila protegida | `ERROR: IMMUTABLE_RECORD`; la fila sigue | Cumple |
-| `alembic downgrade base` | Sin error en 3,01 s; sólo queda `alembic_version` | Cumple |
+| Verificación                        | Resultado                                                         | Criterio |
+| ----------------------------------- | ----------------------------------------------------------------- | -------- |
+| Pruebas de migración del proyecto   | 25 casos en 24 archivos, 0 fallos                                 | Cumple   |
+| `alembic upgrade head` (base vacía) | 32 migraciones aplicadas en 3,08 s; revisión `0032 (head)`        | Cumple   |
+| `alembic check`                     | «No new upgrade operations detected»: modelos y esquema idénticos | Cumple   |
+| Tablas creadas                      | 60                                                                | —        |
+| Tablas con trigger de inmutabilidad | 35 (`BEFORE UPDATE OR DELETE`)                                    | —        |
+| `UPDATE` sobre fila protegida       | `ERROR: IMMUTABLE_RECORD`; la fila no cambia                      | Cumple   |
+| `DELETE` sobre fila protegida       | `ERROR: IMMUTABLE_RECORD`; la fila sigue                          | Cumple   |
+| `alembic downgrade base`            | Sin error en 3,01 s; sólo queda `alembic_version`                 | Cumple   |
 
 La prueba del trigger usa una tabla auxiliar con el mismo trigger y la misma función que las 35 tablas
 reales (que exigen filas relacionadas para poder insertar); que esas 35 tablas tengan el trigger se
@@ -68,14 +68,14 @@ pueden alterar desde la base de datos.
 
 ## Evidencias
 
-| Archivo | Contenido |
-| ------- | --------- |
-| `evidencias/entorno.json` | Commit, versiones, equipo y fecha |
-| `evidencias/pytest-migraciones.txt`, `junit-migraciones.xml` | Pruebas de migración del proyecto |
+| Archivo                                                                        | Contenido                         |
+| ------------------------------------------------------------------------------ | --------------------------------- |
+| `evidencias/entorno.json`                                                      | Commit, versiones, equipo y fecha |
+| `evidencias/pytest-migraciones.txt`, `junit-migraciones.xml`                   | Pruebas de migración del proyecto |
 | `evidencias/alembic-upgrade.txt`, `alembic-current.txt`, `alembic-history.txt` | Ida a head y cadena de revisiones |
-| `evidencias/alembic-check.txt` | Comparación modelo ↔ esquema |
-| `evidencias/tablas.txt`, `triggers-inmutables.txt` | Tablas y tablas protegidas |
-| `evidencias/inmutabilidad.txt` | UPDATE y DELETE rechazados |
-| `evidencias/alembic-downgrade.txt`, `tablas-tras-downgrade.txt` | Vuelta a base |
-| `evidencias/base-creada.txt`, `base-eliminada.txt` | Base vacía de la ejecución |
-| `metricas.json` | Resumen y veredicto |
+| `evidencias/alembic-check.txt`                                                 | Comparación modelo ↔ esquema      |
+| `evidencias/tablas.txt`, `triggers-inmutables.txt`                             | Tablas y tablas protegidas        |
+| `evidencias/inmutabilidad.txt`                                                 | UPDATE y DELETE rechazados        |
+| `evidencias/alembic-downgrade.txt`, `tablas-tras-downgrade.txt`                | Vuelta a base                     |
+| `evidencias/base-creada.txt`, `base-eliminada.txt`                             | Base vacía de la ejecución        |
+| `metricas.json`                                                                | Resumen y veredicto               |
