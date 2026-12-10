@@ -135,7 +135,10 @@ class IdentityService:
         issued = self.new_session(user)
         identity, token = issued.identity, issued.token
         pending = name is not None and self.policy.required
-        if pending:
+        # Fase 39.2: al iniciar sesión, una cuenta que no verificó su correo sigue sin verificar
+        # (antes la respuesta decía `email_verified: true` y la web mostraba la aplicación).
+        unverified = pending or (name is None and self.unverified(user))
+        if unverified:
             identity = SessionIdentity(
                 user, identity.session_hash, identity.csrf_token, identity.expires_at, False
             )
@@ -147,6 +150,11 @@ class IdentityService:
             except ApplicationError:
                 logger.warning("identity.verification_not_sent")
         return IssuedSession(identity, token)
+
+    def unverified(self, user: User) -> bool:
+        """Misma regla que la sesión (`SQLIdentityRepository`): sin fila cuenta como verificada."""
+        found = self.repository.verification(user.id)
+        return found is not None and found.verified_at is None
 
     def new_session(self, user: User) -> IssuedSession:
         token = secrets.token_urlsafe(48)
@@ -221,7 +229,7 @@ class IdentityService:
             left = self.policy.attempts - reset.attempts
             raise ApplicationError(
                 "RESET_CODE_INVALID",
-                f"El código no es correcto. Te quedan {left} intentos."
+                f"El código no es correcto. {attempts_left(left)}"
                 if left
                 else "El código no es correcto. Pide uno nuevo.",
                 422,
@@ -298,7 +306,7 @@ class IdentityService:
             left = self.policy.attempts - verification.attempts
             raise ApplicationError(
                 "EMAIL_CODE_INVALID",
-                f"El código no es correcto. Te quedan {left} intentos."
+                f"El código no es correcto. {attempts_left(left)}"
                 if left
                 else "El código no es correcto. Pide uno nuevo.",
                 422,
@@ -323,3 +331,8 @@ DUMMY_PASSWORD_HASH = (
     "$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHQxMjM0NTY3OA$"
     "6CbXU6jzb1O4T9PZ5WVypR7sLE4E21BCbRfOcNK5D/8"
 )
+
+
+def attempts_left(left: int) -> str:
+    """Fase 39.2: «Te queda 1 intento.» / «Te quedan N intentos.»."""
+    return "Te queda 1 intento." if left == 1 else f"Te quedan {left} intentos."
