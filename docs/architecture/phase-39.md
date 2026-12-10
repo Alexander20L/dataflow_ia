@@ -74,3 +74,18 @@ La segunda ejecución del plan con la 0.48.0 dio 28 PASE y 2 OBSERVADO menores, 
 
 Pruebas: `tests/test_phase39_test_plan_fixes.py` (cuartiles con coma; números de fila
 originales y sin columnas internas).
+
+## Fase 39.2 — Defectos hallados en la prueba de caja negra (API 0.48.2)
+
+El documento de pruebas de caja negra (anexo de la tesis, 10 escenarios) encontró dos defectos en
+el acceso:
+
+- **Inicio de sesión de una cuenta sin verificar.** `POST /auth/login` respondía
+  `email_verified: true` (sólo el registro marcaba la sesión como pendiente), mientras `/auth/me`
+  y el resto de rutas la trataban como no verificada (403 `EMAIL_NOT_VERIFIED`). La web mostraba
+  la aplicación con errores de carga en lugar de pedir el código. Ahora el inicio de sesión aplica
+  la misma regla que la sesión (`IdentityService.unverified`): una cuenta con verificación
+  pendiente sigue sin verificar. Los datos nunca quedaron expuestos.
+- **«Te quedan 1 intentos».** Ahora «Te queda 1 intento.» (`attempts_left`).
+
+Pruebas: `tests/test_phase39_2_login_verification.py`.
