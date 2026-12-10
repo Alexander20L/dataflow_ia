@@ -89,13 +89,14 @@ from dataflow.modules.executions.public import (
     StepResult,
 )
 from dataflow.modules.exploration.contracts import Exploration, ExploreQuery, ExploreResult
-from dataflow.modules.exploration.public import compute, row_count, subset
+from dataflow.modules.exploration.public import compute, numbered, row_count, subset
 from dataflow.modules.ingestion.analytical import PolarsPreview
-from dataflow.modules.ingestion.contracts import RecordsPage
+from dataflow.modules.ingestion.contracts import PreviewRow, RecordsPage
 from dataflow.modules.projects.public import ProjectPermissions
 from dataflow.platform.canonical import digest
 from dataflow.platform.errors import ApplicationError
 
+ROW_NUMBER = "__dataflow_fila__"  # columna interna con el número de fila original
 STEP = "delivery.dashboard"
 VERSION = 2  # Fase 26: indicadores, filtros, origen y versión personalizada
 
@@ -703,8 +704,10 @@ class DashboardAccess:
         comprehension = Comprehension.model_validate_json(
             self.objects.read(reference(given["comprehension"]))
         )
+        # Fase 39.1: cada registro conserva su número de fila del archivo (no su posición en el
+        # subconjunto filtrado).
         content, _, _ = subset(
-            self.objects.read(reference(given["table"])),
+            numbered(self.objects.read(reference(given["table"])), ROW_NUMBER),
             period_of(comprehension),
             request.period_from,
             request.period_to,
@@ -716,11 +719,21 @@ class DashboardAccess:
             described = self.executions.artifact(owner, binding.table_artifact_id).columns or []
             ids = {str(item["name"]): str(item["id"]) for item in described}
         page = PolarsPreview().read(content, request.limit, request.offset)
+        columns = [name for name in page.columns if name != ROW_NUMBER]
+        rows = [
+            PreviewRow(
+                row_number=int(row.values.get(ROW_NUMBER) or row.row_number),
+                values={k: v for k, v in row.values.items() if k != ROW_NUMBER},
+            )
+            for row in page.rows
+        ]
         return RecordsPage(
-            **{
-                **page.__dict__,
-                "column_ids": [ids.get(name, "") for name in page.columns],
-            }
+            columns=columns,
+            rows=rows,
+            total=page.total,
+            limit=page.limit,
+            offset=page.offset,
+            column_ids=[ids.get(name, "") for name in columns],
         )
 
     def customize(

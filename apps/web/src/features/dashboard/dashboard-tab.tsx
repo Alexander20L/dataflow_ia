@@ -192,11 +192,33 @@ function KpiCard({
   );
 }
 
-function FigureCard({ widget, data }: { widget: Widget; data: Data }) {
-  const figure = [
+function FigureCard({
+  widget,
+  data,
+  base,
+}: {
+  widget: Widget;
+  data: Data;
+  base?: Data;
+}) {
+  const own = [
     ...(data.insight?.figures ?? []),
     ...(data.result?.rows.flatMap((row) => row.figures) ?? []),
   ].find((item) => item.evidence_id === widget.evidence_id);
+  // Fase 39.1: con filtros, el resultado recalculado tiene otras evidencias: se busca la cifra
+  // equivalente (misma fila y misma etiqueta) que la del dashboard sin filtrar.
+  let figure: typeof own | undefined = own;
+  if (!figure && base?.result && data.result) {
+    const row = base.result.rows.find((r) =>
+      r.figures.some((f) => f.evidence_id === widget.evidence_id),
+    );
+    const label = row?.figures.find(
+      (f) => f.evidence_id === widget.evidence_id,
+    )?.label;
+    figure = data.result.rows
+      .find((r) => r.groups.join("|") === row?.groups.join("|"))
+      ?.figures.find((f) => f.label === label);
+  }
   const unit =
     figure && "unit" in figure && figure.unit === "percent" ? " %" : "";
   return (
@@ -206,7 +228,17 @@ function FigureCard({ widget, data }: { widget: Widget; data: Data }) {
       title={`Evidencia ${widget.evidence_id}`}
     >
       <span>{widget.title}</span>
-      <strong>{figure ? `${exactNumber(figure.value)}${unit}` : "—"}</strong>
+      <strong>
+        {figure?.value != null ? `${exactNumber(figure.value)}${unit}` : "—"}
+      </strong>
+      {figure?.value == null && (
+        <small className="muted">
+          {data.reason ??
+            (base
+              ? "No se puede calcular con estos filtros."
+              : "No se puede calcular con estos datos.")}
+        </small>
+      )}
     </article>
   );
 }
@@ -1005,6 +1037,14 @@ function Board({
                           key={key}
                           widget={widget}
                           data={data(widget.item)}
+                          base={
+                            applied
+                              ? {
+                                  insight: insights.get(widget.item),
+                                  result: results.get(widget.item),
+                                }
+                              : undefined
+                          }
                         />
                       );
                     const shown = applied

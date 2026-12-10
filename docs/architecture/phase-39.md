@@ -59,3 +59,18 @@ No se corrige el caso 2.4 (CSV vacío): el aviso existe; el script de la prueba 
   - `projects.spec.ts`: `/login` tras cerrar sesión;
   - `dataset.spec.ts`: «1 registro contiene».
 - Las pruebas anteriores sólo cambian la versión del informe y un texto con coma decimal.
+
+## Fase 39.1 — Detalles de la segunda ejecución (API 0.48.1)
+
+La segunda ejecución del plan con la 0.48.0 dio 28 PASE y 2 OBSERVADO menores, que se corrigen:
+
+- **Cuartiles con coma decimal.** `quartile_bands` (motor de la exploración) nombra los grupos
+  como «Q2 (94,75 a 158)». El corte de cada cuartil no cambia; sólo el nombre del grupo.
+- **Número de fila original en los registros filtrados.** `numbered` añade el número de fila
+  del archivo antes de filtrar; la columna interna no se muestra.
+- **Tarjetas de cifras con filtros.** Con filtros, el resultado recalculado tiene otras
+  evidencias: la tarjeta busca la cifra equivalente (misma fila y misma etiqueta). Si no
+  existe, explica por qué en lugar de mostrar sólo «—».
+
+Pruebas: `tests/test_phase39_test_plan_fixes.py` (cuartiles con coma; números de fila
+originales y sin columnas internas).
