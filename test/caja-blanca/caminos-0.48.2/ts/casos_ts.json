@@ -1,0 +1,56 @@
+[
+ {
+  "esc": "fileProblem",
+  "camino": "C1",
+  "recorrido": "1-2-3",
+  "entrada": "ventas.xls (10 KB)",
+  "esperado": "Sólo se admiten libros .xlsx: guarda el archivo como «Libro de Excel (.xlsx)».",
+  "obtenido": "Sólo se admiten libros .xlsx: guarda el archivo como «Libro de Excel (.xlsx)».",
+  "ok": true
+ },
+ {
+  "esc": "fileProblem",
+  "camino": "C2",
+  "recorrido": "1-2-4-5",
+  "entrada": "notas.txt (10 KB)",
+  "esperado": "Selecciona un archivo CSV, un libro de Excel (.xlsx) o un PDF con tablas.",
+  "obtenido": "Selecciona un archivo CSV, un libro de Excel (.xlsx) o un PDF con tablas.",
+  "ok": true
+ },
+ {
+  "esc": "fileProblem",
+  "camino": "C3",
+  "recorrido": "1-2-4-6-7",
+  "entrada": "vacio.csv (0 bytes)",
+  "esperado": "El archivo está vacío.",
+  "obtenido": "El archivo está vacío.",
+  "ok": true
+ },
+ {
+  "esc": "fileProblem",
+  "camino": "C4",
+  "recorrido": "1-2-4-6-8-9",
+  "entrada": "grande.csv (50 MB + 1 byte)",
+  "esperado": "El archivo debe tener como máximo 50 MB.",
+  "obtenido": "El archivo debe tener como máximo 50 MB.",
+  "ok": true
+ },
+ {
+  "esc": "fileProblem",
+  "camino": "C5",
+  "recorrido": "1-2-4-6-8-10",
+  "entrada": "ventas.csv (10 KB)",
+  "esperado": "null",
+  "obtenido": "null",
+  "ok": true
+ },
+ {
+  "esc": "fileProblem",
+  "camino": "C6",
+  "recorrido": "1-2-4-6-8-10 (límite)",
+  "entrada": "DATOS.CSV (50 MB exactos)",
+  "esperado": "null",
+  "obtenido": "null",
+  "ok": true
+ }
+]

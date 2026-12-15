@@ -1,0 +1,43 @@
+PASA  CP-01 (HU-001) Cuenta creada; se pide el código de verificación enviado al correo («Verifica tu correo»); correo guardado normalizado en minúsculas: true; sin verificar, /proj
+PASA  CP-36 (Fase 35) Código incorrecto: «El código no es correcto. Te quedan 4 intentos.»; con el correo verificado entra al inicio («Hola, Prueba»).
+PASA  CP-02 (HU-002) Cerrar sesión → /auth/me 401; clave errónea → «Correo o contraseña incorrectos.»; clave correcta → inicio. Cookie HttpOnly=true, SameSite=Lax
+PASA  CP-03 (HU-003) Proyecto creado, renombrado; el nombre nuevo persiste tras recargar y aparece en la lista (1 coincidencia).
+PASA  CP-04 (HU-004) Estado «Archivado»; el proyecto sigue disponible (GET /projects/{id} → 200, estado archived).
+PASA  CP-06 (HU-006) CSV analizado sin configurar nada; inspección: 276 registros y 9 columnas (archivo: 276 filas de datos y 9 columnas).
+PASA  CP-07 (HU-008) Lectura del archivo Codificación Windows-1252 (ANSI) · separador punto y coma. Fecha: Leída como día/mes/año; 4 valores reescritos en formato canónico. Importe:
+PASA  CP-08 (HU-007) Se importó la hoja «Ventas», con la cabecera en la fila 3. No se importaron: la hoja «Notas» (sin al menos dos columnas con cabecera y dos registros, o protegid
+PASA  CP-09 (HU-009) Tabla 1 de la página 1 del PDF. También se analizan, como versiones propias: Tabla 2 de la página 1. · versiones creadas: 2
+PASA  CP-10 (HU-010 / HU-012) Cuatro cargas enviadas seguidas: todas esperaron en cola y terminaron (260 s en total). Etapas «Listo» en la pestaña Análisis: 5.
+FALLA CP-11 (HU-011) Error de ejecución: page.waitForEvent: Timeout 30000ms exceeded while waiting for event "download"
+PASA  CP-05 (HU-005) Otra cuenta abre el proyecto por su dirección: «Proyecto no encontrado»; API 404.
+PASA  CP-12 (HU-013) Tarjetas: Registros 600, Columnas 7, Completitud 100,00 %, lectura UTF-8 · Coma (,)
+PASA  CP-13 (HU-014) Búsqueda literal «V0042»: 1 fila(s) → V0042
+PASA  CP-14 (HU-016) Valores atípicos en «importe» por el criterio de Tukey: 66 valores fuera de [-5898.8475, 10694.6325]; se conservan para revisión.
+PASA  CP-15 (HU-017) Tras recargar, «id_venta»: marcada como corrección manual; original sin cambios (SHA-256 igual: true).
+PASA  CP-16 (HU-019 / HU-020) Cada fila: «1 venta»; tema: «Ventas», marcado «Hipótesis de la IA»: true.
+PASA  CP-17 (HU-024) Objetivo cambiado a «Canal (porcentaje)» con un clic → recalculado y marcado «Elegido por ti»; «Volver al sugerido» lo restablece.
+PASA  CP-18 (HU-022) Familias: Estructurales (2), Estadísticas (5), Temporales (0); medida que la respalda: «Razón de correlación (eta) 0,86 (fuerte) sobre 600 filas.»; botones Vali
+FALLA CP-19 (HU-027) undefined preguntas en tarjetas con estado, origen («Por reglas» / «Propuesta por la IA») y prioridad; el detalle muestra: Hipótesis, Motivo, Columnas, Método, 
+PASA  CP-20 (HU-028) Evidencias: Evidencias (30); cada una indica los registros considerados: true.
+PASA  CP-21 (HU-035) Árbol de preguntas visible; historial de ejecuciones visible; botón «Volver a investigar»: sí.
+FALLA CP-22 (HU-036) Error de ejecución: locator.click: Timeout 30000ms exceeded.
+PASA  CP-23 (HU-038) «Subconjunto filtrado: 150 de 600 registros · Periodo: 2026-10 a último mes»; al quitar filtros vuelve al dataset completo; ejecuciones guardadas 21 → 21 (el fi
+PASA  CP-24 (HU-039) Versión «Personalizado (revisión 1)» guardada; la pestaña «Automático» conserva su título original: true.
+FALLA CP-25 (HU-040) Marcado «Sí va» en «Fijados por ti»; en la revisión del informe quedan 0 hallazgo(s) aprobado(s).
+PASA  CP-26 (HU-041) Secciones presentes (7/7): Resumen ejecutivo, Descripción del dataset, Calidad de los datos y metodología, Hallazgos principales, Investigaciones realizadas, Co
+PASA  CP-27 (HU-042) PDF descargado: informe-ventas_2026-v1.pdf, 37 KB, cabecera %PDF-.
+PASA  CP-28 (HU-043) Hallazgo «Promedio de importe por canal» rechazado → estado rejected, principal: false.
+FALLA CP-29 (HU-044) Versión nueva pedida por el usuario; historial 4 → 4 versiones, cada una con su PDF.
+PASA  CP-30 (HU-051 / HU-052) Esquema de 5 tablas con claves y 12 menciones de relaciones N:1; proyectos antes/después: 28/28 (no guarda nada).
+FALLA CP-31 (HU-054) Error de ejecución: locator.click: Error: strict mode violation: getByRole('radio', { name: 'PostgreSQL' }) resolved to 2 elements:
+FALLA CP-32 (HU-059) Error de ejecución: locator.innerText: Timeout 30000ms exceeded.
+PASA  CP-33 (HU-058) Con el foco en «Dataset», la flecha derecha lleva a «Comprensión» (aria-selected=true).
+PASA  CP-34 (HU-060) En CP-06 a CP-09, tras «Continuar al análisis» la aplicación llevó directamente al espacio de trabajo del proyecto (/workspace/…), con el nombre del proyecto co
+PASA  CP-35 (HU-057) Resumen de Comprensión en 2 bloques de tarjetas; plan de investigación con 24 detalles plegados («Ver detalle»).
+PASA  CP-37 (Fase 36) Con el botón del ojo la contraseña se ve en claro (type=text).
+PASA  CP-38 (Fase 36) Recuperación: respuesta neutra («Si el correo tiene una cuenta, te enviamos un código. Revisa también la carpeta de spam.») y código incorrecto rechazado («El c
+PASA  CP-39 (Fase 39) Filtro «region: Norte»: 258 registros; «Ver los registros» abre «Registros de la cifra filtrada» con «258 registros cumplen los filtros: region: Norte».
+PASA  CP-40 (Fase 39) La lista muestra el archivo de la última versión y sus registros: «Caja negra - integridad de archivos Sin descripción vuelta.csv · 6 versiones Borrador 4000 ».
+
+TOTAL 33/40
+exit=0

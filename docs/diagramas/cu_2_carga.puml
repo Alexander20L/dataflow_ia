@@ -1,0 +1,34 @@
+@startuml cu_2_carga
+!include _estilo.iuml
+title Casos de uso — Carga de fuentes
+left to right direction
+
+actor "Analista" as Analista
+actor "Base de datos\nde la organización" as BaseDatos #E5E7EB
+actor "Worker\n(análisis automático)" as Worker #E5E7EB
+
+rectangle "DataFlow AI" {
+  usecase "CU-06 Cargar un archivo\n(CSV, Excel, PDF)" as CU06
+  usecase "CU-07 Cargar varios\narchivos relacionados" as CU07
+  usecase "Ver el esquema\n(sin crear nada)" as VerEsquema
+  usecase "CU-08 Conectar\nuna base de datos" as CU08
+  usecase "Copiar las tablas\nen segundo plano" as CopiarTablas
+  usecase "CU-09 Subir una versión nueva" as CU09
+  usecase "Analizar automáticamente\nla carga" as Analizar
+}
+
+Analista -- CU06
+Analista -- CU07
+Analista -- CU08
+Analista -- CU09
+
+VerEsquema ..> CU07 : <<extend>>
+CU08 ..> CopiarTablas : <<include>>
+CU06 ..> Analizar : <<include>>
+CU09 ..> Analizar : <<include>>
+CU07 ..> Analizar : <<include>>
+CopiarTablas ..> Analizar : <<include>>
+
+CopiarTablas -- BaseDatos
+Analizar -- Worker
+@enduml

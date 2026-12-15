@@ -1,0 +1,25 @@
+const { createRequire } = require("node:module");
+const { chromium } = createRequire("C:/Users/alex_/Projects/dataflow-ai/apps/web/package.json")("@playwright/test");
+const fs = require("fs"), path = require("path");
+const BASE = "http://localhost:3002";
+const [E, P] = fs.readFileSync(path.join(__dirname, "..", "manual", "cuenta.txt"), "utf8").trim().split(/\s+/);
+const PID = "a1a635d4-7845-402f-ae3e-5193351b26e3";
+(async () => {
+  const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const d = await c.newPage();
+  await d.goto(BASE); await d.getByLabel("Correo electrónico").fill(E); await d.getByLabel("Contraseña", { exact: true }).fill(P);
+  await d.locator('form button[type="submit"]').click(); await d.waitForTimeout(3000);
+  await d.goto(`${BASE}/workspace/${PID}`); await d.waitForTimeout(4000);
+  await d.getByRole("tab", { name: "Investigación", exact: true }).first().click(); await d.waitForTimeout(3000);
+  const t = await d.locator("main").innerText();
+  console.log("INV tabs:", await d.getByRole("tab").allInnerTexts());
+  console.log("INV preguntas:", (t.match(/.{0,40}preguntas.{0,40}/g) || []).slice(0, 4));
+  await d.getByRole("tab", { name: "Dashboard", exact: true }).first().click(); await d.waitForTimeout(3500);
+  for (const tb of await d.getByRole("tab").all()) console.log("tab", JSON.stringify(await tb.innerText()), await tb.getAttribute("aria-selected"));
+  const board = d.getByRole("region", { name: "Dashboard", exact: true });
+  console.log("board", await board.count(), "kpi", await board.locator(".dashboard-kpi").count(), "regions", await d.getByRole("region").evaluateAll((e) => e.map((x) => x.getAttribute("aria-label"))));
+  console.log("cards relevant", await d.getByText("Hallazgo relevante").count(), "si va", await d.getByRole("button", { name: "Sí va" }).count());
+  await d.goto(`${BASE}/new`); await d.waitForTimeout(1500);
+  await d.getByRole("radio", { name: /Conectar base de datos/ }).click(); await d.waitForTimeout(500);
+  console.log("radios", await d.getByRole("radio").evaluateAll((e) => e.map((x) => x.getAttribute("aria-label") || x.parentElement.innerText.replace(/\s+/g, " ").slice(0, 60))));
+  await b.close();
+})();

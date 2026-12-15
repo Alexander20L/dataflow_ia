@@ -22,3 +22,6 @@ infrastructure/compose/secrets/*
 !infrastructure/compose/secrets/smtp_password.empty
 # Túnel de Cloudflare (infrastructure/compose/tunnel.ps1)
 infrastructure/compose/.tunnel.*
+
+# Cuentas de prueba que crean los scripts de test/ (no se suben).
+test/**/cuenta*.txt

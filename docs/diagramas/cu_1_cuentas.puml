@@ -1,0 +1,33 @@
+@startuml cu_1_cuentas
+!include _estilo.iuml
+title Casos de uso — Cuentas y proyectos
+left to right direction
+
+actor "Visitante" as Visitante
+actor "Analista" as Analista
+actor "Servidor de correo" as Correo #E5E7EB
+
+rectangle "DataFlow AI" {
+  usecase "CU-01 Registrarse" as CU01
+  usecase "Verificar el correo\ncon un código" as VerificarCorreo
+  usecase "CU-02 Iniciar sesión" as CU02
+  usecase "CU-03 Recuperar\nla contraseña" as CU03
+  usecase "Recibir código\npor correo" as RecibirCodigo
+  usecase "CU-04 Gestionar proyectos\n(crear, editar, archivar)" as CU04
+  usecase "CU-05 Cerrar sesión" as CU05
+}
+
+Visitante -- CU01
+Visitante -- CU02
+Visitante -- CU03
+Analista -- CU04
+Analista -- CU05
+
+CU01 ..> VerificarCorreo : <<include>>
+VerificarCorreo ..> RecibirCodigo : <<include>>
+CU03 ..> RecibirCodigo : <<include>>
+
+RecibirCodigo -- Correo
+
+note "El visitante pasa a ser analista al verificar su correo." as NotaVisitante
+@enduml

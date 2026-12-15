@@ -60,7 +60,7 @@ proyecto vacío, opción que la pantalla ofrece a propósito.
   principales. Los meses se leen de `coverage` («N meses seguidos»), que escribe la misma regla.
 - **La última versión es la de número más alto.** En archivos relacionados puede ser una tabla y
   no la vista unida; por eso la lista indica cuántas versiones hay.
-- **`pruebas-de-calidad/**/evidencias/` en `.prettierignore`.** Son salidas generadas que se
+- **`pruebas-de-calidad/**/evidencias/` (hoy `test/**/evidencias/`) en `.prettierignore`.** Son salidas generadas que se
   conservan byte a byte. Los README y `metricas.json` de esa carpeta (PR 58) se formatearon con
   Prettier para que `format:check` pase.
 

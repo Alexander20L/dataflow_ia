@@ -16,4 +16,13 @@ contracts/analysis/v1/schema.json
 contracts/analysis/v1/examples.json
 apps/api/tests/fixtures
 # Fase 39: salidas generadas de las pruebas de calidad; se conservan byte a byte.
-pruebas-de-calidad/**/evidencias/
+test/**/evidencias/
+# Pruebas de los anexos del informe técnico: scripts, resultados y logs tal como se ejecutaron.
+test/documentos/
+test/unitarias/
+test/integracion/
+test/funcionales/
+test/humo/
+test/carga/
+test/caja-negra/escenarios-0.48.2/
+test/caja-blanca/caminos-0.48.2/

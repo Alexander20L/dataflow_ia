@@ -1,0 +1,30 @@
+@startuml cu_4_resultados
+!include _estilo.iuml
+title Casos de uso — Dashboard e informe
+left to right direction
+
+actor "Analista" as Analista
+actor "Anthropic Claude" as Claude #E5E7EB
+
+rectangle "DataFlow AI" {
+  usecase "CU-15 Explorar el dashboard\n(filtros, origen de cada cifra)" as CU15
+  usecase "CU-17 Personalizar el dashboard" as CU17
+  usecase "CU-16 Marcar hallazgos\n«sí va / no va»" as CU16
+  usecase "CU-18 Revisar y aprobar el informe" as CU18
+  usecase "CU-19 Descargar el informe PDF\no exportar CSV" as CU19
+  usecase "Redactar la narrativa\ncon evidencias" as Narrativa
+  usecase "Generar una versión nueva\ndel dashboard e informe" as VersionNueva
+}
+
+Analista -- CU15
+Analista -- CU16
+Analista -- CU17
+Analista -- CU18
+Analista -- CU19
+
+CU16 ..> VersionNueva : <<include>>
+CU18 ..> Narrativa : <<include>>
+CU17 ..> CU15 : <<extend>>
+
+Narrativa -- Claude
+@enduml

@@ -1,0 +1,36 @@
+' Estilo común de los diagramas de DataFlow AI (se incluye con !include _estilo.iuml)
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam ArrowColor #475569
+skinparam ArrowFontSize 11
+skinparam ArrowFontColor #334155
+skinparam BackgroundColor #FFFFFF
+skinparam TitleFontSize 15
+skinparam TitleFontStyle bold
+skinparam NoteBackgroundColor #FEF9C3
+skinparam NoteBorderColor #CA8A04
+skinparam ActorBorderColor #1E3A8A
+skinparam ActorBackgroundColor #DBEAFE
+skinparam ParticipantBorderColor #1E3A8A
+skinparam ParticipantBackgroundColor #EEF2FF
+skinparam SequenceLifeLineBorderColor #94A3B8
+skinparam UsecaseBorderColor #4338CA
+skinparam UsecaseBackgroundColor #EEF2FF
+skinparam ComponentBorderColor #1E3A8A
+skinparam ComponentBackgroundColor #EEF2FF
+skinparam DatabaseBorderColor #1E3A8A
+skinparam DatabaseBackgroundColor #E0E7FF
+skinparam NodeBorderColor #334155
+skinparam NodeBackgroundColor #F8FAFC
+skinparam ClassBorderColor #1E3A8A
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #E0E7FF
+skinparam ActivityBorderColor #1E3A8A
+skinparam ActivityBackgroundColor #EEF2FF
+skinparam ActivityDiamondBorderColor #4338CA
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam PackageBorderColor #64748B
+skinparam PackageBackgroundColor #FFFFFF
+skinparam RectangleBorderColor #64748B

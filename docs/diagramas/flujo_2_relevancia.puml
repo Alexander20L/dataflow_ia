@@ -1,0 +1,69 @@
+@startuml flujo_2_relevancia
+!include _estilo.iuml
+title Flujo 2 — Clasificación de un factor investigado (relevance-v3)
+
+start
+:El motor calcula el factor (consulta «factor»):
+objetivo por grupo con intervalo al 95 % y prueba
+χ² si el objetivo es una tasa, Kruskal-Wallis si es un promedio;
+:Sólo cuentan los grupos con al menos 10 registros;
+if (¿Quedan al menos dos grupos?) then (no)
+  :No concluyente
+  (no se puede comparar); <<#FEE2E2>>
+  stop
+else (sí)
+endif
+if (¿El objetivo es una tasa?) then (sí)
+  :Magnitud = puntos entre el grupo más alto y el más bajo
+  relevante ≥ 10 puntos, secundario ≥ 5 puntos;
+else (no: promedio)
+  :Magnitud = diferencia relativa al promedio de los grupos
+  relevante ≥ 30 %, secundario ≥ 10 %;
+endif
+if (¿Llega al menos a secundario?) then (no)
+  :Descartado
+  (los grupos tienen valores parecidos); <<#F1F5F9>>
+  stop
+else (sí)
+endif
+if (¿Hay prueba estadística y p < 0,05?) then (no)
+  :No concluyente
+  (la diferencia podría deberse al azar); <<#FEE2E2>>
+  stop
+else (sí)
+endif
+if (¿Menos de la mitad de los registros tienen valor?) then (sí)
+  :Baja un nivel por calidad de los datos;
+endif
+if (¿Menos de 30 registros considerados?) then (sí)
+  :Baja un nivel por consistencia;
+endif
+if (¿Quedan llamadas a la IA, máx. 3, presupuesto, máx. 0,20 USD, y tiempo?) then (sí)
+  :La IA juzga el resultado ya calculado
+  (ve hasta 100 filas, no aporta cifras);
+  if (¿La IA no lo considera relevante para el negocio?) then (sí)
+    :Baja un nivel (la IA nunca sube la clase);
+  endif
+else (no)
+  :Se clasifica sólo por reglas;
+endif
+if (¿Sigue como relevante o secundario y queda profundidad?) then (sí)
+  :Comprobaciones con variables de control
+  (consulta «stratified», estandarización indirecta,
+  hasta 2 variables, en el nivel siguiente);
+  if (¿Alguna comprobación dice que la diferencia se explica por el control?) then (sí)
+    :Baja un nivel;
+  endif
+endif
+:Al terminar la investigación: corrección de
+Benjamini-Hochberg sobre todos los valores p (valor q);
+if (¿q < 0,05?) then (no)
+  :No concluyente
+  (deja de ser significativo); <<#FEE2E2>>
+  stop
+else (sí)
+endif
+:Hallazgo con la clase resultante
+(relevante, secundario o descriptivo si bajó de nivel); <<#DCFCE7>>
+stop
+@enduml

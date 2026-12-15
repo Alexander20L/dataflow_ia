@@ -1,0 +1,32 @@
+@startuml c4_m5_comprension
+!include _estilo.iuml
+
+left to right direction
+
+title Módulo de comprensión del negocio (C4 nivel 3)
+
+rectangle "<b>Pestaña Comprensión</b>\n<size:10>[Next.js]</size>\n\nResumen en tarjetas, relaciones por\nfamilia, objetivo y significados." as w_co <<contenedor>> #DBEAFE
+component "<b>Trabajo comprehension</b>\n<size:10>[bootstrap.comprehension_job]</size>\n\nTras la inspección o al corregir." as w_job <<componente>> #EEF2FF
+
+package "comprehension · copilot.comprehension" as limite_modulo {
+  component "<b>comprehension.presentation</b>\n<size:10>[FastAPI · 4 rutas]</size>\n\nLectura, valoración de relaciones,\nsignificados y objetivo." as cp <<componente>> #EEF2FF
+  component "<b>Reglas de comprensión</b>\n<size:10>[comprehension.domain]</size>\n\nbusiness-comprehension-v6:\nclasificación, grano, fórmulas\n(mínimos cuadrados), periodo,\nobjetivo." as cd <<componente>> #EEF2FF
+  component "<b>Medidas de asociación</b>\n<size:10>[comprehension.measures · Polars]</size>\n\nV de Cramér, razón de correlación,\nSpearman sobre todas las filas." as cm <<componente>> #EEF2FF
+  component "<b>IA de comprensión</b>\n<size:10>[copilot.comprehension]</size>\n\nTema, nombres y significados con\nconfianza; sólo nombres y perfil\nagregado." as cai <<componente>> #EEF2FF
+  component "<b>Valoraciones del usuario</b>\n<size:10>[comprehension.infrastructure]</size>\n\ncomprehension_feedback,\ncolumn_meanings, analysis_targets." as ci <<componente>> #EEF2FF
+}
+
+database "<b>Almacén de archivos</b>\n<size:10>[Volumen]</size>" as objetos <<contenedor>> #E0E7FF
+rectangle "<b>Anthropic Claude</b>\n<size:10>[HTTPS]</size>\n\nNunca recibe datos personales." as ia <<sistema externo>> #E5E7EB
+database "<b>PostgreSQL</b>" as pg <<contenedor>> #E0E7FF
+
+w_co --> cp : JSON
+w_job --> cd
+cp --> ci : valora
+cd --> cm : asociaciones
+cd --> objetos : lee la tabla
+cai --> ia : propuesta validada
+ci --> pg : SQL
+cd --> cai
+
+@enduml

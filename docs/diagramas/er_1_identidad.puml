@@ -1,0 +1,111 @@
+@startuml er_1_identidad
+!include _estilo.iuml
+title Modelo entidad-relación — Identidad y proyectos
+hide circle
+skinparam linetype ortho
+
+entity "identity_users" as identity_users {
+  * id : uuid <<PK>>
+  --
+  * email : texto
+  * name : texto
+  * password_hash : texto
+}
+
+entity "identity_sessions" as identity_sessions {
+  * token_hash : texto <<PK>>
+  --
+  * user_id : uuid <<FK>>
+  * csrf_token : texto
+  * expires_at : fecha-hora
+}
+
+entity "identity_email_verifications" as identity_email_verifications {
+  * user_id : uuid <<PK>> <<FK>>
+  --
+  code_hash : texto
+  expires_at : fecha-hora
+  * attempts : entero
+  sent_at : fecha-hora
+  verified_at : fecha-hora
+  * created_at : fecha-hora
+}
+
+entity "identity_password_resets" as identity_password_resets {
+  * user_id : uuid <<PK>> <<FK>>
+  --
+  code_hash : texto
+  expires_at : fecha-hora
+  * attempts : entero
+  sent_at : fecha-hora
+  * created_at : fecha-hora
+}
+
+entity "projects" as projects {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * name : texto
+  * description : texto
+  file_name : texto
+  * status : texto
+  * revision : entero
+  * created_at : fecha-hora
+  * updated_at : fecha-hora
+}
+
+entity "database_copies" as database_copies {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * project_id : uuid <<FK>>
+  * engine : texto
+  * kind : texto
+  * state : texto
+  * server : texto
+  * database_name : texto
+  schema_name : texto
+  tables : entero
+  .. 8 columnas más ..
+}
+
+entity "identity_attempts" as identity_attempts {
+  * id : uuid <<PK>>
+  --
+  * email_key : texto
+  * ip_key : texto
+  * created_at : fecha-hora
+}
+
+entity "database_attempts" as database_attempts {
+  * id : uuid <<PK>>
+  --
+  * user_key : texto
+  * client_key : texto
+  * target_key : texto
+  * succeeded : bool
+  * created_at : fecha-hora
+}
+
+entity "audit_events" as audit_events {
+  * id : uuid <<PK>>
+  --
+  * actor_id : uuid
+  * entity_id : uuid
+  * action : texto
+  * correlation_id : texto
+  * created_at : fecha-hora
+}
+
+identity_users ||--o{ identity_sessions
+identity_users ||--o{ identity_email_verifications
+identity_users ||--o{ identity_password_resets
+identity_users ||--o{ projects : propietario
+projects ||--o{ database_copies
+identity_users ||--o{ database_copies
+
+legend bottom left
+PK clave primaria, FK clave foránea. Pata de gallo = muchos; barra = uno. Gris: tabla de otro dominio (sólo su clave). Generado desde los modelos SQLAlchemy de la API 0.45.0.
+identity_attempts, database_attempts y audit_events guardan huellas, sin FK.
+endlegend
+@enduml

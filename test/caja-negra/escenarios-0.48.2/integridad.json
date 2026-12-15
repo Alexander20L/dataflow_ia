@@ -1,0 +1,51 @@
+[
+  {
+    "id": "I1",
+    "condicion": "Subir y descargar el original de ventas_tiendas_2025.csv",
+    "esperado": "Huella SHA-256 idéntica",
+    "obtenido": "210a72be5572… = 210a72be5572… (300002 bytes)",
+    "estado": "PASA"
+  },
+  {
+    "id": "I2",
+    "condicion": "Subir y descargar el original de personal_rotacion.xlsx",
+    "esperado": "Huella SHA-256 idéntica",
+    "obtenido": "2aec3a1e0f3b… = 2aec3a1e0f3b… (89733 bytes)",
+    "estado": "PASA"
+  },
+  {
+    "id": "I3",
+    "condicion": "Subir y descargar el original de inventario_almacenes.pdf",
+    "esperado": "Huella SHA-256 idéntica",
+    "obtenido": "d638050cbe1e… = d638050cbe1e… (33753 bytes)",
+    "estado": "PASA"
+  },
+  {
+    "id": "I4",
+    "condicion": "Exportar «CSV estándar» y volver a importarlo",
+    "esperado": "Mismas columnas, filas y valores",
+    "obtenido": "4000 = 4000 filas; 11 columnas; primeras 100 filas idénticas",
+    "estado": "PASA"
+  },
+  {
+    "id": "I5",
+    "condicion": "Exportar «Excel regional»",
+    "esperado": "UTF-8 con BOM, separador «;» y saltos CRLF",
+    "obtenido": "BOM: sí; separador «;»: sí; CRLF: sí",
+    "estado": "PASA"
+  },
+  {
+    "id": "I6",
+    "condicion": "Descargar el informe en PDF",
+    "esperado": "Archivo PDF válido con el nombre del informe",
+    "obtenido": "HTTP 200, application/pdf, 67051 bytes, empieza por «%PDF-»: sí, attachment; filename*=UTF-8''informe-ida-v5.pdf",
+    "estado": "PASA"
+  },
+  {
+    "id": "I7",
+    "condicion": "Descargar el original de una versión que no existe",
+    "esperado": "404 sin datos",
+    "obtenido": "HTTP 404 VERSION_NOT_FOUND",
+    "estado": "PASA"
+  }
+]

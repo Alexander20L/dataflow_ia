@@ -1,0 +1,55 @@
+@startuml flujo_1_regional
+!include _estilo.iuml
+title Flujo 1 — Lectura de valores regionales en la ingesta (regional-values-v1)
+
+start
+:Tabla de texto leída del CSV o del Excel
+(en el subproceso de ingesta);
+if (¿Es un CSV?) then (sí)
+  :Convención del archivo = la única que alguna columna
+  prueba por sí sola (coma decimal o punto con miles);
+  note right: si las columnas prueban convenciones opuestas, no hay convención del archivo
+else (no: Excel)
+  :Sin convención del archivo
+  (los números nativos ya son canónicos);
+endif
+while (¿Quedan columnas por revisar?) is (sí)
+  if (¿La columna tiene algún valor?) then (no)
+    :Sin cambios;
+  else (sí)
+    :Calcular las lecturas numéricas completas:
+    canónica, coma decimal, punto con miles
+    (una lectura sólo vale si admite todos los valores);
+    if (¿Hay alguna lectura numérica válida?) then (sí)
+      :Elegir la lectura, por este orden:
+      1) todas dan las mismas cifras
+      2) la convención del archivo
+      3) la canónica;
+      if (¿Se pudo elegir una lectura?) then (no)
+        :Se queda como texto con su motivo
+        (dos lecturas con cifras distintas); <<#FEE2E2>>
+      elseif (¿La elegida es la canónica?) then (sí)
+        :Sin cambios (ya es canónica);
+      else (no)
+        :Reescribir a la celda canónica
+        (número con punto decimal y sin miles); <<#DCFCE7>>
+      endif
+    else (no)
+      if (¿Todos los valores ya son fechas ISO?) then (sí)
+        :Sin cambios;
+      elseif (¿Ningún orden de fecha, d/m/a, m/d/a o a/m/d, admite todos los valores?) then (sí)
+        :Sin cambios (texto normal);
+      elseif (¿Todos los órdenes válidos dan las mismas fechas?) then (sí)
+        :Reescribir a fecha ISO (AAAA-MM-DD); <<#DCFCE7>>
+      else (no)
+        :Se queda como texto con su motivo
+        (ningún día mayor que 12: día/mes o mes/día); <<#FEE2E2>>
+      endif
+    endif
+  endif
+endwhile (no)
+:Escribir el Parquet con la decisión en sus metadatos
+(dataflow:source_reading: convención, columnas
+convertidas y columnas conservadas con su motivo);
+stop
+@enduml

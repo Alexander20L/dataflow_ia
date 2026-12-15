@@ -1,0 +1,61 @@
+@startuml sec_3_investigacion
+!include _estilo.iuml
+title Secuencia 3 — Investigación con propuestas de la IA validadas
+autonumber
+hide footbox
+skinparam sequenceMessageAlign left
+
+control ":ExecutionRunner\n(worker)" as runner
+control ":InvestigationTreeStep\n(exploration.explore)" as step
+control ":Investigator" as inv
+entity ":InvestigationNode" as node
+control ":Motor\n(engine.compute)" as eng
+control ":Juez de IA\n(copilot)" as judge
+participant "IA (Anthropic)" as ia <<sistema externo>>
+database "PostgreSQL" as db
+
+runner -> step : compute(lease, step, source, plazo)
+activate step
+step -> step : rule_plan(comprensión, catálogo): preguntas por reglas
+step -> node ** : crear nodos de nivel 0 (plan)
+step -> inv ** : crear Investigator(catálogo, límites, control, juez)
+step -> inv : run(nodes, results)
+activate inv
+loop por nivel: profundidad 0, 1 y 2
+  loop por cada pregunta pendiente del nivel
+    inv -> db : control(): ¿pausa o cancelación? (investigation_controls)
+    db --> inv : ninguna / pausa / cancelación
+    break pausada, cancelada, plazo de 295 s o 30 nodos alcanzados
+      inv -> inv : finish(estado, resultados, motivo)
+      inv --> step : Outcome reanudable
+    end
+    inv -> eng : compute(query)
+    activate eng
+    eng --> inv : ExploreResult (cifras exactas; prueba chi-cuadrado o Kruskal-Wallis)
+    deactivate eng
+    inv -> node : evaluate(): clase (relevante, a vigilar, no concluyente)
+  end
+  opt quedan llamadas de IA (máx. 3) y presupuesto
+    inv -> judge : judge(resultados del nivel)
+    activate judge
+    judge -> ia : resultados agregados (≤ 100 filas por resultado)
+    activate ia
+    ia --> judge : veredictos y preguntas hijas propuestas
+    deactivate ia
+    judge --> inv : JudgeReply
+    deactivate judge
+    inv -> node : aplicar veredicto (la IA sólo puede rebajar la clase)
+  end
+  inv -> inv : grow(): validate() de cada pregunta hija (explore-v4)
+  alt pregunta hija válida y quedan nodos (máx. 3 hijas por nodo)
+    inv -> node : agregar nodo hijo «pendiente»
+  else no válida
+    inv -> node : registrar como «rechazada» (no se calcula)
+  end
+end
+inv -> inv : finish(): adjust() — corrección de Benjamini-Hochberg
+inv --> step : Outcome(nodos, resultados, motivo de parada)
+deactivate inv
+step --> runner : artefacto «exploration» (árbol, evidencias y clases)
+deactivate step
+@enduml

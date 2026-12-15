@@ -1,0 +1,92 @@
+@startuml proceso_desarrollo
+!include _estilo.iuml
+title Proceso de desarrollo de una fase de DataFlow AI (con la etapa de pruebas)
+
+|Desarrollador|
+start
+:Propuesta corta: contradicciones con el código,
+plan de 1 o 2 etapas y decisiones bloqueantes;
+:Visto bueno («adelante»);
+:Crear la rama de la fase desde develop
+(feat/fase-N-…, fix/… o docs/…);
+repeat
+  repeat
+    :Programar la etapa
+    etapa 1: dominio, migración aditiva, API, OpenAPI y cliente regenerados
+    etapa 2: interfaz, E2E y documentación (phase-N.md, ADR, README);
+    partition #DCFCE7 "Test / Pruebas de calidad" {
+      :Pruebas del área que se toca
+      pytest del módulo, ruff, mypy, npm run typecheck, npm run lint;
+      :Batería completa al final de la etapa
+      pytest + ruff check + ruff format ~--check + mypy
+      + typecheck + lint + build + format:check + contracts:check
+      + export_openapi.py ~--check + test:e2e (Playwright);
+    }
+  repeat while (¿Alguna prueba falla?) is (sí: corregir) not (no)
+repeat while (¿Quedan etapas de la fase?) is (sí) not (no)
+if (¿develop avanzó desde que se creó la rama?) then (sí)
+  :Integrar develop en la rama;
+  :Repetir la batería completa; <<#DCFCE7>>
+else (no)
+endif
+:Resumen final y una sola confirmación del usuario;
+:Commit convencional en español
+p. ej. feat(fase-N): …;
+repeat
+:git push de la rama y PR hacia develop
+(cada flujo de CI se lanza si el cambio toca sus rutas);
+  |GitHub Actions|
+  partition #DCFCE7 "Test / CI del PR (pruebas automáticas)" {
+    fork
+      :Backend (api.yml)
+      PostgreSQL 17 de servicio, ruff check,
+      ruff format ~--check, mypy, alembic upgrade head
+      y alembic check, pytest, export_openapi.py ~--check,
+      cliente regenerado sin diferencias;
+    fork again
+      :Frontend (web.yml)
+      lint, typecheck, build y
+      E2E con Playwright (Chromium) sobre dataflow_e2e;
+    fork again
+      :Contratos de análisis (analysis-contracts.yml)
+      npm run contracts:check;
+    end fork
+  }
+  |Desarrollador|
+repeat while (¿CI en rojo?) is (sí: corregir y volver a empujar) not (no)
+:Revisión del PR y fusión en develop (la decide el usuario);
+:PR develop → main (vuelve a pasar el CI)
+y fusión en main;
+|GitHub Actions|
+:deploy.yml (push en main)
+job «images»: compila las imágenes de la API y la web
+y las publica en GHCR con la etiqueta del commit;
+:job «deploy» (entorno production)
+clave SSH, rsync de infrastructure/ al servidor,
+docker login ghcr.io y deploy.sh por SSH;
+|Producción|
+:deploy.sh: docker compose pull api web
+con la versión = commit;
+:docker compose up -d ~--wait
+(la API aplica las migraciones antes de escuchar);
+if (¿Los servicios arrancan sanos en 300 s?) then (no)
+  :Vuelve a la versión anterior
+  y el despliegue falla (exit 1); <<#FEE2E2>>
+  stop
+else (sí)
+endif
+:Reinicia el cortafuegos de salida del conector;
+partition #DCFCE7 "Test / Prueba de humo en producción" {
+  :GET https://dominio/api/v1/auth/me
+  hasta 30 veces, cada 5 s
+  (HTTPS → Caddy → web → API);
+}
+if (¿Responde 401 sin sesión?) then (sí)
+  :Limpia imágenes antiguas;
+  :Versión desplegada; <<#DCFCE7>>
+  stop
+else (no)
+  :Despliegue fallido (exit 1); <<#FEE2E2>>
+  stop
+endif
+@enduml

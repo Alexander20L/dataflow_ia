@@ -1,0 +1,106 @@
+{
+ "seasonal_months": {
+  "stmts": 2,
+  "miss": 0,
+  "br": 0,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\modules\\delivery\\report.py"
+ },
+ "insight_class": {
+  "stmts": 5,
+  "miss": 0,
+  "br": 4,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\modules\\delivery\\report.py"
+ },
+ "as_date": {
+  "stmts": 12,
+  "miss": 0,
+  "br": 8,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\platform\\regional.py"
+ },
+ "quartile_bands": {
+  "stmts": 13,
+  "miss": 0,
+  "br": 6,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\modules\\exploration\\engine.py"
+ },
+ "quartile_bands.limit": {
+  "stmts": 1,
+  "miss": 0,
+  "br": 0,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\modules\\exploration\\engine.py"
+ },
+ "IdentityService.authenticate": {
+  "stmts": 29,
+  "miss": 0,
+  "br": 14,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\modules\\identity\\application.py"
+ },
+ "IdentityService.unverified": {
+  "stmts": 2,
+  "miss": 0,
+  "br": 0,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\modules\\identity\\application.py"
+ },
+ "embedded_ipv4": {
+  "stmts": 9,
+  "miss": 0,
+  "br": 8,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\platform\\destinations.py"
+ },
+ "is_public": {
+  "stmts": 8,
+  "miss": 0,
+  "br": 2,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\platform\\destinations.py"
+ },
+ "decide": {
+  "stmts": 12,
+  "miss": 0,
+  "br": 10,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\platform\\destinations.py"
+ },
+ "calendar": {
+  "stmts": 4,
+  "miss": 0,
+  "br": 0,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\platform\\regional.py"
+ },
+ "median": {
+  "stmts": 7,
+  "miss": 0,
+  "br": 4,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\platform\\timing.py"
+ },
+ "date_role": {
+  "stmts": 3,
+  "miss": 0,
+  "br": 2,
+  "brmiss": 0,
+  "pct": 100.0,
+  "file": "src\\dataflow\\platform\\timing.py"
+ }
+}
