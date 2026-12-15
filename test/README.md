@@ -15,6 +15,7 @@ test/
 ├── funcionales/         40 casos de historias de usuario (Playwright)
 ├── humo/                16 comprobaciones sobre el despliegue en Docker (Playwright)
 ├── carga/               9 escenarios de usuarios concurrentes (httpx asíncrono)
+├── evaluacion/          experimentos A a E de la Sección 5 del informe técnico (scripts y JSON)
 ├── comun/               entorno y servidores de prueba compartidos (CN/CB)
 ├── plan-de-pruebas.xlsx matriz de pruebas
 └── requirements.txt     herramientas sólo de calidad
@@ -31,6 +32,12 @@ test/
 | Funcionales | Anexo - Documento de Pruebas Funcionales    | `funcionales/funcional2.js`, `repetir2.cjs`   | `resultados.json`, `ejecucion2.log`, `shots/`             | 40/40                                         |
 | Humo        | Anexo - Documento de Pruebas de Humo        | `humo/humo.js`                                | `resultados.json`, `ejecucion.log`, `shots/`              | 16/16 en 112,6 s                              |
 | Carga       | Anexo - Documento de Pruebas de Carga       | `carga/preparar.py`, `carga/cargar.py`        | `resultados/PC-*.json`, `metricas.json`, `ejecucion.log`  | 7 pasan, 1 observado, 1 falla (de 9)          |
+
+La **evaluación de la Sección 5** del informe técnico (experimentos A a E) está en `evaluacion/`:
+`comun.py` y `expA.py` … `expE.py` miden contra una API aislada (puerto 8011, base
+`dataflow_bench_048`, `DATAFLOW_AI_PROVIDER=fake`), escriben su JSON en `resultados/` (API 0.48.2;
+`resultados_045/` guarda la corrida de la 0.45.0) y `build_seccion5.py` regenera las tablas y las
+figuras. Los pasos están en el Anexo D del informe.
 
 Las ejecuciones anteriores se conservan (`*_pasada1`, `*_pasada2`, `resultados-antes.json`,
 `ejecucion2_falla_guion.log`) para que se vea qué falló y cómo se corrigió. Los `build_*.py` vuelven

@@ -1,0 +1,87 @@
+21:45:16
+nula     1: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     2: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     3: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     4: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     5: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     6: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     7: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     8: efecto=None detectado=False evaluó=False FP=0/7 hipótesis=7
+nula     9: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     10: efecto=None detectado=False evaluó=False FP=0/7 hipótesis=7
+nula     11: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     12: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     13: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     14: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     15: efecto=None detectado=False evaluó=False FP=0/7 hipótesis=7
+nula     16: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     17: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     18: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+nula     19: efecto=None detectado=False evaluó=False FP=0/7 hipótesis=7
+nula     20: efecto=None detectado=False evaluó=False FP=1/8 hipótesis=8
+pequeño  1: efecto=region detectado=True evaluó=True FP=0/5 hipótesis=8
+pequeño  2: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+pequeño  3: efecto=canal detectado=False evaluó=True FP=0/5 hipótesis=7
+pequeño  4: efecto=region detectado=True evaluó=True FP=0/5 hipótesis=8
+pequeño  5: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+pequeño  6: efecto=region detectado=False evaluó=True FP=0/5 hipótesis=7
+pequeño  7: efecto=region detectado=False evaluó=True FP=0/5 hipótesis=7
+pequeño  8: efecto=segmento detectado=False evaluó=True FP=1/7 hipótesis=8
+pequeño  9: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+pequeño  10: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+pequeño  11: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+pequeño  12: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+pequeño  13: efecto=turno detectado=False evaluó=True FP=1/6 hipótesis=8
+pequeño  14: efecto=turno detectado=False evaluó=True FP=0/5 hipótesis=7
+pequeño  15: efecto=canal detectado=False evaluó=True FP=0/5 hipótesis=7
+pequeño  16: efecto=turno detectado=False evaluó=True FP=1/6 hipótesis=8
+pequeño  17: efecto=region detectado=False evaluó=True FP=0/5 hipótesis=8
+pequeño  18: efecto=region detectado=True evaluó=True FP=0/5 hipótesis=8
+pequeño  19: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+pequeño  20: efecto=segmento detectado=False evaluó=True FP=0/6 hipótesis=7
+mediano  1: efecto=turno detectado=False evaluó=True FP=1/6 hipótesis=8
+mediano  2: efecto=turno detectado=False evaluó=True FP=1/6 hipótesis=8
+mediano  3: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+mediano  4: efecto=region detectado=True evaluó=True FP=0/5 hipótesis=8
+mediano  5: efecto=region detectado=False evaluó=True FP=0/5 hipótesis=7
+mediano  6: efecto=region detectado=True evaluó=True FP=0/5 hipótesis=8
+mediano  7: efecto=turno detectado=False evaluó=True FP=1/6 hipótesis=8
+mediano  8: efecto=canal detectado=False evaluó=True FP=0/5 hipótesis=7
+mediano  9: efecto=region detectado=True evaluó=True FP=0/5 hipótesis=8
+mediano  10: efecto=region detectado=False evaluó=True FP=0/5 hipótesis=7
+mediano  11: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+mediano  12: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+mediano  13: efecto=region detectado=False evaluó=True FP=0/5 hipótesis=7
+mediano  14: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+mediano  15: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+mediano  16: efecto=region detectado=False evaluó=True FP=0/5 hipótesis=7
+mediano  17: efecto=segmento detectado=False evaluó=True FP=0/6 hipótesis=7
+mediano  18: efecto=region detectado=True evaluó=True FP=0/5 hipótesis=8
+mediano  19: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+mediano  20: efecto=canal detectado=False evaluó=True FP=0/5 hipótesis=7
+grande   1: efecto=segmento detectado=False evaluó=True FP=1/7 hipótesis=8
+grande   2: efecto=segmento detectado=False evaluó=True FP=1/7 hipótesis=8
+grande   3: efecto=segmento detectado=False evaluó=True FP=1/7 hipótesis=8
+grande   4: efecto=canal detectado=False evaluó=True FP=0/5 hipótesis=7
+grande   5: efecto=region detectado=True evaluó=True FP=0/5 hipótesis=8
+grande   6: efecto=segmento detectado=False evaluó=True FP=0/6 hipótesis=7
+grande   7: efecto=turno detectado=False evaluó=True FP=1/8 hipótesis=10
+grande   8: efecto=segmento detectado=False evaluó=True FP=0/6 hipótesis=7
+grande   9: efecto=turno detectado=False evaluó=True FP=1/6 hipótesis=8
+grande   10: efecto=segmento detectado=False evaluó=True FP=1/7 hipótesis=8
+grande   11: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+grande   12: efecto=region detectado=True evaluó=True FP=0/5 hipótesis=8
+grande   13: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+grande   14: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+grande   15: efecto=segmento detectado=False evaluó=True FP=0/6 hipótesis=7
+grande   16: efecto=segmento detectado=False evaluó=True FP=0/6 hipótesis=7
+grande   17: efecto=turno detectado=False evaluó=True FP=1/8 hipótesis=10
+grande   18: efecto=turno detectado=False evaluó=True FP=0/7 hipótesis=9
+grande   19: efecto=turno detectado=False evaluó=True FP=1/9 hipótesis=11
+grande   20: efecto=canal detectado=False evaluó=True FP=1/6 hipótesis=8
+nula     — | FP 0/80 = 0.000 IC95 [0.000, 0.046] | épsilon² medio del efecto None
+pequeño  sensibilidad 17/20 = 0.85 IC95 [0.64, 0.95] | FP 1/60 = 0.017 IC95 [0.003, 0.089] | épsilon² medio del efecto 0.00934
+mediano  sensibilidad 20/20 = 1.00 IC95 [0.84, 1.00] | FP 2/60 = 0.033 IC95 [0.009, 0.114] | épsilon² medio del efecto 0.04561
+grande   sensibilidad 20/20 = 1.00 IC95 [0.84, 1.00] | FP 1/60 = 0.017 IC95 [0.003, 0.089] | épsilon² medio del efecto 0.10019499999999999
+Especificidad global 0.985 (256/260)
+21:55:40

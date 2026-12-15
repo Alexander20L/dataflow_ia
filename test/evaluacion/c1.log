@@ -1,0 +1,39 @@
+ventas      español   9/9
+ventas      inglés    9/9
+ventas      genérico  7/9
+educacion   español   8/8
+educacion   inglés    8/8
+educacion   genérico  8/8
+salud       español   8/8
+salud       inglés    8/8
+salud       genérico  7/8
+rrhh        español   6/7
+rrhh        inglés    6/7
+rrhh        genérico  5/7
+inventario  español   7/7
+inventario  inglés    7/7
+inventario  genérico  7/7
+logistica   español   8/8
+logistica   inglés    8/8
+logistica   genérico  7/8
+GLOBAL exactitud 0.943 macro-F1 0.917
+español exactitud 0.979 macro-F1 0.954
+inglés exactitud 0.979 macro-F1 0.954
+genérico exactitud 0.872 macro-F1 0.815
+  identificador P 1.000 R 0.762 F1 0.865 (n=21)
+  tiempo        P 1.000 R 1.000 F1 1.000 (n=18)
+  medida        P 0.906 R 1.000 F1 0.950 (n=48)
+  categórica    P 0.938 R 1.000 F1 0.968 (n=45)
+  texto         P 1.000 R 0.667 F1 0.800 (n=9)
+  error: ('ventas', 'genérico', 'c1', 'identificador', 'medida')
+  error: ('ventas', 'genérico', 'c3', 'identificador', 'medida')
+  error: ('salud', 'genérico', 'c1', 'identificador', 'medida')
+  error: ('rrhh', 'español', 'nombre', 'texto', 'categórica')
+  error: ('rrhh', 'inglés', 'full_name', 'texto', 'categórica')
+  error: ('rrhh', 'genérico', 'c1', 'identificador', 'medida')
+  error: ('rrhh', 'genérico', 'c2', 'texto', 'categórica')
+  error: ('logistica', 'genérico', 'c1', 'identificador', 'medida')
+
+real	2m25.069s
+user	0m0.000s
+sys	0m0.015s

@@ -1,0 +1,6596 @@
+[
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 1,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 2,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 3,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 4,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 5,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 6,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 7,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 8,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 7,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 9,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 10,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 7,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 11,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 12,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 13,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 14,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 15,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 7,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 16,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 17,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 18,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 19,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 7,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "nula",
+    "d": 0.0,
+    "rep": 20,
+    "efecto_en": null,
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": false
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 1,
+    "efecto_en": "region",
+    "detectado": true,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 2,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 3,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 4,
+    "efecto_en": "region",
+    "detectado": true,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 5,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 6,
+    "efecto_en": "region",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 7,
+    "efecto_en": "region",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 8,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 7,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 9,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 10,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 11,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 12,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 13,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": true
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 14,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": true
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 15,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 16,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": true
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 17,
+    "efecto_en": "region",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "secondary",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 18,
+    "efecto_en": "region",
+    "detectado": true,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 19,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "pequeño",
+    "d": 0.2,
+    "rep": 20,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 1,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": true
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 2,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": true
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 3,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 4,
+    "efecto_en": "region",
+    "detectado": true,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 5,
+    "efecto_en": "region",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 6,
+    "efecto_en": "region",
+    "detectado": true,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 7,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": true
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 8,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 9,
+    "efecto_en": "region",
+    "detectado": true,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 10,
+    "efecto_en": "region",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 11,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 12,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 13,
+    "efecto_en": "region",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 14,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 15,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 16,
+    "efecto_en": "region",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 17,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 18,
+    "efecto_en": "region",
+    "detectado": true,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 19,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "mediano",
+    "d": 0.5,
+    "rep": 20,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 1,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 7,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 2,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 7,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 3,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 7,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 4,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 5,
+    "efecto_en": "region",
+    "detectado": true,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 6,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 7,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "secondary",
+        "plantado": true
+      },
+      {
+        "medida": "unidades",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 8,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 9,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": true
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 10,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 7,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 11,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 12,
+    "efecto_en": "region",
+    "detectado": true,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 5,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 13,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 14,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 15,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 16,
+    "efecto_en": "segmento",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 17,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "secondary",
+        "plantado": true
+      },
+      {
+        "medida": "unidades",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 8,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 18,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "secondary",
+        "plantado": true
+      },
+      {
+        "medida": "unidades",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 0,
+    "hipotesis_sin_efecto": 7,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 19,
+    "efecto_en": "turno",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "secondary",
+        "plantado": true
+      },
+      {
+        "medida": "unidades",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "secondary",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 9,
+    "evaluo_plantado": true
+  },
+  {
+    "condicion": "grande",
+    "d": 0.8,
+    "rep": 20,
+    "efecto_en": "canal",
+    "detectado": false,
+    "hipotesis": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "period_change",
+        "clase": "relevant",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "factor",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "tipo": "factor",
+        "clase": "discarded",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "tipo": "top",
+        "clase": "descriptive",
+        "plantado": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "tipo": "aggregate",
+        "clase": "discarded",
+        "plantado": false
+      }
+    ],
+    "falsos_positivos": 1,
+    "hipotesis_sin_efecto": 6,
+    "evaluo_plantado": true
+  }
+]
