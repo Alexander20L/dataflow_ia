@@ -1,0 +1,34 @@
+@startuml c4_m6_investigacion
+!include _estilo.iuml
+
+left to right direction
+
+title Módulo de investigación (C4 nivel 3)
+
+rectangle "<b>Pestaña Investigación</b>\n<size:10>[Next.js]</size>\n\nPlan en tarjetas, árbol, evidencias,\nclasificación; pausar y reanudar." as w_inv <<contenedor>> #DBEAFE
+component "<b>Trabajo exploration</b>\n<size:10>[bootstrap.exploration_job]</size>\n\nTras la comprensión." as w_job <<componente>> #EEF2FF
+
+package "exploration · copilot.exploration" as limite_modulo {
+  component "<b>exploration.presentation</b>\n<size:10>[FastAPI · 3 rutas]</size>\n\nInvestigación, historial y control\n(pausa, cancelación)." as ep <<componente>> #EEF2FF
+  component "<b>Ciclo acotado</b>\n<size:10>[exploration.investigator]</size>\n\nPuertos; 20 nodos, 295 s y 0,20 USD\ncomo máximo; la IA sólo rebaja y\npropone hijos validados." as inv <<componente>> #EEF2FF
+  component "<b>Plan y relevancia</b>\n<size:10>[exploration.plan]</size>\n\ninvestigation-v4: hipótesis por\nreglas; relevance-v3 (magnitud, p <\n0,05, BH)." as plan <<componente>> #EEF2FF
+  component "<b>Motor exacto</b>\n<size:10>[exploration.engine · Polars]</size>\n\nexplore-v4: evolución, factor,\nestratificado, tasas, cohortes sobre\ntodas las filas." as eng <<componente>> #EEF2FF
+  component "<b>Estadística</b>\n<size:10>[exploration.statistics]</size>\n\nKruskal-Wallis, χ², intervalos y\nBenjamini-Hochberg en Python puro." as st <<componente>> #EEF2FF
+  component "<b>IA de la investigación</b>\n<size:10>[copilot.exploration]</size>\n\nPropone consultas válidas y juzga\ncon ≤ 100 filas por resultado." as eai <<componente>> #EEF2FF
+}
+
+database "<b>PostgreSQL</b>" as pg <<contenedor>> #E0E7FF
+database "<b>Almacén de archivos</b>\n<size:10>[Volumen]</size>" as objetos <<contenedor>> #E0E7FF
+rectangle "<b>Anthropic Claude</b>\n<size:10>[HTTPS]</size>\n\nPropuestas y juicio." as ia <<sistema externo>> #E5E7EB
+
+w_inv --> ep : JSON
+w_job --> inv
+inv --> plan
+inv --> eng : consultas
+plan --> st : pruebas
+eng --> objetos : lee Parquet
+inv --> pg : controles (pausa, cancelación)
+eai --> ia : HTTPS
+inv --> eai
+
+@enduml

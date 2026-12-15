@@ -1,0 +1,49 @@
+@startuml despliegue
+!include _estilo.iuml
+
+title Diagrama de despliegue en producción — DataFlow AI
+
+actor "<b>Analista</b>\n<size:10>[Navegador]</size>\n\nEntra por HTTPS al dominio." as usuario <<persona>>
+
+node "<b>GitHub Actions — Pruebas (CI)</b>\n<size:10>[api.yml · web.yml (en cada push y pull request)]</size>\n\nBackend: ruff check y ruff format ~--check,\nmypy, alembic upgrade head y alembic check,\npytest, export_openapi.py ~--check y cliente\nregenerado sin cambios. Frontend: lint,\ntypecheck, build y test:e2e con Playwright\n(Chromium). PostgreSQL 17 como servicio." as ci <<sistema externo>> #E5E7EB
+node "<b>GitHub Actions</b>\n<size:10>[deploy.yml]</size>\n\nAl fusionar en main: construye las\nimágenes, las publica en GHCR y\ndespliega por SSH." as gh <<sistema externo>> #E5E7EB
+node "<b>GitHub Container Registry</b>\n<size:10>[ghcr.io]</size>\n\nImágenes api y web con la versión." as ghcr <<sistema externo>> #E5E7EB
+
+node "VPS Linux — Ubuntu 24.04 · 4 vCPU · 8 GB · 80 GB (p. ej. Hetzner CX32)\nufw, fail2ban, actualizaciones automáticas, swap 4 GB" as vps {
+  node "Docker Compose (compose.yaml + compose.production.yaml)" as compose {
+    node "<b>Caddy</b>\n<size:10>[caddy:2.10 · puertos 80/443]</size>\n\nTLS automático (Let's Encrypt); red\nedge." as caddy <<contenedor>> #DBEAFE
+    node "<b>web</b>\n<size:10>[Next.js (imagen GHCR)]</size>\n\nInterfaz y proxy /api; redes edge y\nbackend." as web <<contenedor>> #DBEAFE
+    artifact "<b>Secretos de Docker</b>\n<size:10>[/opt/dataflow/secrets]</size>\n\nClave de IA, contraseña SMTP y token\ndel conector (nunca en variables)." as sec <<componente>> #EEF2FF
+    node "<b>api</b>\n<size:10>[FastAPI · uvicorn · 1,5 GB]</size>\n\n72 rutas; ~--limit-concurrency 32;\nmigra al arrancar." as api <<contenedor>> #DBEAFE
+    node "<b>worker</b>\n<size:10>[Mismo código · 2 CPU · 3 GB]</size>\n\nCola (13 tipos de trabajo) y\nsubproceso de ingesta." as worker <<contenedor>> #DBEAFE
+    node "<b>connector</b>\n<size:10>[Perfil public-databases · 1 CPU · 1 GB]</size>\n\nCopia bases públicas; red egress con\ncortafuegos." as con <<contenedor>> #DBEAFE
+    database "<b>Almacén de archivos</b>\n<size:10>[Volumen Docker]</size>\n\nOriginales, Parquet, artefactos." as obj <<contenedor>> #E0E7FF
+    database "<b>postgres</b>\n<size:10>[PostgreSQL 17 · sin puertos]</size>\n\nVolumen persistente; 59 tablas." as pg <<contenedor>> #E0E7FF
+  }
+  artifact "<b>Copias de seguridad</b>\n<size:10>[systemd · 03:30 UTC]</size>\n\npg_dump + archivos, 14 días;\nopcional a Storage Box/S3." as bk <<componente>> #EEF2FF
+  artifact "<b>Cortafuegos de salida</b>\n<size:10>[systemd · iptables DOCKER-USER]</size>\n\nEl conector sólo llega a direcciones\npúblicas." as fw <<componente>> #EEF2FF
+}
+
+node "<b>Servidor de correo</b>\n<size:10>[SMTP (STARTTLS)]</size>\n\nCódigos de verificación y de\ncontraseña." as smtp <<sistema externo>> #E5E7EB
+node "<b>Anthropic Claude</b>\n<size:10>[API HTTPS]</size>\n\nJuicio y propuestas; nunca calcula." as ia <<sistema externo>> #E5E7EB
+database "<b>Bases de la organización</b>\n<size:10>[PostgreSQL · SQL Server]</size>\n\nFuentes de sólo lectura." as bd <<sistema externo>> #E5E7EB
+
+usuario --> caddy : HTTPS 443
+caddy --> web : HTTP [edge]
+web --> api : HTTP [backend]
+api --> pg : SQL
+worker --> pg : Reclama trabajos y publica
+worker --> obj : Parquet
+api ..> con : Copias [token]
+worker --> ia : HTTPS
+api --> smtp : SMTP
+con ..> bd : TLS [egress]
+ci --> gh : pull request con las pruebas en\nverde, fusionado en main
+gh --> ghcr : push
+gh --> web : SSH: deploy.sh (rsync + compose\npull/up)
+ghcr --> api : docker pull
+bk ..> pg : pg_dump
+
+caption Fuentes: infrastructure/compose/compose.yaml y compose.production.yaml, infrastructure/production/ y .github/workflows/api.yml, web.yml y deploy.yml. Sin servidor propio, la misma pila puede publicarse desde un equipo con Cloudflare Tunnel (tunnel.ps1).
+
+@enduml

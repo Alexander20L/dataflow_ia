@@ -1,0 +1,106 @@
+[
+ {
+  "id": "PU-01",
+  "file": "test_tabular_types.py",
+  "name": "test_canonical_cells_follow_execution_contract",
+  "start": 46,
+  "end": 57,
+  "params": false
+ },
+ {
+  "id": "PU-02",
+  "file": "test_cleaning_cast.py",
+  "name": "test_decimal_dot_quantizes_half_even",
+  "start": 91,
+  "end": 115,
+  "params": true
+ },
+ {
+  "id": "PU-03",
+  "file": "test_planning_domain.py",
+  "name": "test_duplicate_step_id",
+  "start": 174,
+  "end": 177,
+  "params": false
+ },
+ {
+  "id": "PU-04",
+  "file": "test_quality_rules.py",
+  "name": "test_invalid_drafts",
+  "start": 162,
+  "end": 205,
+  "params": true
+ },
+ {
+  "id": "PU-05",
+  "file": "test_analytics_comparisons.py",
+  "name": "test_change_arithmetic_is_exact_half_even_and_relative_to_absolute_base",
+  "start": 341,
+  "end": 367,
+  "params": false
+ },
+ {
+  "id": "PU-06",
+  "file": "test_phase28_criteria.py",
+  "name": "test_a_date_describes_the_record_or_records_events",
+  "start": 37,
+  "end": 44,
+  "params": false
+ },
+ {
+  "id": "PU-07",
+  "file": "test_phase29_target.py",
+  "name": "test_distributions_match_reference_values",
+  "start": 41,
+  "end": 49,
+  "params": false
+ },
+ {
+  "id": "PU-08",
+  "file": "test_phase31_related.py",
+  "name": "test_values_without_a_match_prevent_the_join_and_say_how_many",
+  "start": 160,
+  "end": 169,
+  "params": false
+ },
+ {
+  "id": "PU-09",
+  "file": "test_phase32_public_databases.py",
+  "name": "test_public_mode_refuses_every_non_public_address",
+  "start": 55,
+  "end": 81,
+  "params": true
+ },
+ {
+  "id": "PU-10",
+  "file": "test_phase24_comprehension.py",
+  "name": "test_measures_are_never_summed_unless_proven_additive",
+  "start": 117,
+  "end": 133,
+  "params": false
+ },
+ {
+  "id": "PU-11",
+  "file": "test_phase24b_meanings.py",
+  "name": "test_report_shows_at_most_three_decimals",
+  "start": 143,
+  "end": 160,
+  "params": true
+ },
+ {
+  "id": "PU-12",
+  "file": "test_phase39_test_plan_fixes.py",
+  "name": "test_seasonality_needs_three_cycles_to_be_relevant",
+  "start": 93,
+  "end": 100,
+  "params": false
+ },
+ {
+  "id": "PU-13",
+  "file": "test_architecture.py",
+  "name": "test_domain_and_application_do_not_import_infrastructure",
+  "start": 15,
+  "end": 28,
+  "params": false
+ }
+]

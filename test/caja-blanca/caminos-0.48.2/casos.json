@@ -1,0 +1,533 @@
+[
+ {
+  "esc": "authenticate",
+  "camino": "C1",
+  "recorrido": "1-2-3",
+  "entrada": "Intento por encima del límite (record_attempt = False)",
+  "esperado": "RATE_LIMITED (429)",
+  "obtenido": "RATE_LIMITED (429)",
+  "ok": true
+ },
+ {
+  "esc": "authenticate",
+  "camino": "C2",
+  "recorrido": "1-2-4-5-6",
+  "entrada": "Registro con un correo ya existente",
+  "esperado": "ACCOUNT_UNAVAILABLE (409)",
+  "obtenido": "ACCOUNT_UNAVAILABLE (409)",
+  "ok": true
+ },
+ {
+  "esc": "authenticate",
+  "camino": "C3",
+  "recorrido": "1-2-4-5-7-8-16-18-21",
+  "entrada": "Registro de un correo nuevo, sin verificación obligatoria",
+  "esperado": "cuenta creada y sesión verificada",
+  "obtenido": "cuenta creada y sesión verificada",
+  "ok": true
+ },
+ {
+  "esc": "authenticate",
+  "camino": "C4",
+  "recorrido": "1-2-4-5-7-8-9-16-17-18-19-21",
+  "entrada": "Registro con verificación obligatoria; el correo sale",
+  "esperado": "cuenta creada y sesión sin verificar, código enviado",
+  "obtenido": "cuenta creada y sesión sin verificar, código enviado",
+  "ok": true
+ },
+ {
+  "esc": "authenticate",
+  "camino": "C5",
+  "recorrido": "1-2-4-5-7-8-9-16-17-18-19-20-21",
+  "entrada": "Registro con verificación obligatoria; el correo falla",
+  "esperado": "cuenta creada y sesión sin verificar, código no enviado",
+  "obtenido": "cuenta creada y sesión sin verificar, código no enviado",
+  "ok": true
+ },
+ {
+  "esc": "authenticate",
+  "camino": "C6",
+  "recorrido": "1-2-4-10-12-13-14",
+  "entrada": "Inicio de sesión con un correo no registrado",
+  "esperado": "INVALID_CREDENTIALS (401)",
+  "obtenido": "INVALID_CREDENTIALS (401)",
+  "ok": true
+ },
+ {
+  "esc": "authenticate",
+  "camino": "C7",
+  "recorrido": "1-2-4-10-11-13-14",
+  "entrada": "Inicio de sesión con contraseña incorrecta",
+  "esperado": "INVALID_CREDENTIALS (401)",
+  "obtenido": "INVALID_CREDENTIALS (401)",
+  "ok": true
+ },
+ {
+  "esc": "authenticate",
+  "camino": "C8",
+  "recorrido": "1-2-4-10-11-13-15-16-18-21",
+  "entrada": "Inicio de sesión correcto, correo verificado",
+  "esperado": "sesión verificada",
+  "obtenido": "sesión verificada",
+  "ok": true
+ },
+ {
+  "esc": "authenticate",
+  "camino": "C9",
+  "recorrido": "1-2-4-10-11-13-15-16-17-18-21",
+  "entrada": "Inicio de sesión correcto, correo SIN verificar (Fase 39.2)",
+  "esperado": "sesión sin verificar",
+  "obtenido": "sesión sin verificar",
+  "ok": true
+ },
+ {
+  "esc": "authenticate",
+  "camino": "C10",
+  "recorrido": "1-2-4-10-11-13-15-16-18-21 (sin fila)",
+  "entrada": "Inicio de sesión correcto, cuenta anterior a la verificación (sin fila)",
+  "esperado": "sesión verificada",
+  "obtenido": "sesión verificada",
+  "ok": true
+ },
+ {
+  "esc": "as_date",
+  "camino": "C1",
+  "recorrido": "1-2-3-4",
+  "entrada": "«15/03/2024» con orden año-mes-día",
+  "esperado": "None",
+  "obtenido": "None",
+  "ok": true
+ },
+ {
+  "esc": "as_date",
+  "camino": "C2",
+  "recorrido": "1-2-3-5",
+  "entrada": "«2024/03/15» con orden año-mes-día",
+  "esperado": "2024-03-15",
+  "obtenido": "2024-03-15",
+  "ok": true
+ },
+ {
+  "esc": "as_date",
+  "camino": "C3",
+  "recorrido": "1-6-7-8",
+  "entrada": "«2024/03/15» con orden día-mes-año",
+  "esperado": "None",
+  "obtenido": "None",
+  "ok": true
+ },
+ {
+  "esc": "as_date",
+  "camino": "C4",
+  "recorrido": "1-6-7-9-10-11",
+  "entrada": "«15/03/2024» con orden día-mes-año",
+  "esperado": "2024-03-15",
+  "obtenido": "2024-03-15",
+  "ok": true
+ },
+ {
+  "esc": "as_date",
+  "camino": "C5",
+  "recorrido": "1-6-7-9-10-12",
+  "entrada": "«03/15/2024» con orden mes-día-año",
+  "esperado": "2024-03-15",
+  "obtenido": "2024-03-15",
+  "ok": true
+ },
+ {
+  "esc": "as_date",
+  "camino": "C6",
+  "recorrido": "calendar: excepción",
+  "entrada": "«31/02/2024» (fecha imposible)",
+  "esperado": "None",
+  "obtenido": "None",
+  "ok": true
+ },
+ {
+  "esc": "as_date",
+  "camino": "C7",
+  "recorrido": "calendar: año < 1",
+  "entrada": "«15/03/0000» (año cero)",
+  "esperado": "None",
+  "obtenido": "None",
+  "ok": true
+ },
+ {
+  "esc": "date_role",
+  "camino": "C1",
+  "recorrido": "1-2-3-4-5-6",
+  "entrada": "Sin clave única; meses [1, 1, 1]",
+  "esperado": "events",
+  "obtenido": "events",
+  "ok": true
+ },
+ {
+  "esc": "date_role",
+  "camino": "C2",
+  "recorrido": "1-2-3-6",
+  "entrada": "Clave única; sin meses []",
+  "esperado": "events",
+  "obtenido": "events",
+  "ok": true
+ },
+ {
+  "esc": "date_role",
+  "camino": "C3",
+  "recorrido": "1-2-3-4-6",
+  "entrada": "Clave única; meses [3, 4, 5] (mediana 4)",
+  "esperado": "events",
+  "obtenido": "events",
+  "ok": true
+ },
+ {
+  "esc": "date_role",
+  "camino": "C4",
+  "recorrido": "1-2-3-4-5",
+  "entrada": "Clave única; meses [1, 1, 2] (mediana 1)",
+  "esperado": "attribute",
+  "obtenido": "attribute",
+  "ok": true
+ },
+ {
+  "esc": "date_role",
+  "camino": "M1",
+  "recorrido": "median: lista vacía",
+  "entrada": "median([])",
+  "esperado": "0.0",
+  "obtenido": "0.0",
+  "ok": true
+ },
+ {
+  "esc": "date_role",
+  "camino": "M2",
+  "recorrido": "median: cantidad impar",
+  "entrada": "median([5, 1, 3])",
+  "esperado": "3.0",
+  "obtenido": "3.0",
+  "ok": true
+ },
+ {
+  "esc": "date_role",
+  "camino": "M3",
+  "recorrido": "median: cantidad par",
+  "entrada": "median([4, 1, 3, 2])",
+  "esperado": "2.5",
+  "obtenido": "2.5",
+  "ok": true
+ },
+ {
+  "esc": "decide",
+  "camino": "C1",
+  "recorrido": "1-2",
+  "entrada": "Sin lista ni modo público",
+  "esperado": "Denied(DISABLED)",
+  "obtenido": "Denied(DISABLED)",
+  "ok": true
+ },
+ {
+  "esc": "decide",
+  "camino": "C2",
+  "recorrido": "1-3-4-5",
+  "entrada": "Servidor de la lista con dirección 10.0.0.5",
+  "esperado": "Allowed(10.0.0.5, allowlist)",
+  "obtenido": "Allowed(10.0.0.5, allowlist)",
+  "ok": true
+ },
+ {
+  "esc": "decide",
+  "camino": "C3",
+  "recorrido": "1-3-4-6",
+  "entrada": "Servidor de la lista sin direcciones",
+  "esperado": "Denied(HOST_UNKNOWN)",
+  "obtenido": "Denied(HOST_UNKNOWN)",
+  "ok": true
+ },
+ {
+  "esc": "decide",
+  "camino": "C4",
+  "recorrido": "1-3-7-8",
+  "entrada": "Servidor fuera de la lista, sin modo público",
+  "esperado": "Denied(HOST_NOT_ALLOWED)",
+  "obtenido": "Denied(HOST_NOT_ALLOWED)",
+  "ok": true
+ },
+ {
+  "esc": "decide",
+  "camino": "C5",
+  "recorrido": "1-3-7-9-10",
+  "entrada": "Modo público, sin direcciones",
+  "esperado": "Denied(HOST_UNKNOWN)",
+  "obtenido": "Denied(HOST_UNKNOWN)",
+  "ok": true
+ },
+ {
+  "esc": "decide",
+  "camino": "C6",
+  "recorrido": "1-3-7-9-11-12",
+  "entrada": "Modo público, dirección privada 10.0.0.5",
+  "esperado": "Denied(HOST_PRIVATE)",
+  "obtenido": "Denied(HOST_PRIVATE)",
+  "ok": true
+ },
+ {
+  "esc": "decide",
+  "camino": "C7",
+  "recorrido": "1-3-7-9-11-13",
+  "entrada": "Modo público, dirección pública 8.8.8.8",
+  "esperado": "Allowed(8.8.8.8, public)",
+  "obtenido": "Allowed(8.8.8.8, public)",
+  "ok": true
+ },
+ {
+  "esc": "decide",
+  "camino": "C8",
+  "recorrido": "1-3-7-9-11-12 (denegada)",
+  "entrada": "Modo público, 8.8.8.8 pública pero en la red denegada 8.8.8.0/24",
+  "esperado": "Denied(HOST_PRIVATE)",
+  "obtenido": "Denied(HOST_PRIVATE)",
+  "ok": true
+ },
+ {
+  "esc": "embedded_ipv4",
+  "camino": "C1",
+  "recorrido": "1-2",
+  "entrada": "IPv4 10.0.0.1",
+  "esperado": "None",
+  "obtenido": "None",
+  "ok": true
+ },
+ {
+  "esc": "embedded_ipv4",
+  "camino": "C2",
+  "recorrido": "1-3-4",
+  "entrada": "IPv6 mapeada ::ffff:10.0.0.1",
+  "esperado": "10.0.0.1",
+  "obtenido": "10.0.0.1",
+  "ok": true
+ },
+ {
+  "esc": "embedded_ipv4",
+  "camino": "C3",
+  "recorrido": "1-3-5-6",
+  "entrada": "NAT64 64:ff9b::a00:1",
+  "esperado": "10.0.0.1",
+  "obtenido": "10.0.0.1",
+  "ok": true
+ },
+ {
+  "esc": "embedded_ipv4",
+  "camino": "C4",
+  "recorrido": "1-3-5-7-8",
+  "entrada": "6to4 2002:a00:1::",
+  "esperado": "10.0.0.1",
+  "obtenido": "10.0.0.1",
+  "ok": true
+ },
+ {
+  "esc": "embedded_ipv4",
+  "camino": "C5",
+  "recorrido": "1-3-5-7-9",
+  "entrada": "IPv6 normal 2001:4860:4860::8888",
+  "esperado": "None",
+  "obtenido": "None",
+  "ok": true
+ },
+ {
+  "esc": "is_public",
+  "camino": "C1",
+  "recorrido": "1-2",
+  "entrada": "Texto «no-es-ip»",
+  "esperado": "False",
+  "obtenido": "False",
+  "ok": true
+ },
+ {
+  "esc": "is_public",
+  "camino": "C2",
+  "recorrido": "1-3-4-5",
+  "entrada": "::ffff:10.0.0.1 (IPv4 privada dentro)",
+  "esperado": "False",
+  "obtenido": "False",
+  "ok": true
+ },
+ {
+  "esc": "is_public",
+  "camino": "C3",
+  "recorrido": "1-3-4-6",
+  "entrada": "8.8.8.8 (pública, sin IPv4 dentro)",
+  "esperado": "True",
+  "obtenido": "True",
+  "ok": true
+ },
+ {
+  "esc": "is_public",
+  "camino": "C4",
+  "recorrido": "1-3-4-6",
+  "entrada": "192.168.1.10 (privada)",
+  "esperado": "False",
+  "obtenido": "False",
+  "ok": true
+ },
+ {
+  "esc": "is_public",
+  "camino": "C5",
+  "recorrido": "1-3-4-6",
+  "entrada": "ff0e::1 (multidifusión global)",
+  "esperado": "False",
+  "obtenido": "False",
+  "ok": true
+ },
+ {
+  "esc": "is_public",
+  "camino": "C6",
+  "recorrido": "1-3-4-6",
+  "entrada": "64:ff9b::808:808 (NAT64 con IPv4 pública)",
+  "esperado": "True",
+  "obtenido": "True",
+  "ok": true
+ },
+ {
+  "esc": "quartile_bands",
+  "camino": "C1",
+  "recorrido": "1-2-3",
+  "entrada": "Tres valores [1, 2, 3] (menos de 4)",
+  "esperado": "[None, None, None]",
+  "obtenido": "[None, None, None]",
+  "ok": true
+ },
+ {
+  "esc": "quartile_bands",
+  "camino": "C3",
+  "recorrido": "…-5-6-7-5",
+  "entrada": "Un valor no numérico («abc») y uno vacío entre otros",
+  "esperado": "None en «abc» y en el vacío",
+  "obtenido": "None en «abc» y en el vacío",
+  "ok": true
+ },
+ {
+  "esc": "quartile_bands",
+  "camino": "C4",
+  "recorrido": "…-5-6-8-12-5",
+  "entrada": "[1, 2, 3, 4, 5]: el 1 (≤ Q1)",
+  "esperado": "Q1 (hasta 2)",
+  "obtenido": "Q1 (hasta 2)",
+  "ok": true
+ },
+ {
+  "esc": "quartile_bands",
+  "camino": "C5",
+  "recorrido": "…-5-6-8-9-13-5",
+  "entrada": "[1, 2, 3, 4, 5]: el 3 (≤ mediana)",
+  "esperado": "Q2 (2 a 3)",
+  "obtenido": "Q2 (2 a 3)",
+  "ok": true
+ },
+ {
+  "esc": "quartile_bands",
+  "camino": "C6",
+  "recorrido": "…-5-6-8-9-10-14-5",
+  "entrada": "[1, 2, 3, 4, 5]: el 4 (≤ Q3)",
+  "esperado": "Q3 (3 a 4)",
+  "obtenido": "Q3 (3 a 4)",
+  "ok": true
+ },
+ {
+  "esc": "quartile_bands",
+  "camino": "C7",
+  "recorrido": "…-5-6-8-9-10-15-5",
+  "entrada": "[1, 2, 3, 4, 5]: el 5 (> Q3)",
+  "esperado": "Q4 (más de 4)",
+  "obtenido": "Q4 (más de 4)",
+  "ok": true
+ },
+ {
+  "esc": "quartile_bands",
+  "camino": "L1",
+  "recorrido": "límites con decimales",
+  "entrada": "[1.5, 2.25, 3.75, 4.5, 10]: límite Q1 con coma (Fase 39.1)",
+  "esperado": "True",
+  "obtenido": "True",
+  "ok": true
+ },
+ {
+  "esc": "quartile_bands",
+  "camino": "L2",
+  "recorrido": "valor igual al límite",
+  "entrada": "[7, 7, 7, 7]: todos iguales (Q1 = Q2 = Q3)",
+  "esperado": "Q1 (hasta 7)",
+  "obtenido": "Q1 (hasta 7)",
+  "ok": true
+ },
+ {
+  "esc": "insight_class",
+  "camino": "C1",
+  "recorrido": "1-5-6",
+  "entrada": "Tendencia con importancia 60",
+  "esperado": "relevant",
+  "obtenido": "relevant",
+  "ok": true
+ },
+ {
+  "esc": "insight_class",
+  "camino": "C2",
+  "recorrido": "1-5-7",
+  "entrada": "Tendencia con importancia 10",
+  "esperado": "None",
+  "obtenido": "None",
+  "ok": true
+ },
+ {
+  "esc": "insight_class",
+  "camino": "C3",
+  "recorrido": "1-2-3-4",
+  "entrada": "Estacionalidad con «24 meses seguidos»",
+  "esperado": "descriptive",
+  "obtenido": "descriptive",
+  "ok": true
+ },
+ {
+  "esc": "insight_class",
+  "camino": "C4",
+  "recorrido": "1-2-3-5-6",
+  "entrada": "Estacionalidad con «36 meses seguidos» (límite exacto) e importancia 50",
+  "esperado": "relevant",
+  "obtenido": "relevant",
+  "ok": true
+ },
+ {
+  "esc": "insight_class",
+  "camino": "C5",
+  "recorrido": "1-2-3-4 (sin meses)",
+  "entrada": "Estacionalidad sin cobertura legible («»)",
+  "esperado": "descriptive",
+  "obtenido": "descriptive",
+  "ok": true
+ },
+ {
+  "esc": "insight_class",
+  "camino": "C6",
+  "recorrido": "1-2-3-4 (límite)",
+  "entrada": "Estacionalidad con «35 meses seguidos» (límite − 1)",
+  "esperado": "descriptive",
+  "obtenido": "descriptive",
+  "ok": true
+ },
+ {
+  "esc": "insight_class",
+  "camino": "S1",
+  "recorrido": "seasonal_months: 1-2",
+  "entrada": "seasonal_months(«24 meses seguidos»)",
+  "esperado": "24",
+  "obtenido": "24",
+  "ok": true
+ },
+ {
+  "esc": "insight_class",
+  "camino": "S2",
+  "recorrido": "seasonal_months: 1-3",
+  "entrada": "seasonal_months(«sin datos»)",
+  "esperado": "None",
+  "obtenido": "None",
+  "ok": true
+ }
+]

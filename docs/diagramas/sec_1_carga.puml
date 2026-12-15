@@ -1,0 +1,59 @@
+@startuml sec_1_carga
+!include _estilo.iuml
+title Secuencia 1 — Carga de un archivo (subida a la cola)
+autonumber
+hide footbox
+skinparam sequenceMessageAlign left
+
+actor "Usuario" as user
+boundary ":ImportProject\n(pantalla «Nuevo análisis»)" as ui
+control ":IngestionRouter\n(upload_csv)" as router
+control ":IngestionService" as svc
+entity ":DatasetVersion" as ver
+entity ":Execution" as exe
+database "Almacén de objetos" as store
+database "PostgreSQL" as db
+
+user -> ui : cargarArchivo(archivo, nombre del proyecto)
+activate ui
+ui -> ui : validar tipo (.csv, .xlsx, .pdf) y tamaño ≤ 50 MB
+alt archivo no admitido, vacío o > 50 MB
+  ui --> user : mensaje (formatos admitidos / tamaño máximo)
+else archivo válido
+  ui -> router : POST /projects/{id}/imports\n(Idempotency-Key, X-CSRF-Token, contenido)
+  activate router
+  router -> router : comprobar Content-Type y tamaño
+  break Content-Type no admitido o > 50 MB
+    router --> ui : error 415 / 413
+  end
+  router -> svc : submit(owner, project, name, content, separator, key)
+  activate svc
+  svc -> db : require(owner, project) y lock_owner(owner)
+  svc -> db : find_request(owner, project, key, huella)
+  db --> svc : petición previa o ninguna
+  alt la misma petición ya se registró
+    svc --> router : Version existente
+  else petición nueva
+    svc -> db : ensure_capacity(owner, project) y cuota de almacenamiento
+    svc -> store : put(original)
+    activate store
+    store --> svc : StoredObject(referencia, SHA-256)
+    deactivate store
+    svc -> ver ** : register(owner, project, name, source)
+    svc -> exe ** : enqueue(csv_import, plan inmutable)
+    note right of exe : estado «queued»
+    svc -> db : COMMIT (versión, plan y ejecución en una transacción)
+    svc --> router : Version
+  end
+  deactivate svc
+  router --> ui : 202 Accepted (VersionResponse)
+  deactivate router
+  ui --> user : página del proyecto con el progreso por etapas
+end
+deactivate ui
+
+note over ui, router
+  La web consulta /versions/{id}/progress cada 1,5 s
+  hasta que todas las etapas terminan (secuencia 1b).
+end note
+@enduml

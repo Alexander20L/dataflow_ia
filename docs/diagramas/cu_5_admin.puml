@@ -1,0 +1,21 @@
+@startuml cu_5_admin
+!include _estilo.iuml
+title Casos de uso — Administración
+left to right direction
+
+actor "Administrador" as Administrador
+
+rectangle "DataFlow AI" {
+  usecase "CU-20 Desplegar el sistema\n(servidor o túnel)" as CU20
+  usecase "CU-21 Configurar la IA\ny su presupuesto" as CU21
+  usecase "CU-22 Configurar el correo (SMTP)" as CU22
+  usecase "CU-23 Abrir o cerrar\nel registro de cuentas" as CU23
+  usecase "CU-24 Permitir servidores\nde bases de datos" as CU24
+}
+
+Administrador -- CU20
+Administrador -- CU21
+Administrador -- CU22
+Administrador -- CU23
+Administrador -- CU24
+@enduml

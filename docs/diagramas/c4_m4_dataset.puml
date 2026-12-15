@@ -1,0 +1,33 @@
+@startuml c4_m4_dataset
+!include _estilo.iuml
+
+left to right direction
+
+title Módulo Dataset (inspección) (C4 nivel 3)
+
+rectangle "<b>Pestaña Dataset</b>\n<size:10>[Next.js]</size>\n\nResumen, columnas, registros,\ndiccionario editable y hallazgos de\ncalidad." as w_ds <<contenedor>> #DBEAFE
+component "<b>Trabajo inspection</b>\n<size:10>[bootstrap.inspection_job]</size>\n\nEl primero tras cada carga." as w_job <<componente>> #EEF2FF
+
+package "inspection · quality · understanding" as limite_modulo {
+  component "<b>inspection.presentation</b>\n<size:10>[FastAPI · 2 rutas]</size>\n\nInspección de la versión y\ndiccionario; vista previa con\nbúsqueda literal." as inp <<componente>> #EEF2FF
+  component "<b>Motor de inspección</b>\n<size:10>[inspection.engine · Polars]</size>\n\ndataset-inspection-v3: tipo,\nnaturaleza, papel, rangos, atípicos\n(Tukey), repetidos." as ine <<componente>> #EEF2FF
+  component "<b>Reglas puras</b>\n<size:10>[inspection.domain]</size>\n\nPapel de las fechas (date-role-v1),\ndatos personales, ordinales\ncandidatas." as ind <<componente>> #EEF2FF
+  component "<b>Correcciones</b>\n<size:10>[inspection.infrastructure]</size>\n\ncolumn_annotations y details:\ncorrecciones heredadas que no\ncambian el archivo." as inf <<componente>> #EEF2FF
+  component "<b>Limpieza de textos «sin dato»</b>\n<size:10>[bootstrap.null_cleaning_job]</size>\n\nVersión derivada que se analiza como\nuna carga." as nc <<componente>> #EEF2FF
+  component "<b>Calidad y perfil</b>\n<size:10>[quality · understanding]</size>\n\ncsv-quality-v1/v2, calidad analítica\ny profile@4." as qu <<componente>> #EEF2FF
+}
+
+database "<b>Almacén de archivos</b>\n<size:10>[Volumen]</size>" as objetos <<contenedor>> #E0E7FF
+database "<b>PostgreSQL</b>" as pg <<contenedor>> #E0E7FF
+component "<b>Comprensión</b>\n<size:10>[comprehension]</size>\n\nSe recalcula al corregir." as comp <<componente>> #EEF2FF
+
+w_ds --> inp : JSON
+w_job --> ine
+inp --> inf : corrige
+ine --> ind
+ine --> objetos : lee Parquet
+inf --> pg : SQL
+inf --> comp : encola
+ine --> qu
+
+@enduml

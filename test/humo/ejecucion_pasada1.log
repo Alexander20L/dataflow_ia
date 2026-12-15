@@ -1,0 +1,18 @@
+PASA  PH-01 176 ms Contenedores en marcha: dataflow-worker-1 → Up 16 minutes; dataflow-api-1 → Up 16 minutes (healthy); dataflow-web-1 → Up 49 minutes; dataflow-postgres-1 → Up 2 hours (hea
+PASA  PH-02 41 ms /health/live → 200; /health/ready → 200 {"status":"ready"} (la API conecta con PostgreSQL).
+PASA  PH-03 30 ms Versión publicada 0.48.2 (contrato del repositorio: 0.48.2); 72 rutas.
+PASA  PH-04 1312 ms La web responde 200 y muestra el formulario de acceso (correo, contraseña y «Crear cuenta»).
+PASA  PH-05 26 ms Sin sesión, /api/v1/projects (a través de la web) → 401 UNAUTHENTICATED.
+PASA  PH-06 3803 ms Cuenta creada; la aplicación pide el código de verificación («Verifica tu correo»); /auth/me → 200, correo verificado: false.
+FALLA PH-07 33390 ms Error de ejecución: locator.fill: Timeout 30000ms exceeded.
+FALLA PH-08 0 ms No ejecutada: falló una comprobación crítica anterior.
+FALLA PH-09 0 ms No ejecutada: falló una comprobación crítica anterior.
+FALLA PH-10 0 ms No ejecutada: falló una comprobación crítica anterior.
+FALLA PH-11 0 ms No ejecutada: falló una comprobación crítica anterior.
+FALLA PH-12 0 ms No ejecutada: falló una comprobación crítica anterior.
+FALLA PH-13 0 ms No ejecutada: falló una comprobación crítica anterior.
+FALLA PH-14 0 ms No ejecutada: falló una comprobación crítica anterior.
+FALLA PH-15 0 ms No ejecutada: falló una comprobación crítica anterior.
+FALLA PH-16 0 ms No ejecutada: falló una comprobación crítica anterior.
+
+6 de 16 pasan

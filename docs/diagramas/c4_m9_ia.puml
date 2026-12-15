@@ -1,0 +1,32 @@
+@startuml c4_m9_ia
+!include _estilo.iuml
+
+left to right direction
+
+title Módulo de IA (copiloto) (C4 nivel 3)
+
+component "<b>Trabajos con IA</b>\n<size:10>[comprehension, exploration, dashboard,</size>\n<size:10>informe]</size>\n\nPiden propuestas y textos." as w_jobs <<componente>> #EEF2FF
+
+package "copilot · integrations.ai · bootstrap.ai" as limite_modulo {
+  component "<b>Configuración</b>\n<size:10>[bootstrap.ai]</size>\n\nauto/required; plazo propio (hasta\n300 s); presupuesto agotado → aplaza\nel trabajo." as cfg <<componente>> #EEF2FF
+  component "<b>Disponibilidad y presupuesto</b>\n<size:10>[copilot.application]</size>\n\n1 000 000 tokens por usuario y día;\n50 USD por proyecto y mes." as app <<componente>> #EEF2FF
+  component "<b>Verificación</b>\n<size:10>[copilot.domain]</size>\n\nContexto no confiable; cada cifra\ndebe ser &#123;&#123;evidence:id&#125;&#125; de un\nresultado calculado." as dom <<componente>> #EEF2FF
+  component "<b>Puerto AIProvider</b>\n<size:10>[integrations.ai.port]</size>\n\nSalida estructurada validada con\nPydantic; errores estables." as puerto <<componente>> #EEF2FF
+  component "<b>Adaptador Claude</b>\n<size:10>[integrations.ai.anthropic_provider]</size>\n\nÚnico que importa el SDK; prompt de\nsistema en caché; respaldo del\nservidor." as ant <<componente>> #EEF2FF
+  component "<b>Registro de llamadas</b>\n<size:10>[copilot.infrastructure]</size>\n\nModelo, tokens, coste estimado y\nlatencia de cada llamada." as reg <<componente>> #EEF2FF
+}
+
+component "<b>Proveedor simulado</b>\n<size:10>[integrations.ai.fake]</size>\n\npytest, CI y E2E: determinista." as fake <<componente>> #EEF2FF
+database "<b>PostgreSQL</b>" as pg <<contenedor>> #E0E7FF
+rectangle "<b>Anthropic Claude</b>\n<size:10>[HTTPS]</size>\n\nclaude-opus-5-5" as ia <<sistema externo>> #E5E7EB
+
+w_jobs --> cfg
+cfg --> app
+app --> puerto
+puerto --> dom : valida
+puerto --> ant
+ant --> ia : HTTPS
+reg --> pg : SQL
+puerto ..> fake : pruebas
+
+@enduml

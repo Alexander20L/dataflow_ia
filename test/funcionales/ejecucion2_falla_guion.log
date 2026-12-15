@@ -1,0 +1,30 @@
+PASA  CP-01 (HU-001) Cuenta creada; se pide el código de verificación enviado al correo («Verifica tu correo»); correo guardado normalizado en minúsculas: true; sin verificar, /proj
+FALLA CP-36 (Fase 35) Código incorrecto: «»; con el correo verificado entra al inicio («Hola, Prueba»).
+FALLA CP-02 (HU-002) Error de ejecución: locator.fill: Error: strict mode violation: getByLabel('Contraseña') resolved to 2 elements:
+FALLA CP-03 (HU-003) Error de ejecución: locator.fill: Timeout 30000ms exceeded.
+FALLA CP-04 (HU-004) Error de ejecución: locator.click: Timeout 30000ms exceeded.
+FALLA CP-06 (HU-006) Error de ejecución: locator.setInputFiles: Timeout 30000ms exceeded.
+FALLA CP-07 (HU-008) Error de ejecución: locator.click: Timeout 30000ms exceeded.
+FALLA CP-08 (HU-007) Error de ejecución: locator.click: Timeout 30000ms exceeded.
+FALLA CP-09 (HU-009) Error de ejecución: locator.click: Timeout 30000ms exceeded.
+FALLA CP-10 (HU-010 / HU-012) Error de ejecución: locator.click: Timeout 30000ms exceeded.
+FALLA CP-11 (HU-011) Error de ejecución: Cannot read properties of undefined (reading 'vs')
+FALLA CP-05 (HU-005) Error de ejecución: locator.fill: Error: strict mode violation: getByLabel('Contraseña') resolved to 2 elements:
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.fill: Error: strict mode violation: getByLabel('Contraseña') resolved to 2 elements:
+    1) <input type="password" name="password" id="auth-password" aria-invalid="false" autocomplete="current-password"/> aka getByRole('textbox', { name: 'Contraseña' })
+    2) <button type="button" aria-pressed="false" class="password-toggle" title="Mostrar contraseña" aria-label="Mostrar contraseña">…</button> aka getByRole('button', { name: 'Mostrar contraseña' })
+
+Call log:
+[2m  - waiting for getByLabel('Contraseña')[22m
+
+    at login (C:\Users\alex_\AppData\Local\Temp\claude\caa0b85935c26b7f\ffb0dc90-3064-488e-9f53-ec63baae343d\scratchpad\funcional\funcional2.js:50:39)
+    at async C:\Users\alex_\AppData\Local\Temp\claude\caa0b85935c26b7f\ffb0dc90-3064-488e-9f53-ec63baae343d\scratchpad\funcional\funcional2.js:260:3 {
+  log: [ "  - waiting for getByLabel('Contraseña')" ]
+}
+
+Node.js v24.13.0
+exit=1

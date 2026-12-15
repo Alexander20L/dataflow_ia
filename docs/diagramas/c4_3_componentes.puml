@@ -1,0 +1,60 @@
+@startuml c4_3_componentes
+!include _estilo.iuml
+
+left to right direction
+title Componentes de la API y el worker (C4 nivel 3): módulos por capas
+
+frame "API y worker [mismo código: monolito modular, 20 módulos]" as limite_api {
+  component "<b>bootstrap (composición)</b>\n<size:10>[Python]</size>\n\nUne módulos, puertos y trabajos de la cola;\noperaciones del catálogo; 72 rutas." as bootstrap <<componente>> #EEF2FF
+
+  package "Entrega de resultados" as capa_entrega {
+    component "<b>Entrega</b>\n<size:10>[FastAPI, ReportLab · 13 rutas]</size>\n\nDashboard adaptado, informe v2\ny PDF; progreso por etapas." as delivery <<componente>> #EEF2FF
+    component "<b>Curación</b>\n<size:10>[Python]</size>\n\nMarcas «sí va / no va» y\ndashboard personalizado." as curation <<componente>> #EEF2FF
+  }
+
+  package "IA (sólo explica y propone)" as capa_ia {
+    component "<b>Copiloto IA</b>\n<size:10>[FastAPI · 2 rutas]</size>\n\nPrompts por tarea,\npresupuesto, validación del\nesquema y verificación de\ncifras." as copilot <<componente>> #EEF2FF
+  }
+
+  package "Análisis automático (motor determinista)" as capa_analisis {
+    component "<b>Inspección (Dataset)</b>\n<size:10>[FastAPI, Polars · 2 rutas]</size>\n\ndataset-inspection-v3;\ndiccionario corregible." as inspection <<componente>> #EEF2FF
+    component "<b>Comprensión</b>\n<size:10>[FastAPI, Polars · 4 rutas]</size>\n\nGrano, medidas, relaciones y\nobjetivo por reglas." as comprehension <<componente>> #EEF2FF
+    component "<b>Investigación</b>\n<size:10>[FastAPI, Polars · 3 rutas]</size>\n\nexplore-v4, plan, estadística\ny ciclo acotado." as exploration <<componente>> #EEF2FF
+    component "<b>Seguimiento (v1)</b>\n<size:10>[FastAPI · 2 rutas]</size>\n\nInvestigación de la Fase 16;\nentrada del informe." as investigation <<componente>> #EEF2FF
+    component "<b>Analytics</b>\n<size:10>[FastAPI, Polars · 3 rutas]</size>\n\nConsultas exactas y hallazgos\nautomáticos." as analytics <<componente>> #EEF2FF
+    component "<b>Calidad</b>\n<size:10>[Python]</size>\n\nReglas csv-quality y calidad\nanalítica." as quality <<componente>> #EEF2FF
+    component "<b>Perfil</b>\n<size:10>[Polars]</size>\n\nprofile@4 e interpretación por\nreglas." as understanding <<componente>> #EEF2FF
+    component "<b>Planificación</b>\n<size:10>[Python]</size>\n\nPlanes versionados y catálogo." as planning <<componente>> #EEF2FF
+    component "<b>Limpieza</b>\n<size:10>[FastAPI, Polars · 1 ruta]</size>\n\nVersiones derivadas con\nlinaje." as cleaning <<componente>> #EEF2FF
+  }
+
+  package "Datos, cuentas y ejecución" as capa_datos {
+    component "<b>Ingesta</b>\n<size:10>[FastAPI, Polars · 24 rutas]</size>\n\nCSV, Excel, PDF y bases;\nrelaciones." as ingestion <<componente>> #EEF2FF
+    component "<b>Datasets</b>\n<size:10>[Python]</size>\n\nVersiones inmutables y almacén\npor hash." as datasets <<componente>> #EEF2FF
+    component "<b>Ejecuciones (cola)</b>\n<size:10>[FastAPI · 4 rutas]</size>\n\nTrabajos, intentos, lease,\nartefactos." as executions <<componente>> #EEF2FF
+    component "<b>Proyectos</b>\n<size:10>[FastAPI · 5 rutas]</size>\n\nProyectos con revisiones y\narchivo." as projects <<componente>> #EEF2FF
+    component "<b>Identidad</b>\n<size:10>[FastAPI, Argon2 · 8 rutas]</size>\n\nCuentas, sesiones,\nverificación." as identity <<componente>> #EEF2FF
+    component "<b>Auditoría</b>\n<size:10>[Python]</size>\n\nEventos de auditoría." as audit <<componente>> #EEF2FF
+  }
+}
+
+component "<b>integrations.ai</b>\n<size:10>[anthropic (único que importa el SDK)]</size>\n\nPuerto AIProvider; Claude y\nproveedor simulado." as i_ai <<componente>> #EEF2FF
+component "<b>integrations.sources</b>\n<size:10>[pdfplumber, psycopg, pymssql]</size>\n\nLectores de Excel, PDF y bases (sólo\nen el subproceso)." as i_src <<componente>> #EEF2FF
+component "<b>integrations.email</b>\n<size:10>[smtplib]</size>\n\nPuerto Mailer: SMTP y buzón de\npruebas." as i_mail <<componente>> #EEF2FF
+component "<b>platform</b>\n<size:10>[Python]</size>\n\nConfiguración, celdas canónicas y\nhash, regiones, fechas, destinos y\naislamiento." as platform <<componente>> #EEF2FF
+
+delivery --> inspection : lee inspección, comprensión,\ninvestigación, calidad e ingesta
+delivery --> copilot : narrativa del informe y diseño del\ndashboard
+delivery --> curation
+investigation --> copilot : propuestas validadas
+exploration --> comprehension : parte de la comprensión
+inspection --> understanding : perfil
+ingestion --> analytics : perfil, calidad y hallazgos en el\nsubproceso
+analytics --> executions : pasos del plan y artefactos
+ingestion --> i_src
+copilot --> i_ai : SDK sólo en el adaptador
+bootstrap ..> i_mail : códigos por correo
+
+caption Las flechas resumen las dependencias reales entre capas; la tabla 3.x da cada dependencia módulo a módulo (imports de .public/.contracts, verificados por test_architecture.py, sin ciclos).
+
+@enduml

@@ -1,0 +1,37 @@
+@startuml c4_m2_ingesta
+!include _estilo.iuml
+
+left to right direction
+
+title Módulo de carga de fuentes (ingesta) (C4 nivel 3)
+
+rectangle "<b>Nuevo análisis</b>\n<size:10>[Next.js]</size>\n\nArchivo (CSV, .xlsx, PDF), varios\narchivos relacionados o base de\ndatos." as w_nuevo <<contenedor>> #DBEAFE
+rectangle "<b>Versiones y registros</b>\n<size:10>[Next.js]</size>\n\nLista de versiones, vista previa y\ndescarga del original." as w_vers <<contenedor>> #DBEAFE
+
+package "ingestion · datasets · integrations.sources" as limite_modulo {
+  component "<b>ingestion.presentation</b>\n<size:10>[FastAPI · 24 rutas]</size>\n\nCargas, «Ver esquema», copias de\nbases (202), versiones y vista\nprevia." as np <<componente>> #EEF2FF
+  component "<b>IngestionService</b>\n<size:10>[ingestion.application]</size>\n\nLímites (50 MB, 1 M filas), cuota,\nidempotencia y cola de cargas;\nencola csv_import." as ns <<componente>> #EEF2FF
+  component "<b>relations-v1</b>\n<size:10>[ingestion.relations]</size>\n\nClaves, relaciones por nombre si\ntodos los valores existen, vistas\npor tabla de hechos y general." as rel <<componente>> #EEF2FF
+  component "<b>Procesador aislado</b>\n<size:10>[ingestion.processor · python -P]</size>\n\nread_csv@2 (regional-values-v1),\nxlsx-selection-v2, PDF; perfil y\ncalidad." as proc <<componente>> #EEF2FF
+  component "<b>Copias de bases</b>\n<size:10>[bootstrap.database_copies]</size>\n\nSegundo plano; contraseña sólo en\nmemoria; database-destination-v1." as cop <<componente>> #EEF2FF
+  component "<b>Datasets</b>\n<size:10>[datasets]</size>\n\nVersiones inmutables y almacén por\nhash SHA-256." as ds <<componente>> #EEF2FF
+}
+
+component "<b>Lectores de fuentes</b>\n<size:10>[integrations.sources]</size>\n\nOOXML propio, pdfplumber, psycopg,\npymssql." as src <<componente>> #EEF2FF
+database "<b>Bases de la organización</b>\n<size:10>[PostgreSQL · SQL Server]</size>" as bd <<sistema externo>> #E5E7EB
+database "<b>Almacén de archivos</b>\n<size:10>[Volumen]</size>" as objetos <<contenedor>> #E0E7FF
+database "<b>PostgreSQL</b>" as pg <<contenedor>> #E0E7FF
+
+w_nuevo --> np : JSON / binario
+w_vers --> np : JSON
+np --> ns
+ns --> proc : lecturas al momento
+ns --> rel
+np --> cop
+ds --> objetos : originales y Parquet
+ds --> pg : versiones
+proc --> src : lee
+src --> bd : TLS, sólo lectura
+ns --> ds
+
+@enduml

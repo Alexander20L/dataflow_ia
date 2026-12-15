@@ -1,0 +1,24 @@
+@startuml c4_1_contexto
+!include _estilo.iuml
+
+title Diagrama de contexto (C4 nivel 1) — DataFlow AI
+
+actor "<b>Analista de datos</b>\n\nPersona sin conocimientos técnicos\nque sube sus archivos o conecta una\nbase y lee el análisis." as analista <<persona>>
+actor "<b>Administrador</b>\n\nDespliega el sistema, configura la\nIA, el correo y las bases\npermitidas." as admin <<persona>>
+
+rectangle "<b>DataFlow AI</b>\n<size:10>[Web + API + worker]</size>\n\nAnaliza automáticamente archivos CSV, Excel,\nPDF y bases de datos: lee, perfila,\ncomprende, investiga con estadística y\npublica un dashboard y un informe con\nevidencia por cifra." as sistema <<sistema>> #BFDBFE
+
+rectangle "<b>Anthropic Claude</b>\n<size:10>[API HTTPS]</size>\n\nExplica y propone: nombres de\nnegocio, hipótesis a investigar y\nnarrativa. Nunca calcula cifras." as ia <<sistema externo>> #E5E7EB
+rectangle "<b>Servidor de correo</b>\n<size:10>[SMTP (Gmail)]</size>\n\nEnvía los códigos de verificación de\ncuenta y de cambio de contraseña." as smtp <<sistema externo>> #E5E7EB
+database "<b>Bases de datos de la organización</b>\n<size:10>[PostgreSQL · SQL Server]</size>\n\nFuentes que se copian en modo\nlectura, sin guardar la contraseña." as bd <<sistema externo>> #E5E7EB
+
+analista --> sistema : Sube archivos, conecta bases, lee\ny valora el análisis [HTTPS]
+admin --> sistema : Despliega y configura [Docker\nCompose / SSH]
+sistema --> ia : Pide explicaciones y propuestas\nvalidadas por esquema [HTTPS/JSON]
+sistema --> smtp : Envía códigos de 6 dígitos\n[SMTP/STARTTLS]
+sistema --> bd : Lee esquemas y tablas [TLS, sólo\nlectura]
+smtp ..> analista : Correo con el código
+
+caption Notación C4 (Simon Brown). Azul: el sistema y sus usuarios; gris: sistemas externos.
+
+@enduml

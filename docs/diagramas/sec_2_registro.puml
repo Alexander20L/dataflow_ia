@@ -1,0 +1,90 @@
+@startuml sec_2_registro
+!include _estilo.iuml
+title Secuencia 2 — Registro de una cuenta y verificación del correo
+autonumber
+hide footbox
+skinparam sequenceMessageAlign left
+
+actor "Visitante" as vis
+boundary ":AuthGate\n(pantalla «Crea tu cuenta»)" as ui
+boundary ":VerifyEmail\n(pantalla «Verifica tu correo»)" as uiv
+control ":IdentityRouter\n(/api/v1/auth)" as router
+control ":IdentityService" as svc
+entity ":User" as usr
+entity ":EmailVerification" as ver
+database "PostgreSQL" as db
+participant "Servidor SMTP" as smtp <<sistema externo>>
+
+== Registro ==
+
+vis -> ui : registrar(nombre, correo, contraseña)
+activate ui
+ui -> ui : validar campos (Zod)
+alt algún campo no cumple: nombre < 2, correo sin «@», contraseña < 12
+  ui --> vis : mensaje en cada campo
+else campos válidos
+  ui -> router : POST /register {name, email, password}
+  activate router
+  router -> svc : authenticate(email, password, ip, name)
+  activate svc
+  svc -> db : record_attempt(email, ip)
+  db --> svc : admitido / bloqueado
+  alt ≥ 15 intentos del correo o ≥ 100 de la IP en 15 min
+    svc --> router : error 429 RATE_LIMITED
+  else find_credentials(email) encuentra una cuenta
+    svc --> router : error 409 ACCOUNT_UNAVAILABLE
+  else cuenta nueva
+    svc -> usr ** : crear User(id, email, name)
+    svc -> db : create_user(user, hash Argon2id)
+    svc -> ver ** : crear EmailVerification(user.id, attempts = 0)
+    svc -> db : save_verification(verification)
+    svc -> db : save_session(identity)
+    svc -> svc : send_code(user)
+    activate svc
+    svc -> smtp : enviar código de 6 dígitos (caduca en 15 min)
+    smtp --> svc : aceptado
+    svc -> ver : code_hash, expires_at, attempts = 0, sent_at
+    svc -> db : save_verification(verification)
+    deactivate svc
+    svc --> router : IssuedSession(identity, token)
+  end
+  deactivate svc
+  router --> ui : 201 SessionResponse (email_verified = false) + cookie\no error 409 / 429
+  deactivate router
+  ui --> vis : pantalla «Verifica tu correo» o mensaje de error
+end
+deactivate ui
+smtp ->> vis : correo con el código
+
+== Verificación del correo ==
+
+vis -> uiv : verificar(código)
+activate uiv
+uiv -> router : POST /email-verification {code}
+activate router
+router -> svc : verify_email(identity, code)
+activate svc
+svc -> db : verification(user.id)
+db --> svc : EmailVerification
+alt código caducado o attempts ≥ 5
+  svc --> router : error 422 EMAIL_CODE_EXPIRED
+else la huella del código no coincide
+  svc -> ver : attempts = attempts + 1
+  svc -> db : save_verification(verification)
+  svc --> router : error 422 EMAIL_CODE_INVALID (quedan N intentos)
+else código correcto y vigente
+  svc -> ver : verified_at = ahora, code_hash = null
+  svc -> db : save_verification(verification)
+  svc --> router : SessionIdentity (correo verificado)
+end
+deactivate svc
+router --> uiv : 200 SessionResponse o 422 con el mensaje
+deactivate router
+uiv --> vis : abre la aplicación o «Te quedan N intentos»
+deactivate uiv
+
+note over router, db
+  Mientras el correo no esté verificado, cualquier ruta de datos
+  responde 403 EMAIL_NOT_VERIFIED.
+end note
+@enduml

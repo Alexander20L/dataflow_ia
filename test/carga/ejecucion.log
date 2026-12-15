@@ -1,0 +1,17 @@
+==> PC-02 15:19:29
+PC-02 1134 peticiones 1134 OK
+==> PC-03 15:21:33
+PC-03 3223 peticiones 3223 OK
+==> PC-04 15:23:38
+PC-04 14543 peticiones 8078 OK
+==> PC-05 15:26:44
+filtros 5 dashboard 147686
+PC-05 214 peticiones 214 OK
+==> PC-09 15:29:15
+PC-09 1681 peticiones 1681 OK
+==> PC-06 15:30:47
+PC-06 188.5 s [(0, 202, 187.2), (1, 202, 188.4), (2, 202, 188.3), (3, 202, 188.3), (4, 202, 188.3), (5, 202, 188.3), (6, 202, 187.5), (7, 202, 188.3), (8, 202, 188.5), (9, 202, 188.3)]
+==> PC-08 15:33:59
+PC-08 8666 peticiones 8666 OK
+==> PC-07 15:44:04
+PC-07 [(200, None), (200, None), (200, None), (200, None), (200, None), (200, None), (200, None), (200, None), (200, None), (200, None), (200, None), (200, None), (200, None), (200, None), (429, 'RATE_LIMITED'), (429, 'RATE_LIMITED'), (429, 'RATE_LIMITED'), (429, 'RATE_LIMITED'), (429, 'RATE_LIMITED'), (429, 'RATE_LIMITED')]

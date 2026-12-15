@@ -1,0 +1,31 @@
+@startuml c4_m7_dashboard
+!include _estilo.iuml
+
+left to right direction
+
+title Módulo de dashboard (C4 nivel 3)
+
+rectangle "<b>Pestaña Dashboard</b>\n<size:10>[Next.js]</size>\n\nIndicadores, gráficos con su origen,\nfiltros y versión personalizada." as w_db <<contenedor>> #DBEAFE
+component "<b>Trabajo dashboard</b>\n<size:10>[bootstrap.dashboard_job]</size>\n\nTras la investigación o una marca." as w_job <<componente>> #EEF2FF
+
+package "delivery.dashboard · curation · copilot.dashboard" as limite_modulo {
+  component "<b>Diseño del dashboard</b>\n<size:10>[delivery.dashboard]</size>\n\ndashboard-design-v2: consultas,\nindicadores (unidad declarada),\norigen y filtros." as dd <<componente>> #EEF2FF
+  component "<b>IA del dashboard</b>\n<size:10>[copilot.dashboard]</size>\n\nElige secciones, orden y tipo de\ngráfico (kpi, barra, línea, mapa de\ncalor, tabla)." as dai <<componente>> #EEF2FF
+  component "<b>Filtros al momento</b>\n<size:10>[exploration.engine (subset)]</size>\n\nRecalcula con el motor exacto y\nmuestra los registros de cada cifra\nfiltrada; no se guardan." as sub <<componente>> #EEF2FF
+  component "<b>Curación</b>\n<size:10>[curation]</size>\n\nfinding_feedback «sí va / no va»;\ndashboard_customizations con\nexpected_revision." as cur <<componente>> #EEF2FF
+}
+
+rectangle "<b>Anthropic Claude</b>\n<size:10>[HTTPS]</size>" as ia <<sistema externo>> #E5E7EB
+database "<b>PostgreSQL</b>" as pg <<contenedor>> #E0E7FF
+database "<b>Almacén de archivos</b>\n<size:10>[Volumen]</size>" as objetos <<contenedor>> #E0E7FF
+
+w_db --> dd : JSON
+w_job --> dd
+dd --> dai
+dd --> sub : filtros
+sub --> objetos : lee Parquet
+cur --> pg : SQL
+dai --> ia : HTTPS
+dd --> cur : marcas
+
+@enduml

@@ -1,0 +1,156 @@
+@startuml er_3_decisiones
+!include _estilo.iuml
+title Modelo entidad-relación — Decisiones del usuario sobre el análisis
+hide circle
+skinparam linetype ortho
+
+entity "column_annotation_details" as column_annotation_details {
+  * annotation_id : uuid <<PK>> <<FK>>
+  --
+  * null_tokens : json
+  personal : bool
+}
+
+entity "column_annotations" as column_annotations {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * project_id : uuid <<FK>>
+  * version_id : uuid <<FK>>
+  * source_key : texto
+  * column_name : texto
+  role : texto
+  nature : texto
+  time_format : texto
+  .. 3 columnas más ..
+}
+
+entity "column_meanings" as column_meanings {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * project_id : uuid <<FK>>
+  * version_id : uuid <<FK>>
+  * source_key : texto
+  * column_name : texto
+  meaning : texto
+  * confirmed : bool
+  * created_at : fecha-hora
+}
+
+entity "column_meaning_marks" as column_meaning_marks {
+  * meaning_id : uuid <<PK>> <<FK>>
+  --
+  * unknown : bool
+}
+
+entity "comprehension_feedback" as comprehension_feedback {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * project_id : uuid <<FK>>
+  * version_id : uuid <<FK>>
+  * source_key : texto
+  * relationship_key : texto
+  * verdict : texto
+  * created_at : fecha-hora
+}
+
+entity "analysis_targets" as analysis_targets {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * project_id : uuid <<FK>>
+  * version_id : uuid <<FK>>
+  * source_key : texto
+  column_name : texto
+  value : texto
+  * created_at : fecha-hora
+}
+
+entity "copilot_ai_calls" as copilot_ai_calls {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * project_id : uuid <<FK>>
+  conversation_id : uuid <<FK>>
+  * task : texto
+  * provider : texto
+  * model : texto
+  * parameters : json
+  .. 13 columnas más ..
+}
+
+entity "dashboard_customizations" as dashboard_customizations {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * project_id : uuid <<FK>>
+  * version_id : uuid <<FK>>
+  * dashboard_execution_id : uuid <<FK>>
+  * revision : entero
+  * layout : json
+  * layout_sha256 : texto
+  * created_at : fecha-hora
+}
+
+entity "dataset_version_records" as dataset_version_records #F3F4F6 {
+  * id : uuid <<PK>>
+  --
+  .. 6 columnas más ..
+}
+
+entity "projects" as projects #F3F4F6 {
+  * id : uuid <<PK>>
+  --
+  .. 8 columnas más ..
+}
+
+entity "identity_users" as identity_users #F3F4F6 {
+  * id : uuid <<PK>>
+  --
+  .. 3 columnas más ..
+}
+
+entity "finding_feedback" as finding_feedback {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * project_id : uuid <<FK>>
+  * version_id : uuid <<FK>>
+  * item_key : texto
+  * verdict : texto
+  * created_at : fecha-hora
+}
+
+entity "investigation_controls" as investigation_controls {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * execution_id : uuid <<FK>>
+  * action : texto
+  * created_at : fecha-hora
+}
+
+entity "execution_runs" as execution_runs #F3F4F6 {
+  * id : uuid <<PK>>
+  --
+  .. 22 columnas más ..
+}
+
+dataset_version_records ||--o{ column_annotations
+dataset_version_records ||--o{ column_meanings
+dataset_version_records ||--o{ comprehension_feedback
+dataset_version_records ||--o{ analysis_targets
+dataset_version_records ||--o{ finding_feedback
+column_annotations ||--o{ column_annotation_details
+column_meanings ||--o{ column_meaning_marks
+projects ||--o{ copilot_ai_calls
+execution_runs ||--o{ investigation_controls
+execution_runs ||..o{ dashboard_customizations : dashboard publicado
+
+legend bottom left
+PK clave primaria, FK clave foránea. Pata de gallo = muchos; barra = uno. Gris: tabla de otro dominio (sólo su clave). Generado desde los modelos SQLAlchemy de la API 0.45.0.
+Todas guardan además project_id, el usuario y la versión (FK no dibujadas para no saturar).
+endlegend
+@enduml
