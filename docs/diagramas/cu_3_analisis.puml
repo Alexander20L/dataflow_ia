@@ -1,0 +1,34 @@
+@startuml cu_3_analisis
+!include _estilo.iuml
+title Casos de uso — Dataset, comprensión e investigación
+left to right direction
+
+actor "Analista" as Analista
+actor "Anthropic Claude" as Claude #E5E7EB
+
+rectangle "DataFlow AI" {
+  usecase "CU-10 Inspeccionar el dataset\n(columnas, registros, calidad)" as CU10
+  usecase "CU-11 Corregir el diccionario\n(papel, «sin dato», datos personales)" as CU11
+  usecase "Recalcular comprensión,\ninvestigación y resultados" as Recalcular
+  usecase "CU-12 Revisar la comprensión\n(relaciones, significados, objetivo)" as CU12
+  usecase "CU-13 Revisar la investigación\n(plan, árbol, evidencias)" as CU13
+  usecase "CU-14 Pausar, reanudar\no volver a investigar" as CU14
+  usecase "Proponer hipótesis y juzgar\nrelevancia (validado)" as ProponerHipotesis
+  usecase "Proponer nombres de negocio\ny significados" as ProponerNombres
+}
+
+Analista -- CU10
+Analista -- CU11
+Analista -- CU12
+Analista -- CU13
+Analista -- CU14
+
+CU11 ..> Recalcular : <<include>>
+CU12 ..> Recalcular : <<include>>
+CU14 ..> CU13 : <<extend>>
+CU13 ..> ProponerHipotesis : <<include>>
+CU12 ..> ProponerNombres : <<include>>
+
+ProponerHipotesis -- Claude
+ProponerNombres -- Claude
+@enduml

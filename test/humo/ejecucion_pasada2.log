@@ -1,0 +1,18 @@
+PASA  PH-01 183 ms Contenedores en marcha: dataflow-worker-1 → Up 17 minutes; dataflow-api-1 → Up 17 minutes (healthy); dataflow-web-1 → Up 50 minutes; dataflow-postgres-1 → Up 2 hours (hea
+PASA  PH-02 48 ms /health/live → 200; /health/ready → 200 {"status":"ready"} (la API conecta con PostgreSQL).
+PASA  PH-03 23 ms Versión publicada 0.48.2 (contrato del repositorio: 0.48.2); 72 rutas.
+PASA  PH-04 981 ms La web responde 200 y muestra el formulario de acceso (correo, contraseña y «Crear cuenta»).
+PASA  PH-05 23 ms Sin sesión, /api/v1/projects (a través de la web) → 401 UNAUTHENTICATED.
+PASA  PH-06 3754 ms Cuenta creada; la aplicación pide el código de verificación («Verifica tu correo»); /auth/me → 200, correo verificado: false.
+PASA  PH-07 4166 ms Inicio de sesión correcto: /auth/me → 200 (verificado: true); /projects → 200 con 0 proyectos.
+PASA  PH-08 2890 ms CSV subido (ventas_mensuales.csv); proyecto creado y la aplicación abre su espacio de trabajo (/workspace/…); versión 9f77dc50… registrada.
+PASA  PH-09 81976 ms Análisis automático en 82 s → Análisis del archivo: done; Entendimiento del negocio: done; Investigación: done; Diseño del dashboard: done; Informe: done.
+PASA  PH-10 6441 ms Pestaña Dataset con su resumen: registros 276, columnas 9.
+PASA  PH-11 3363 ms Pestaña Comprensión → 200; tema: «Ventas»; origen del entendimiento: —.
+PASA  PH-12 3336 ms Pestaña Investigación → 200; la investigación terminada se muestra con su plan y resultados.
+PASA  PH-13 4871 ms Pestaña Dashboard con 5 indicadores y sus gráficos.
+PASA  PH-14 4806 ms Pestaña Informe → 200; PDF descargado (informe-ventas_mensuales-v1.pdf, 55 KB, cabecera %PDF-).
+PASA  PH-15 51 ms Exportación CSV estándar → 200 (text/csv); cabecera: «Year,Month,Customer,Customer_Name,Product,Region,Units_Sold,Price_per_Unit,Revenue».
+FALLA PH-16 30003 ms Error de ejecución: locator.click: Timeout 30000ms exceeded.
+
+15 de 16 pasan

@@ -1,0 +1,56 @@
+@startuml sec_1b_cola
+!include _estilo.iuml
+title Secuencia 1b — Procesamiento en segundo plano (cola y worker)
+autonumber
+hide footbox
+skinparam sequenceMessageAlign left
+
+control ":ExecutionRunner\n(worker)" as runner
+database "PostgreSQL\n(cola)" as db
+entity ":Lease" as lease
+database "Almacén de objetos" as store
+control ":StepExecutor\n(paso del plan)" as step
+participant ":Subproceso aislado" as iso
+participant "IA (Anthropic)" as ia <<sistema externo>>
+
+loop mientras el worker esté en marcha
+  runner -> db : claim(kinds)\nSELECT … FOR UPDATE SKIP LOCKED
+  activate runner
+  activate db
+  db --> runner : ejecución reclamada o ninguna
+  deactivate db
+  break no hay trabajos en la cola
+    runner -> runner : esperar y volver a consultar
+  end
+  runner -> lease ** : crear Lease(intento, fencing token, lease_until)
+  runner -> store : prepare(lease): leer el original o los artefactos de la etapa anterior
+  store --> runner : contenido
+  runner -> step : compute(lease, step, source, plazo)
+  activate step
+  opt paso de lectura o cálculo
+    step -> iso : python -P (Polars, entorno mínimo, plazo)
+    activate iso
+    iso --> step : Parquet / JSON
+    deactivate iso
+  end
+  opt paso con IA y presupuesto disponible
+    step -> ia : contexto agregado (sin datos personales)
+    activate ia
+    ia --> step : propuesta en JSON (esquema cerrado)
+    deactivate ia
+    step -> step : validar esquema; cifras sólo como «evidence:id»
+  end
+  step --> runner : artefactos de salida
+  deactivate step
+  alt éxito y fencing token vigente
+    runner -> db : stage(lease, outputs) y succeed(lease); COMMIT
+    note right of db : encola la etapa siguiente:\ninspección → comprensión → investigación\n→ dashboard → informe
+  else Deferred: presupuesto de IA agotado
+    runner -> db : defer(lease, hasta) — vuelve a la cola sin gastar intento
+  else error
+    runner -> db : fail(lease, código, reintentable)
+    note right of db : se reintenta hasta 3 veces\nsi el error es reintentable
+  end
+  deactivate runner
+end
+@enduml

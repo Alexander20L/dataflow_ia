@@ -1,0 +1,181 @@
+[
+ {
+  "id": "PI-01",
+  "file": "test_identity_projects.py",
+  "name": "test_cookie_authentication_logout_and_password_hash",
+  "start": 24,
+  "end": 37,
+  "args": [
+   "client",
+   "db"
+  ]
+ },
+ {
+  "id": "PI-02",
+  "file": "test_identity_projects.py",
+  "name": "test_cross_account_isolation",
+  "start": 117,
+  "end": 137,
+  "args": [
+   "client"
+  ]
+ },
+ {
+  "id": "PI-03",
+  "file": "test_phase35_email_verification.py",
+  "name": "test_a_new_account_must_verify_its_email_before_using_anything",
+  "start": 65,
+  "end": 110,
+  "args": [
+   "client",
+   "db",
+   "outbox"
+  ]
+ },
+ {
+  "id": "PI-04",
+  "file": "test_csv_ingestion.py",
+  "name": "test_end_to_end_csv_integrity_quality_versions_and_reproducibility",
+  "start": 75,
+  "end": 117,
+  "args": [
+   "client",
+   "db",
+   "objects"
+  ]
+ },
+ {
+  "id": "PI-05",
+  "file": "test_csv_ingestion.py",
+  "name": "test_queued_uploads_are_processed_in_order",
+  "start": 343,
+  "end": 355,
+  "args": [
+   "client",
+   "db",
+   "objects"
+  ]
+ },
+ {
+  "id": "PI-06",
+  "file": "test_csv_ingestion.py",
+  "name": "test_lease_recovery_and_stale_worker_fencing",
+  "start": 181,
+  "end": 208,
+  "args": [
+   "client",
+   "db",
+   "objects"
+  ]
+ },
+ {
+  "id": "PI-07",
+  "file": "test_executions.py",
+  "name": "test_two_workers_claim_and_publish_independent_runs",
+  "start": 216,
+  "end": 288,
+  "args": [
+   "committed_engine",
+   "tmp_path"
+  ]
+ },
+ {
+  "id": "PI-08",
+  "file": "test_xlsx_ingestion.py",
+  "name": "test_xlsx_import_inspects_imports_and_matches_the_csv_figures",
+  "start": 173,
+  "end": 258,
+  "args": [
+   "client",
+   "db",
+   "objects"
+  ]
+ },
+ {
+  "id": "PI-09",
+  "file": "test_phase31_related.py",
+  "name": "test_related_files_become_versions_and_the_general_view_is_analyzed",
+  "start": 356,
+  "end": 398,
+  "args": [
+   "client",
+   "db",
+   "objects"
+  ]
+ },
+ {
+  "id": "PI-10",
+  "file": "test_phase32_public_databases.py",
+  "name": "test_public_mode_never_reaches_internal_servers",
+  "start": 152,
+  "end": 178,
+  "args": [
+   "client",
+   "monkeypatch",
+   "server",
+   "code"
+  ]
+ },
+ {
+  "id": "PI-11",
+  "file": "test_phase22_dataset.py",
+  "name": "test_manual_corrections_persist_are_inherited_and_never_change_the_data",
+  "start": 403,
+  "end": 479,
+  "args": [
+   "client",
+   "db",
+   "objects"
+  ]
+ },
+ {
+  "id": "PI-12",
+  "file": "test_phase25_investigation.py",
+  "name": "test_upload_is_investigated_with_plan_tree_and_evidence",
+  "start": 356,
+  "end": 382,
+  "args": [
+   "client",
+   "db",
+   "objects",
+   "monkeypatch"
+  ]
+ },
+ {
+  "id": "PI-13",
+  "file": "test_phase17_delivery.py",
+  "name": "test_upload_ends_with_a_downloadable_report",
+  "start": 222,
+  "end": 262,
+  "args": [
+   "client",
+   "db",
+   "objects",
+   "monkeypatch"
+  ]
+ },
+ {
+  "id": "PI-14",
+  "file": "test_planning.py",
+  "name": "test_concurrent_revisions_with_same_expected_revision_conflict",
+  "start": 394,
+  "end": 446,
+  "args": [
+   "committed_engine",
+   "tmp_path"
+  ]
+ },
+ {
+  "id": "PI-15",
+  "file": "test_analyst_benchmark.py",
+  "name": "test_the_analyst_finds_what_was_seeded",
+  "start": 28,
+  "end": 43,
+  "args": [
+   "case",
+   "client",
+   "db",
+   "objects"
+  ]
+ }
+]

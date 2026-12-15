@@ -1,0 +1,15 @@
+[
+ ["PU-01", "test_tabular_types.py", "test_canonical_cells_follow_execution_contract"],
+ ["PU-02", "test_cleaning_cast.py", "test_decimal_dot_quantizes_half_even"],
+ ["PU-03", "test_planning_domain.py", "test_duplicate_step_id"],
+ ["PU-04", "test_quality_rules.py", "test_invalid_drafts"],
+ ["PU-05", "test_analytics_comparisons.py", "test_change_arithmetic_is_exact_half_even_and_relative_to_absolute_base"],
+ ["PU-06", "test_phase28_criteria.py", "test_a_date_describes_the_record_or_records_events"],
+ ["PU-07", "test_phase29_target.py", "test_distributions_match_reference_values"],
+ ["PU-08", "test_phase31_related.py", "test_values_without_a_match_prevent_the_join_and_say_how_many"],
+ ["PU-09", "test_phase32_public_databases.py", "test_public_mode_refuses_every_non_public_address"],
+ ["PU-10", "test_phase24_comprehension.py", "test_measures_are_never_summed_unless_proven_additive"],
+ ["PU-11", "test_phase24b_meanings.py", "test_report_shows_at_most_three_decimals"],
+ ["PU-12", "test_phase39_test_plan_fixes.py", "test_seasonality_needs_three_cycles_to_be_relevant"],
+ ["PU-13", "test_architecture.py", "test_domain_and_application_do_not_import_infrastructure"]
+]

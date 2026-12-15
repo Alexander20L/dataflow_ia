@@ -1,0 +1,23 @@
+✔ C1 ventas.xls (10 KB) (1.7054ms)
+✔ C2 notas.txt (10 KB) (0.1419ms)
+✔ C3 vacio.csv (0 bytes) (0.0683ms)
+✔ C4 grande.csv (50 MB + 1 byte) (0.041ms)
+✔ C5 ventas.csv (10 KB) (0.0445ms)
+✔ C6 DATOS.CSV (50 MB exactos) (0.0502ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.0821
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------
+ℹ file           | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------
+ℹ fileProblem.ts | 100.00 |   100.00 |  100.00 | 
+ℹ ---------------------------------------------------------------
+ℹ all files      | 100.00 |   100.00 |  100.00 | 
+ℹ ---------------------------------------------------------------
+ℹ end of coverage report

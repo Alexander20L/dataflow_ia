@@ -1,0 +1,31 @@
+@startuml c4_m8_informe
+!include _estilo.iuml
+
+left to right direction
+
+title Módulo de informe (C4 nivel 3)
+
+rectangle "<b>Pestaña Informe</b>\n<size:10>[Next.js]</size>\n\nDocumento, revisión de hallazgos,\nversiones, historial y descarga PDF." as w_inf <<contenedor>> #DBEAFE
+component "<b>Trabajo automatic_report</b>\n<size:10>[bootstrap.delivery_job]</size>\n\nEl último de la cola." as w_job <<componente>> #EEF2FF
+
+package "delivery.report · copilot.report" as limite_modulo {
+  component "<b>delivery.presentation</b>\n<size:10>[FastAPI · 13 rutas]</size>\n\nInforme, versiones, revisión,\nprogreso por etapas y descarga." as dp <<componente>> #EEF2FF
+  component "<b>PDF</b>\n<size:10>[delivery.pdf · ReportLab]</size>\n\nSe dibuja al descargar, sin red ni\nnavegador; cifras con 3 decimales\ncomo mucho." as pdf <<componente>> #EEF2FF
+  component "<b>Reglas del informe</b>\n<size:10>[delivery.report]</size>\n\nautomatic-report-v2: secciones,\nrevisión (aprobado / rechazado /\npendiente) y conclusiones." as dr <<componente>> #EEF2FF
+  component "<b>Narrativa</b>\n<size:10>[copilot.report]</size>\n\nResumen y conclusiones sólo con\n&#123;&#123;evidence:id&#125;&#125;; sin frases\ncausales." as rai <<componente>> #EEF2FF
+}
+
+database "<b>Almacén de archivos</b>\n<size:10>[Volumen]</size>" as objetos <<contenedor>> #E0E7FF
+rectangle "<b>Anthropic Claude</b>\n<size:10>[HTTPS]</size>" as ia <<sistema externo>> #E5E7EB
+database "<b>PostgreSQL</b>" as pg <<contenedor>> #E0E7FF
+
+w_inf --> dp : JSON / PDF
+w_job --> dr : versión nueva
+dp --> pdf : descarga
+dr --> rai
+pdf --> objetos : lee report_document
+dp --> dr
+rai --> ia : HTTPS
+dr --> pg : revisión y versiones
+
+@enduml

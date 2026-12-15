@@ -1,0 +1,62 @@
+identity.verification_not_sent
+PASA  authenticate C1 Intento por encima del límite (record_attempt = False) -> RATE_LIMITED (429)
+PASA  authenticate C2 Registro con un correo ya existente -> ACCOUNT_UNAVAILABLE (409)
+PASA  authenticate C3 Registro de un correo nuevo, sin verificación obligatoria -> cuenta creada y sesión verificada
+PASA  authenticate C4 Registro con verificación obligatoria; el correo sale -> cuenta creada y sesión sin verificar, código enviado
+PASA  authenticate C5 Registro con verificación obligatoria; el correo falla -> cuenta creada y sesión sin verificar, código no enviado
+PASA  authenticate C6 Inicio de sesión con un correo no registrado -> INVALID_CREDENTIALS (401)
+PASA  authenticate C7 Inicio de sesión con contraseña incorrecta -> INVALID_CREDENTIALS (401)
+PASA  authenticate C8 Inicio de sesión correcto, correo verificado -> sesión verificada
+PASA  authenticate C9 Inicio de sesión correcto, correo SIN verificar (Fase 39.2) -> sesión sin verificar
+PASA  authenticate C10 Inicio de sesión correcto, cuenta anterior a la verificación (sin fila) -> sesión verificada
+PASA  as_date C1 «15/03/2024» con orden año-mes-día -> None
+PASA  as_date C2 «2024/03/15» con orden año-mes-día -> 2024-03-15
+PASA  as_date C3 «2024/03/15» con orden día-mes-año -> None
+PASA  as_date C4 «15/03/2024» con orden día-mes-año -> 2024-03-15
+PASA  as_date C5 «03/15/2024» con orden mes-día-año -> 2024-03-15
+PASA  as_date C6 «31/02/2024» (fecha imposible) -> None
+PASA  as_date C7 «15/03/0000» (año cero) -> None
+PASA  date_role C1 Sin clave única; meses [1, 1, 1] -> events
+PASA  date_role C2 Clave única; sin meses [] -> events
+PASA  date_role C3 Clave única; meses [3, 4, 5] (mediana 4) -> events
+PASA  date_role C4 Clave única; meses [1, 1, 2] (mediana 1) -> attribute
+PASA  date_role M1 median([]) -> 0.0
+PASA  date_role M2 median([5, 1, 3]) -> 3.0
+PASA  date_role M3 median([4, 1, 3, 2]) -> 2.5
+PASA  decide C1 Sin lista ni modo público -> Denied(DISABLED)
+PASA  decide C2 Servidor de la lista con dirección 10.0.0.5 -> Allowed(10.0.0.5, allowlist)
+PASA  decide C3 Servidor de la lista sin direcciones -> Denied(HOST_UNKNOWN)
+PASA  decide C4 Servidor fuera de la lista, sin modo público -> Denied(HOST_NOT_ALLOWED)
+PASA  decide C5 Modo público, sin direcciones -> Denied(HOST_UNKNOWN)
+PASA  decide C6 Modo público, dirección privada 10.0.0.5 -> Denied(HOST_PRIVATE)
+PASA  decide C7 Modo público, dirección pública 8.8.8.8 -> Allowed(8.8.8.8, public)
+PASA  decide C8 Modo público, 8.8.8.8 pública pero en la red denegada 8.8.8.0/24 -> Denied(HOST_PRIVATE)
+PASA  embedded_ipv4 C1 IPv4 10.0.0.1 -> None
+PASA  embedded_ipv4 C2 IPv6 mapeada ::ffff:10.0.0.1 -> 10.0.0.1
+PASA  embedded_ipv4 C3 NAT64 64:ff9b::a00:1 -> 10.0.0.1
+PASA  embedded_ipv4 C4 6to4 2002:a00:1:: -> 10.0.0.1
+PASA  embedded_ipv4 C5 IPv6 normal 2001:4860:4860::8888 -> None
+PASA  is_public C1 Texto «no-es-ip» -> False
+PASA  is_public C2 ::ffff:10.0.0.1 (IPv4 privada dentro) -> False
+PASA  is_public C3 8.8.8.8 (pública, sin IPv4 dentro) -> True
+PASA  is_public C4 192.168.1.10 (privada) -> False
+PASA  is_public C5 ff0e::1 (multidifusión global) -> False
+PASA  is_public C6 64:ff9b::808:808 (NAT64 con IPv4 pública) -> True
+PASA  quartile_bands C1 Tres valores [1, 2, 3] (menos de 4) -> [None, None, None]
+PASA  quartile_bands C3 Un valor no numérico («abc») y uno vacío entre otros -> None en «abc» y en el vacío
+PASA  quartile_bands C4 [1, 2, 3, 4, 5]: el 1 (≤ Q1) -> Q1 (hasta 2)
+PASA  quartile_bands C5 [1, 2, 3, 4, 5]: el 3 (≤ mediana) -> Q2 (2 a 3)
+PASA  quartile_bands C6 [1, 2, 3, 4, 5]: el 4 (≤ Q3) -> Q3 (3 a 4)
+PASA  quartile_bands C7 [1, 2, 3, 4, 5]: el 5 (> Q3) -> Q4 (más de 4)
+PASA  quartile_bands L1 [1.5, 2.25, 3.75, 4.5, 10]: límite Q1 con coma (Fase 39.1) -> True
+PASA  quartile_bands L2 [7, 7, 7, 7]: todos iguales (Q1 = Q2 = Q3) -> Q1 (hasta 7)
+PASA  insight_class C1 Tendencia con importancia 60 -> relevant
+PASA  insight_class C2 Tendencia con importancia 10 -> None
+PASA  insight_class C3 Estacionalidad con «24 meses seguidos» -> descriptive
+PASA  insight_class C4 Estacionalidad con «36 meses seguidos» (límite exacto) e importancia 50 -> relevant
+PASA  insight_class C5 Estacionalidad sin cobertura legible («») -> descriptive
+PASA  insight_class C6 Estacionalidad con «35 meses seguidos» (límite − 1) -> descriptive
+PASA  insight_class S1 seasonal_months(«24 meses seguidos») -> 24
+PASA  insight_class S2 seasonal_months(«sin datos») -> None
+
+TOTAL 59/59

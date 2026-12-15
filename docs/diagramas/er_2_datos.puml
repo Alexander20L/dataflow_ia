@@ -1,0 +1,155 @@
+@startuml er_2_datos
+!include _estilo.iuml
+title Modelo entidad-relación — Datos, versiones y ejecución
+hide circle
+skinparam linetype ortho
+
+entity "projects" as projects #F3F4F6 {
+  * id : uuid <<PK>>
+  --
+  .. 8 columnas más ..
+}
+
+entity "identity_users" as identity_users #F3F4F6 {
+  * id : uuid <<PK>>
+  --
+  .. 3 columnas más ..
+}
+
+entity "dataset_objects" as dataset_objects {
+  * id : uuid <<PK>>
+  --
+  * owner_id : uuid <<FK>>
+  * object_key : texto
+  * sha256 : texto
+  * byte_size : entero
+  * media_type : texto
+}
+
+entity "dataset_defaults" as dataset_defaults {
+  * dataset_id : uuid <<PK>> <<FK>>
+  --
+  * version_id : uuid <<FK>>
+  * table_artifact_id : uuid <<FK>>
+  * revision : entero
+}
+
+entity "datasets" as datasets {
+  * id : uuid <<PK>>
+  --
+  * project_id : uuid <<FK>>
+  * owner_id : uuid <<FK>>
+}
+
+entity "dataset_version_records" as dataset_version_records {
+  * id : uuid <<PK>>
+  --
+  * dataset_id : uuid <<FK>>
+  * content_object_id : uuid <<FK>>
+  * number : entero
+  * kind : texto
+  * file_name : texto
+  * created_at : fecha-hora
+}
+
+entity "dataset_version_lineage" as dataset_version_lineage {
+  * version_id : uuid <<PK>> <<FK>>
+  --
+  * parent_version_id : uuid <<FK>>
+  * producer_execution_id : uuid <<FK>>
+}
+
+entity "dataset_import_bindings" as dataset_import_bindings {
+  * version_id : uuid <<PK>> <<FK>>
+  --
+  * execution_id : uuid <<FK>>
+  table_artifact_id : uuid <<FK>>
+  diagnostic_artifact_id : uuid <<FK>>
+  profile_artifact_id : uuid <<FK>>
+  quality_artifact_id : uuid <<FK>>
+}
+
+entity "execution_runs" as execution_runs {
+  * id : uuid <<PK>>
+  --
+  * version_id : uuid <<FK>>
+  * project_id : uuid <<FK>>
+  * owner_id : uuid <<FK>>
+  plan_id : uuid <<FK>>
+  input_artifact_id : uuid <<FK>>
+  active_attempt_id : uuid <<FK>>
+  * kind : texto
+  * request_key : uuid
+  * request_fingerprint : texto
+  input_artifact_sha256 : texto
+  * state : texto
+  .. 11 columnas más ..
+}
+
+entity "execution_artifacts" as execution_artifacts {
+  * id : uuid <<PK>>
+  --
+  * version_id : uuid <<FK>>
+  * execution_id : uuid <<FK>>
+  attempt_id : uuid <<FK>>
+  * object_id : uuid <<FK>>
+  * step_id : texto
+  * slot : texto
+  * kind : texto
+  row_count : entero
+  column_count : entero
+  .. 2 columnas más ..
+}
+
+entity "execution_plan_revisions" as execution_plan_revisions {
+  * id : uuid <<PK>>
+  --
+  * created_by : uuid <<FK>>
+  * family_id : uuid
+  * revision : entero
+  * content : json
+  * content_sha256 : texto
+  * created_at : fecha-hora
+}
+
+entity "execution_attempts" as execution_attempts {
+  * id : uuid <<PK>>
+  --
+  * execution_id : uuid <<FK>>
+  * number : entero
+  * state : texto
+  * fencing_token : uuid
+  lease_until : fecha-hora
+  * environment : json
+  * environment_sha256 : texto
+  * started_at : fecha-hora
+  .. 3 columnas más ..
+}
+
+entity "execution_error_details" as execution_error_details {
+  * attempt_id : uuid <<PK>> <<FK>>
+  --
+  * execution_id : uuid <<FK>>
+  * code : texto
+  * details : json
+  * created_at : fecha-hora
+}
+
+projects ||--o{ datasets
+datasets ||--o{ dataset_version_records
+dataset_objects ||--o{ dataset_version_records : original
+identity_users ||--o{ dataset_objects : propietario
+dataset_version_records ||--o{ dataset_version_lineage : derivada de
+datasets ||--o{ dataset_defaults
+dataset_version_records ||--o{ execution_runs : versión
+execution_plan_revisions ||--o{ execution_runs : plan
+execution_runs ||--o{ execution_attempts
+execution_runs ||--o{ execution_artifacts
+execution_attempts ||--o{ execution_error_details
+execution_artifacts ||..o{ dataset_import_bindings : tabla, perfil, calidad
+
+legend bottom left
+PK clave primaria, FK clave foránea. Pata de gallo = muchos; barra = uno. Gris: tabla de otro dominio (sólo su clave). Generado desde los modelos SQLAlchemy de la API 0.45.0.
+Las versiones y los planes son inmutables (trigger dataflow_immutable_record). Se dibujan las relaciones principales; la lista completa de FK está en el Anexo C.
+endlegend
+@enduml

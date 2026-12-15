@@ -1,0 +1,332 @@
+{
+  "E1": [
+    {
+      "id": 6,
+      "condition": "Nombre de 2 y contraseña de 12 caracteres (límites aceptados)",
+      "observed": "Verifica tu correo Enviamos un código de 6 dígitos a caja.negra.1535@example.com. Escríbelo para empezar a usar DataFlow AI. Caduca en 15 minutos.",
+      "shot": "e1-6-creada.png"
+    },
+    {
+      "id": 1,
+      "condition": "Nombre, correo y contraseña vacíos",
+      "observed": "Crea tu cuenta Comienza con tu espacio personal de trabajo. Nombre Escribe al menos 2 caracteres. Correo electrónico Escribe un correo válido. Contraseña Utiliza al menos 12 caracteres. Mínimo 12 caracteres. No reutilices contraseñas. Crear cuenta",
+      "shot": "e1-1-vacio.png"
+    },
+    {
+      "id": 2,
+      "condition": "Nombre de 1 carácter (límite 2)",
+      "observed": "Nombre Escribe al menos 2 caracteres. Correo electrónico",
+      "shot": "e1-2-nombre-corto.png"
+    },
+    {
+      "id": 3,
+      "condition": "Correo sin «@»",
+      "observed": "Please include an '@' in the email address. 'correo-invalido' is missing an '@'.",
+      "shot": "e1-3-correo.png"
+    },
+    {
+      "id": 4,
+      "condition": "Contraseña de 11 caracteres (límite 12)",
+      "observed": "Contraseña Utiliza al menos 12 caracteres. Mínimo 12 caracteres. No reutilices contraseñas. Crear cuenta",
+      "shot": "e1-4-clave-11.png"
+    },
+    {
+      "id": 5,
+      "condition": "Correo ya registrado",
+      "observed": "Contraseña Mínimo 12 caracteres. No reutilices contraseñas. No se puede crear esta cuenta. Crear cuenta ¿Ya tienes",
+      "shot": "e1-5-repetido.png"
+    }
+  ],
+  "E3": [
+    {
+      "id": 1,
+      "condition": "Correo sin cuenta",
+      "observed": "Recupera tu contraseña Te enviaremos un código a tu correo para elegir una contraseña nueva. Si el correo tiene una cuenta, te enviamos un código. Revisa también la carpeta de spam. Código de 6 dígitos Contraseña nueva Mínimo 12 caracteres. Al cambiarla se cerrarán tus otras sesiones. Cambiar contraseña",
+      "shot": "e3-1-neutro.png"
+    },
+    {
+      "id": 2,
+      "condition": "Contraseña nueva de 10 caracteres",
+      "observed": "Contraseña nueva Mínimo 12 caracteres. Al cambiarla se cerrarán tus otras sesiones. La contraseña nueva debe tener al menos 12 caracteres. Cambiar contraseña",
+      "shot": "e3-2-corta.png"
+    },
+    {
+      "id": 3,
+      "condition": "Código incorrecto con contraseña válida",
+      "observed": "Contraseña nueva Mínimo 12 caracteres. Al cambiarla se cerrarán tus otras sesiones. El código no es correcto o ya caducó. Pide uno nuevo si hace falta. Cambiar contraseña",
+      "shot": "e3-3-codigo.png"
+    }
+  ],
+  "E4": [
+    {
+      "id": 1,
+      "condition": "Archivo de texto (.txt)",
+      "observed": "Seleccionar archivo CSV, Excel (.xlsx) o PDF con tablas · hasta 50 MB Selecciona un archivo CSV, un libro de Excel (.xlsx) o un PDF con tablas. El original se conserva · Nombre sugerido: «»",
+      "shot": "e4-1-txt.png"
+    },
+    {
+      "id": 2,
+      "condition": "Excel antiguo (.xls)",
+      "observed": "Seleccionar archivo CSV, Excel (.xlsx) o PDF con tablas · hasta 50 MB Sólo se admiten libros .xlsx: guarda el archivo como «Libro de Excel (.xlsx)». El original se conserva · Nombre sugerido: «»",
+      "shot": "e4-2-xls.png"
+    },
+    {
+      "id": 3,
+      "condition": "CSV vacío (0 bytes)",
+      "observed": "Seleccionar archivo CSV, Excel (.xlsx) o PDF con tablas · hasta 50 MB El archivo está vacío. El original se conserva · Nombre sugerido: «»",
+      "shot": "e4-3-vacio.png"
+    },
+    {
+      "id": 4,
+      "condition": "CSV de 50 MB + 1 byte (límite 50 MB)",
+      "observed": "Seleccionar archivo CSV, Excel (.xlsx) o PDF con tablas · hasta 50 MB El archivo debe tener como máximo 50 MB. El original se conserva · Nombre sugerido: «»",
+      "shot": "e4-4-grande.png"
+    },
+    {
+      "id": 5,
+      "condition": "CSV válido",
+      "observed": "Seleccionar archivo CSV, Excel (.xlsx) o PDF con tablas · hasta 50 MB ventas_tiendas_2025.csv 293.0 KB · seleccionado, sin subir El original se conserva · Nombre sugerido: «ventas_tiendas_2025»",
+      "shot": "e4-5-csv.png"
+    },
+    {
+      "id": 6,
+      "condition": "Excel (.xlsx) válido",
+      "observed": "Seleccionar archivo CSV, Excel (.xlsx) o PDF con tablas · hasta 50 MB personal_rotacion.xlsx 87.6 KB · seleccionado, sin subir El original se conserva · Nombre sugerido: «personal_rotacion»",
+      "shot": "e4-6-xlsx.png"
+    },
+    {
+      "id": 7,
+      "condition": "PDF con tablas",
+      "observed": "Seleccionar archivo CSV, Excel (.xlsx) o PDF con tablas · hasta 50 MB inventario_almacenes.pdf 33.0 KB · seleccionado, sin subir El original se conserva · Nombre sugerido: «inventario_almacenes»",
+      "shot": "e4-7-pdf.png"
+    },
+    {
+      "id": 8,
+      "condition": "Nombre del proyecto de 2 caracteres (límite 3)",
+      "observed": "Nombre del proyecto * Escribe al menos 3 caracteres. Descripción",
+      "shot": "e4-8-nombre.png"
+    }
+  ],
+  "E5": [
+    {
+      "id": 1,
+      "condition": "Un solo archivo (mínimo 2)",
+      "observed": "Elige al menos 2 archivos relacionados.",
+      "shot": "e5-1-uno.png"
+    },
+    {
+      "id": 2,
+      "condition": "Seis archivos (máximo 5)",
+      "observed": "Como mucho 5 archivos.",
+      "shot": "e5-2-seis.png"
+    },
+    {
+      "id": 3,
+      "condition": "Un CSV y un PDF",
+      "observed": "«inventario_almacenes.pdf»: en esta opción sólo se admiten CSV o Excel (.xlsx).",
+      "shot": "e5-3-pdf.png"
+    },
+    {
+      "id": 4,
+      "condition": "Dos CSV sin una clave común",
+      "observed": "Esquema que se analizará No se encontraron claves comunes: cada tabla se analiza por separado. a.csv 2 reg. id_a PK valor b.csv 2 reg. codigo PK precio Relación usada en las vistas Relación encontrada, no usada PK: clave · FK: apunta a otra tabla Tablas del esquema Tabla Papel Registros Columnas Motivo a.csv Por separado 2 2 No se encontró una clave común con las demás tablas. b.csv Por separado 2 2 No se encontró una clave común con las demás tablas. Cada archivo se conserva y se analiza por separado. Si comparten claves, también se analizan unidos, sin repetir ni perder registros. Cancelar Continuar al análisis",
+      "shot": "e5-4-sin-clave.png"
+    },
+    {
+      "id": 5,
+      "condition": "Cuatro CSV relacionados (tienda online)",
+      "observed": "Esquema que se analizará Se analizan 4 tablas y 2 vistas; se abre primero «detalle_pedidos (tablas unidas)». N:1 N:1 N:1 detalle_pedidos.csv 12787 reg. id_detalle PK id_pedido FK id_producto FK cantidad precio_unitario descuento_pct productos.csv 51 reg. id_producto PK nombre_producto categoria precio_lista pedidos.csv 6000 reg. id_pedido PK id_cliente FK fecha_pedido canal estado clientes.csv 800 reg. id_cliente PK segmento ciudad fecha_registro Relación usada en las vistas Relación encontrada, no usada PK: clave · FK: apunta a otra tabla detalle_pedidos (tablas unidas) · se abre primero Vista de hechos · 12787 registros · 16 columnas Cada registro de «detalle_pedidos.csv» con los datos de pedidos.csv, productos.csv, clientes.csv; los registros no cambian. pedidos (vista general) Vista general · 6000 registros · 12 columnas Un registro por cada «pedidos.csv», con los datos de clientes.csv y métricas de detalle_pedidos.csv (registros, promedios y porcentajes). Tablas del esquema",
+      "shot": "e5-5-esquema.png"
+    }
+  ],
+  "E6": [
+    {
+      "id": 1,
+      "condition": "Buscar «P0450»",
+      "observed": "1 registro contiene «P0450».",
+      "shot": "e6-1-uno.png"
+    },
+    {
+      "id": 2,
+      "condition": "Buscar «Zapatillas»",
+      "observed": "193 registros contienen «Zapatillas».",
+      "shot": "e6-2-varios.png"
+    },
+    {
+      "id": 3,
+      "condition": "Buscar «XYZ-no-existe»",
+      "observed": "0 registros contienen «XYZ-no-existe».",
+      "shot": "e6-3-ninguno.png"
+    },
+    {
+      "id": 4,
+      "condition": "Editar la clasificación de «region»",
+      "observed": "Diálogo con rol, naturaleza, datos personales, formato de fecha y observación; «Guardar corrección» y «Confirmar la automática».",
+      "shot": "e6-4-diccionario.png"
+    }
+  ],
+  "E7": [
+    {
+      "id": 1,
+      "condition": "Sin filtros",
+      "observed": "Dataset completo: 1.462 registros",
+      "shot": "e7-1-sin-filtros.png"
+    },
+    {
+      "id": 2,
+      "condition": "«Desde» posterior a «Hasta» (2025-06 a 2025-01)",
+      "observed": "Estás viendo v1, importada desde ventas_diarias.csv. | El inicio del periodo es posterior a su final. | Dataset completo: 1.462 registros",
+      "shot": "e7-2-invertido.png"
+    },
+    {
+      "id": 3,
+      "condition": "Periodo desde 2025-01 y tienda Surco",
+      "observed": "Subconjunto filtrado: 365 de 1.462 registros · Periodo: 2025-01 a último mes · tienda: Surco",
+      "shot": "e7-3-filtrado.png"
+    },
+    {
+      "id": 4,
+      "condition": "«Ver los registros» con filtros",
+      "observed": "registros cumplen los filtros: Periodo: 2025-01 a último mes · tienda: Surco.",
+      "shot": "e7-4-registros.png"
+    }
+  ],
+  "E8": [
+    {
+      "id": 1,
+      "condition": "Pestaña Informe",
+      "observed": "Versión v1 · ventas_diarias.csv · Procesado Procesado Descargar original CSV estándar Excel regional Exportar v1 Estás viendo v1, importada desde ventas_diarias.csv. Dataset Comprensión Investigación Dashboard Informe Análisis Versión 4 del informe · generada 10/12/2026, 9:43:44 Descargar PDF",
+      "shot": "e8-1-informe.png"
+    },
+    {
+      "id": 2,
+      "condition": "Revisión de hallazgos",
+      "observed": "Sólo los hallazgos aprobados aparecerán como principales. Un rechazado nunca es principal. Los cambios se aplican al generar una versión nueva; la anterior se conserva. Generar versión con mi selección",
+      "shot": "e8-2-revision.png"
+    },
+    {
+      "id": 3,
+      "condition": "Historial de versiones del informe",
+      "observed": "Versión Motivo Estado Generada Aprobados Principales Acciones v4 (viendo) Dashboard actualizado Lista 10/12/2026, 9:43:44 1 1 Ver PDF",
+      "shot": "e8-3-historial.png"
+    }
+  ],
+  "E9": [
+    {
+      "id": 1,
+      "condition": "Buscar «Confusión»",
+      "observed": "1 de 1 proyectos",
+      "shot": "e9-1-buscar.png"
+    },
+    {
+      "id": 2,
+      "condition": "Buscar un nombre inexistente",
+      "observed": "No encontramos proyectos Prueba con otro nombre o estado.",
+      "shot": "e9-2-sin-resultados.png"
+    },
+    {
+      "id": 3,
+      "condition": "Filtro «Archivado»",
+      "observed": "1 de 1 proyectos",
+      "shot": "e9-3-archivados.png"
+    },
+    {
+      "id": 4,
+      "condition": "Nombre del proyecto de 2 caracteres al editar",
+      "observed": "Editar proyecto Nombre del proyecto Descripción Guardar cambios · Please lengthen this text to 3 characters or more (you are currently using 2 characters).",
+      "shot": "e9-4-editar.png"
+    },
+    {
+      "id": 5,
+      "condition": "Proyecto archivado: «Editar proyecto»",
+      "observed": "Botón desactivado",
+      "shot": "e9-5-archivado.png"
+    }
+  ],
+  "E2": [
+    {
+      "id": 0,
+      "condition": "Iniciar sesión con la cuenta sin verificar",
+      "observed": "No pide el código: muestra «Hola, Ab ✦ Convierte tus datos en tu próxima buena decisión.» y «»",
+      "shot": "e2-0-login-sin-verificar.png"
+    },
+    {
+      "id": 1,
+      "condition": "Código de 5 dígitos",
+      "observed": "Código de verificación Escribe los 6 dígitos del código. Verificar correo",
+      "shot": "e2-1-codigo-5.png"
+    },
+    {
+      "id": 2,
+      "condition": "Código incorrecto, intento 1",
+      "observed": "Código de verificación El código no es correcto. Te quedan 4 intentos. Verificar correo",
+      "shot": "e2-2-intento-1.png"
+    },
+    {
+      "id": 3,
+      "condition": "Código incorrecto, intento 2",
+      "observed": "Código de verificación El código no es correcto. Te quedan 3 intentos. Verificar correo",
+      "shot": null
+    },
+    {
+      "id": 4,
+      "condition": "Código incorrecto, intento 3",
+      "observed": "Código de verificación El código no es correcto. Te quedan 2 intentos. Verificar correo",
+      "shot": null
+    },
+    {
+      "id": 5,
+      "condition": "Código incorrecto, intento 4",
+      "observed": "Código de verificación El código no es correcto. Te quedan 1 intentos. Verificar correo",
+      "shot": null
+    },
+    {
+      "id": 6,
+      "condition": "Código incorrecto, intento 5",
+      "observed": "Código de verificación El código no es correcto. Pide uno nuevo. Verificar correo",
+      "shot": "e2-6-intento-5.png"
+    },
+    {
+      "id": 7,
+      "condition": "Abrir /projects sin verificar el correo",
+      "observed": "Verifica tu correo Enviamos un código de 6 dígitos a caja.negra.1535@example.com. Escríbelo para empezar a usar DataFlow AI. Caduca en 15 minutos.",
+      "shot": "e2-7-sin-verificar.png"
+    },
+    {
+      "id": 8,
+      "condition": "«Usar otra cuenta»",
+      "observed": "URL: /login; Bienvenido de nuevo Inicia sesión para acceder a tus proyectos. Correo electrónico Contraseña ¿Olvidaste tu contraseña? Iniciar sesión",
+      "shot": null
+    },
+    {
+      "id": 9,
+      "condition": "Correo y contraseña vacíos",
+      "observed": "",
+      "shot": "e2-9-vacios.png"
+    },
+    {
+      "id": 10,
+      "condition": "Correo sin cuenta",
+      "observed": "¿Olvidaste tu contraseña? Correo o contraseña incorrectos. Iniciar sesión",
+      "shot": null
+    },
+    {
+      "id": 11,
+      "condition": "Contraseña incorrecta",
+      "observed": "¿Olvidaste tu contraseña? Correo o contraseña incorrectos. Iniciar sesión",
+      "shot": "e2-11-incorrecta.png"
+    },
+    {
+      "id": 12,
+      "condition": "Correo y contraseña correctos",
+      "observed": "URL: /; sesión abierta",
+      "shot": "e2-12-dentro.png"
+    },
+    {
+      "id": 13,
+      "condition": "«Cerrar sesión»",
+      "observed": "URL: /login",
+      "shot": null
+    }
+  ]
+}

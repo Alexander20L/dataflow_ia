@@ -1,0 +1,40 @@
+@startuml c4_2_contenedores
+!include _estilo.iuml
+
+title Diagrama de contenedores (C4 nivel 2) — DataFlow AI
+
+actor "<b>Analista de datos</b>\n\nUsa el sistema desde el navegador." as analista <<persona>>
+rectangle "<b>Proxy de entrada</b>\n<size:10>[Caddy (producción) o Cloudflare Tunnel]</size>\n\nHTTPS con certificado automático;\nlimita el tamaño de las peticiones." as proxy <<sistema externo>> #E5E7EB
+
+frame "DataFlow AI [sistema de software]" as limite_sistema {
+  rectangle "<b>Aplicación web</b>\n<size:10>[Next.js 16, React 19, TypeScript]</size>\n\nPantallas del análisis (Dataset,\nComprensión, Investigación,\nDashboard, Informe) y proxy de la\nAPI en el mismo origen." as web <<contenedor>> #DBEAFE
+  rectangle "<b>API</b>\n<size:10>[Python 3.12, FastAPI, Pydantic]</size>\n\n72 rutas REST: cuentas, proyectos,\ncargas y lectura de resultados.\nEncola los trabajos de cada carga." as api <<contenedor>> #DBEAFE
+  database "<b>Base de datos</b>\n<size:10>[PostgreSQL 17]</size>\n\nCuentas, proyectos, versiones, cola\nde trabajos, planes inmutables y\nvaloraciones (32 migraciones)." as pg <<contenedor>> #E0E7FF
+  rectangle "<b>Subproceso aislado de ingesta</b>\n<size:10>[python -P, entorno mínimo]</size>\n\nLee CSV, Excel, PDF y bases; perfila\ny calcula sin acceso a la base ni a\nsecretos." as iso <<contenedor>> #DBEAFE
+  rectangle "<b>Worker</b>\n<size:10>[Python 3.12, Polars]</size>\n\nEjecuta los trabajos de la cola (13\ntipos): inspección, comprensión,\ninvestigación, dashboard e informe." as worker <<contenedor>> #DBEAFE
+  database "<b>Almacén de archivos</b>\n<size:10>[Volumen Docker]</size>\n\nOriginales inmutables, tablas\nParquet y artefactos JSON con su\nhash." as objetos <<contenedor>> #E0E7FF
+  rectangle "<b>Conector de bases públicas</b>\n<size:10>[Python, red de salida aislada (opcional)]</size>\n\nCopia bases de servidores públicos\nfuera de la lista permitida, sin\ncredenciales de DataFlow." as conector <<contenedor>> #DBEAFE
+}
+
+rectangle "<b>Servidor de correo</b>\n<size:10>[SMTP (Gmail)]</size>\n\nCódigos de verificación y de\ncontraseña." as smtp <<sistema externo>> #E5E7EB
+rectangle "<b>Anthropic Claude</b>\n<size:10>[API HTTPS]</size>\n\nExplica y propone; nunca calcula." as ia <<sistema externo>> #E5E7EB
+database "<b>Bases de la organización</b>\n<size:10>[PostgreSQL · SQL Server]</size>\n\nFuentes de sólo lectura." as bd <<sistema externo>> #E5E7EB
+
+analista --> proxy : HTTPS
+proxy --> web : HTTP
+web --> api : JSON con cookie HttpOnly y token\nCSRF
+api --> pg : SQL [SQLAlchemy]
+worker --> objetos : Parquet y artefactos
+api --> objetos : Guarda originales
+worker --> pg : Reclama trabajos (lease) y publica
+worker --> iso : Ejecuta cada paso del plan
+api --> iso : Lecturas al momento (vista previa,\n«Ver esquema»)
+api --> smtp : Envía códigos [SMTP/STARTTLS]
+worker --> ia : Comprensión, propuestas y juicio\n[HTTPS/JSON]
+iso --> bd : Copia tablas de servidores\npermitidos [TLS]
+conector ..> bd : Copia [red de salida aislada]
+api ..> conector : Pide copias de bases públicas\n[token compartido]
+
+caption La API y el worker comparten el mismo código (monolito modular); sólo el worker llama a la IA, dentro de los trabajos de la cola.
+
+@enduml

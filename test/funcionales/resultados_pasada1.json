@@ -1,0 +1,282 @@
+[
+ {
+  "id": "CP-01",
+  "hu": "HU-001",
+  "obtenido": "Cuenta creada; se pide el código de verificación enviado al correo («Verifica tu correo»); correo guardado normalizado en minúsculas: true; sin verificar, /projects responde 403 EMAIL_NOT_VERIFIED.",
+  "ok": true,
+  "shot": "cp01_registro"
+ },
+ {
+  "id": "CP-36",
+  "hu": "Fase 35",
+  "obtenido": "Código incorrecto: «El código no es correcto. Te quedan 4 intentos.»; con el correo verificado entra al inicio («Hola, Prueba»).",
+  "ok": true,
+  "shot": "cp36_codigo"
+ },
+ {
+  "id": "CP-02",
+  "hu": "HU-002",
+  "obtenido": "Cerrar sesión → /auth/me 401; clave errónea → «Correo o contraseña incorrectos.»; clave correcta → inicio. Cookie HttpOnly=true, SameSite=Lax",
+  "ok": true,
+  "shot": "cp02_sesion"
+ },
+ {
+  "id": "CP-03",
+  "hu": "HU-003",
+  "obtenido": "Proyecto creado, renombrado; el nombre nuevo persiste tras recargar y aparece en la lista (1 coincidencia).",
+  "ok": true,
+  "shot": "cp03_proyecto"
+ },
+ {
+  "id": "CP-04",
+  "hu": "HU-004",
+  "obtenido": "Estado «Archivado»; el proyecto sigue disponible (GET /projects/{id} → 200, estado archived).",
+  "ok": true,
+  "shot": "cp04_archivado"
+ },
+ {
+  "id": "CP-06",
+  "hu": "HU-006",
+  "obtenido": "CSV analizado sin configurar nada; inspección: 276 registros y 9 columnas (archivo: 276 filas de datos y 9 columnas).",
+  "ok": true,
+  "shot": "cp06_csv"
+ },
+ {
+  "id": "CP-07",
+  "hu": "HU-008",
+  "obtenido": "Lectura del archivo Codificación Windows-1252 (ANSI) · separador punto y coma. Fecha: Leída como día/mes/año; 4 valores reescritos en formato canónico. Importe: Leída como coma decimal y punto de miles; 4 valores reescritos en formato canónico.",
+  "ok": true,
+  "shot": "cp07_regional"
+ },
+ {
+  "id": "CP-08",
+  "hu": "HU-007",
+  "obtenido": "Se importó la hoja «Ventas», con la cabecera en la fila 3. No se importaron: la hoja «Notas» (sin al menos dos columnas con cabecera y dos registros, o protegidas).",
+  "ok": true,
+  "shot": "cp08_excel"
+ },
+ {
+  "id": "CP-09",
+  "hu": "HU-009",
+  "obtenido": "Tabla 1 de la página 1 del PDF. También se analizan, como versiones propias: Tabla 2 de la página 1. · versiones creadas: 2",
+  "ok": true,
+  "shot": "cp09_pdf"
+ },
+ {
+  "id": "CP-10",
+  "hu": "HU-010 / HU-012",
+  "obtenido": "Cuatro cargas enviadas seguidas: todas esperaron en cola y terminaron (260 s en total). Etapas «Listo» en la pestaña Análisis: 5.",
+  "ok": true,
+  "shot": "cp10_progreso"
+ },
+ {
+  "id": "CP-11",
+  "hu": "HU-011",
+  "obtenido": "Error de ejecución: page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"download\"",
+  "ok": false,
+  "shot": null
+ },
+ {
+  "id": "CP-05",
+  "hu": "HU-005",
+  "obtenido": "Otra cuenta abre el proyecto por su dirección: «Proyecto no encontrado»; API 404.",
+  "ok": true,
+  "shot": "cp05_aislamiento"
+ },
+ {
+  "id": "CP-12",
+  "hu": "HU-013",
+  "obtenido": "Tarjetas: Registros 600, Columnas 7, Completitud 100,00 %, lectura UTF-8 · Coma (,)",
+  "ok": true,
+  "shot": "cp12_resumen"
+ },
+ {
+  "id": "CP-13",
+  "hu": "HU-014",
+  "obtenido": "Búsqueda literal «V0042»: 1 fila(s) → V0042",
+  "ok": true,
+  "shot": "cp13_registros"
+ },
+ {
+  "id": "CP-14",
+  "hu": "HU-016",
+  "obtenido": "Valores atípicos en «importe» por el criterio de Tukey: 66 valores fuera de [-5898.8475, 10694.6325]; se conservan para revisión.",
+  "ok": true,
+  "shot": "cp14_calidad"
+ },
+ {
+  "id": "CP-15",
+  "hu": "HU-017",
+  "obtenido": "Tras recargar, «id_venta»: marcada como corrección manual; original sin cambios (SHA-256 igual: true).",
+  "ok": true,
+  "shot": "cp15_diccionario"
+ },
+ {
+  "id": "CP-16",
+  "hu": "HU-019 / HU-020",
+  "obtenido": "Cada fila: «1 venta»; tema: «Ventas», marcado «Hipótesis de la IA»: true.",
+  "ok": true,
+  "shot": "cp16_comprension"
+ },
+ {
+  "id": "CP-17",
+  "hu": "HU-024",
+  "obtenido": "Objetivo cambiado a «Canal (porcentaje)» con un clic → recalculado y marcado «Elegido por ti»; «Volver al sugerido» lo restablece.",
+  "ok": true,
+  "shot": "cp17_objetivo"
+ },
+ {
+  "id": "CP-18",
+  "hu": "HU-022",
+  "obtenido": "Familias: Estructurales (2), Estadísticas (5), Temporales (0); medida que la respalda: «Razón de correlación (eta) 0,86 (fuerte) sobre 600 filas.»; botones Validar/Rechazar: 7.",
+  "ok": true,
+  "shot": "cp18_relaciones"
+ },
+ {
+  "id": "CP-19",
+  "hu": "HU-027",
+  "obtenido": "undefined preguntas en tarjetas con estado, origen («Por reglas» / «Propuesta por la IA») y prioridad; el detalle muestra: Hipótesis, Motivo, Columnas, Método, Resultado esperado.",
+  "ok": false,
+  "shot": "cp19_plan"
+ },
+ {
+  "id": "CP-20",
+  "hu": "HU-028",
+  "obtenido": "Evidencias: Evidencias (30); cada una indica los registros considerados: true.",
+  "ok": true,
+  "shot": "cp20_evidencias"
+ },
+ {
+  "id": "CP-21",
+  "hu": "HU-035",
+  "obtenido": "Árbol de preguntas visible; historial de ejecuciones visible; botón «Volver a investigar»: sí.",
+  "ok": true,
+  "shot": "cp21_arbol"
+ },
+ {
+  "id": "CP-22",
+  "hu": "HU-036",
+  "obtenido": "Error de ejecución: locator.click: Timeout 30000ms exceeded.",
+  "ok": false,
+  "shot": null
+ },
+ {
+  "id": "CP-23",
+  "hu": "HU-038",
+  "obtenido": "«Subconjunto filtrado: 150 de 600 registros · Periodo: 2026-10 a último mes»; al quitar filtros vuelve al dataset completo; ejecuciones guardadas 21 → 21 (el filtro no se guarda).",
+  "ok": true,
+  "shot": "cp23_filtro"
+ },
+ {
+  "id": "CP-24",
+  "hu": "HU-039",
+  "obtenido": "Versión «Personalizado (revisión 1)» guardada; la pestaña «Automático» conserva su título original: true.",
+  "ok": true,
+  "shot": "cp24_personalizado"
+ },
+ {
+  "id": "CP-25",
+  "hu": "HU-040",
+  "obtenido": "Marcado «Sí va» en «Fijados por ti»; en la revisión del informe quedan 0 hallazgo(s) aprobado(s).",
+  "ok": false,
+  "shot": "cp25_siva"
+ },
+ {
+  "id": "CP-26",
+  "hu": "HU-041",
+  "obtenido": "Secciones presentes (7/7): Resumen ejecutivo, Descripción del dataset, Calidad de los datos y metodología, Hallazgos principales, Investigaciones realizadas, Conclusiones y recomendaciones, Anexo: evidencias; detalle técnico plegado («Ver detalle técnico»): true.",
+  "ok": true,
+  "shot": "cp26_informe"
+ },
+ {
+  "id": "CP-27",
+  "hu": "HU-042",
+  "obtenido": "PDF descargado: informe-ventas_2026-v1.pdf, 37 KB, cabecera %PDF-.",
+  "ok": true,
+  "shot": null
+ },
+ {
+  "id": "CP-28",
+  "hu": "HU-043",
+  "obtenido": "Hallazgo «Promedio de importe por canal» rechazado → estado rejected, principal: false.",
+  "ok": true,
+  "shot": "cp28_revision"
+ },
+ {
+  "id": "CP-29",
+  "hu": "HU-044",
+  "obtenido": "Versión nueva pedida por el usuario; historial 4 → 4 versiones, cada una con su PDF.",
+  "ok": false,
+  "shot": "cp29_historial"
+ },
+ {
+  "id": "CP-30",
+  "hu": "HU-051 / HU-052",
+  "obtenido": "Esquema de 5 tablas con claves y 12 menciones de relaciones N:1; proyectos antes/después: 28/28 (no guarda nada).",
+  "ok": true,
+  "shot": "cp30_esquema"
+ },
+ {
+  "id": "CP-31",
+  "hu": "HU-054",
+  "obtenido": "Error de ejecución: locator.click: Error: strict mode violation: getByRole('radio', { name: 'PostgreSQL' }) resolved to 2 elements:",
+  "ok": false,
+  "shot": null
+ },
+ {
+  "id": "CP-32",
+  "hu": "HU-059",
+  "obtenido": "Error de ejecución: locator.innerText: Timeout 30000ms exceeded.",
+  "ok": false,
+  "shot": null
+ },
+ {
+  "id": "CP-33",
+  "hu": "HU-058",
+  "obtenido": "Con el foco en «Dataset», la flecha derecha lleva a «Comprensión» (aria-selected=true).",
+  "ok": true,
+  "shot": null
+ },
+ {
+  "id": "CP-34",
+  "hu": "HU-060",
+  "obtenido": "En CP-06 a CP-09, tras «Continuar al análisis» la aplicación llevó directamente al espacio de trabajo del proyecto (/workspace/…), con el nombre del proyecto completado desde el archivo.",
+  "ok": true,
+  "shot": null
+ },
+ {
+  "id": "CP-35",
+  "hu": "HU-057",
+  "obtenido": "Resumen de Comprensión en 2 bloques de tarjetas; plan de investigación con 24 detalles plegados («Ver detalle»).",
+  "ok": true,
+  "shot": null
+ },
+ {
+  "id": "CP-37",
+  "hu": "Fase 36",
+  "obtenido": "Con el botón del ojo la contraseña se ve en claro (type=text).",
+  "ok": true,
+  "shot": "cp37_ver_clave"
+ },
+ {
+  "id": "CP-38",
+  "hu": "Fase 36",
+  "obtenido": "Recuperación: respuesta neutra («Si el correo tiene una cuenta, te enviamos un código. Revisa también la carpeta de spam.») y código incorrecto rechazado («El código no es correcto o ya caducó. Pide uno nuevo si hace falta.»).",
+  "ok": true,
+  "shot": "cp38_recuperar"
+ },
+ {
+  "id": "CP-39",
+  "hu": "Fase 39",
+  "obtenido": "Filtro «region: Norte»: 258 registros; «Ver los registros» abre «Registros de la cifra filtrada» con «258 registros cumplen los filtros: region: Norte».",
+  "ok": true,
+  "shot": "cp39_registros"
+ },
+ {
+  "id": "CP-40",
+  "hu": "Fase 39",
+  "obtenido": "La lista muestra el archivo de la última versión y sus registros: «Caja negra - integridad de archivos Sin descripción vuelta.csv · 6 versiones Borrador 4000 ».",
+  "ok": true,
+  "shot": "cp40_lista"
+ }
+]

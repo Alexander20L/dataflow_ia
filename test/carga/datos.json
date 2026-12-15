@@ -1,0 +1,60 @@
+{
+ "ventas_referencia.csv": {
+  "project": "2225f900-6ce1-423c-a57f-223133e22f82",
+  "version": "c8272596-6ebd-40b3-bd3f-e31dfec219ca",
+  "bytes": 17753,
+  "rows": 276,
+  "pipeline_s": 4.2,
+  "stages": [
+   [
+    null,
+    "done"
+   ],
+   [
+    null,
+    "done"
+   ],
+   [
+    null,
+    "done"
+   ],
+   [
+    null,
+    "done"
+   ],
+   [
+    null,
+    "done"
+   ]
+  ]
+ },
+ "pedidos_100k.csv": {
+  "project": "0b599045-7fab-4ed2-827b-12dac23704a0",
+  "version": "a7a2a797-88d0-4353-8c14-d4ddcddc38b4",
+  "bytes": 5118918,
+  "rows": 100000,
+  "pipeline_s": 18.3,
+  "stages": [
+   [
+    null,
+    "done"
+   ],
+   [
+    null,
+    "done"
+   ],
+   [
+    null,
+    "done"
+   ],
+   [
+    null,
+    "done"
+   ],
+   [
+    null,
+    "done"
+   ]
+  ]
+ }
+}
