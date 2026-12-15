@@ -1,0 +1,291 @@
+{
+  "pares": [
+    {
+      "antes": {
+        "profile": 5.3885310999994545,
+        "quality": 6.483301799999936,
+        "automatic": 11.654449999999997,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      },
+      "despues": {
+        "profile": 3.9128686000003654,
+        "quality": 5.349450099999558,
+        "automatic": 7.244233699999313,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      }
+    },
+    {
+      "despues": {
+        "profile": 3.52007599999979,
+        "quality": 5.294759200000044,
+        "automatic": 7.358530000000428,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      },
+      "antes": {
+        "profile": 4.752791300000354,
+        "quality": 6.89026130000002,
+        "automatic": 13.323190799999793,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      }
+    },
+    {
+      "antes": {
+        "profile": 4.863591999999699,
+        "quality": 6.906036399999721,
+        "automatic": 13.76972079999996,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      },
+      "despues": {
+        "profile": 3.297259899999517,
+        "quality": 5.544048599999769,
+        "automatic": 7.249860799999624,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      }
+    },
+    {
+      "despues": {
+        "profile": 3.4006243999992876,
+        "quality": 5.558430399999452,
+        "automatic": 7.496965999999702,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      },
+      "antes": {
+        "profile": 5.160158599999704,
+        "quality": 6.582230200000595,
+        "automatic": 13.58296270000028,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      }
+    },
+    {
+      "antes": {
+        "profile": 4.774159100000361,
+        "quality": 6.8309080999997605,
+        "automatic": 12.788937399999668,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      },
+      "despues": {
+        "profile": 3.661383399999977,
+        "quality": 5.4052501999995,
+        "automatic": 7.325314100000469,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      }
+    },
+    {
+      "despues": {
+        "profile": 3.10887509999975,
+        "quality": 5.589606800000183,
+        "automatic": 6.462078200000178,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      },
+      "antes": {
+        "profile": 5.0022833999992145,
+        "quality": 6.2839012000004,
+        "automatic": 12.738345800000388,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      }
+    },
+    {
+      "antes": {
+        "profile": 4.665525600000365,
+        "quality": 6.598145199999635,
+        "automatic": 13.182346800000232,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      },
+      "despues": {
+        "profile": 3.5679121999992276,
+        "quality": 5.164623200000278,
+        "automatic": 7.316955000000235,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      }
+    },
+    {
+      "despues": {
+        "profile": 3.417077999999492,
+        "quality": 5.36485679999987,
+        "automatic": 7.710945599999832,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      },
+      "antes": {
+        "profile": 4.697423999999955,
+        "quality": 6.938199000000168,
+        "automatic": 13.182208599999285,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      }
+    },
+    {
+      "antes": {
+        "profile": 5.109206600000107,
+        "quality": 6.5015088000000105,
+        "automatic": 13.489829299999656,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      },
+      "despues": {
+        "profile": 3.3930418999998437,
+        "quality": 5.729867600000034,
+        "automatic": 7.1881446999996115,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      }
+    },
+    {
+      "despues": {
+        "profile": 4.005968200000098,
+        "quality": 6.304075000000012,
+        "automatic": 7.371309999999539,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      },
+      "antes": {
+        "profile": 5.027535799999896,
+        "quality": 7.0327492000005805,
+        "automatic": 12.894520899999407,
+        "huellas": {
+          "profile.json": "78a57c1614e4e7ff",
+          "quality.json": "df8871865fe2a5cb",
+          "automatic.json": "bc05180243a50818"
+        }
+      }
+    }
+  ],
+  "resumen": {
+    "profile": {
+      "antes_media": 4.944120749999911,
+      "antes_de": 0.23386144013997504,
+      "despues_media": 3.5285087699997346,
+      "despues_de": 0.2731849909966469,
+      "reduccion_pct": 28.632229097564043,
+      "dif_media": 1.415611980000176,
+      "ic95": [
+        1.1941003902062057,
+        1.6371235697941464
+      ],
+      "wilcoxon_W": 0.0,
+      "p_valor": 0.001953125,
+      "r_biserial": 1.0,
+      "n": 10
+    },
+    "quality": {
+      "antes_media": 6.704724120000082,
+      "antes_de": 0.2464783324822937,
+      "despues_media": 5.53049678999987,
+      "despues_de": 0.31762430847768863,
+      "reduccion_pct": 17.51343245425283,
+      "dif_media": 1.1742273300002126,
+      "ic95": [
+        0.9221546764899258,
+        1.4262999835104995
+      ],
+      "wilcoxon_W": 0.0,
+      "p_valor": 0.001953125,
+      "r_biserial": 1.0,
+      "n": 10
+    },
+    "automatic": {
+      "antes_media": 13.060651309999866,
+      "antes_de": 0.6000931553385096,
+      "despues_media": 7.272433809999893,
+      "despues_de": 0.32141362522686373,
+      "reduccion_pct": 44.317985088295195,
+      "dif_media": 5.788217499999973,
+      "ic95": [
+        5.352601216839073,
+        6.223833783160874
+      ],
+      "wilcoxon_W": 0.0,
+      "p_valor": 0.001953125,
+      "r_biserial": 1.0,
+      "n": 10
+    },
+    "total": {
+      "antes_media": 24.70949617999986,
+      "antes_de": 0.6143481637575388,
+      "despues_media": 16.331439369999497,
+      "despues_de": 0.6175006171910489,
+      "reduccion_pct": 33.90622272898326,
+      "dif_media": 8.378056810000363,
+      "ic95": [
+        7.8357154674213465,
+        8.920398152579379
+      ],
+      "wilcoxon_W": 0.0,
+      "p_valor": 0.001953125,
+      "r_biserial": 1.0,
+      "n": 10
+    }
+  },
+  "resultados_identicos": true
+}

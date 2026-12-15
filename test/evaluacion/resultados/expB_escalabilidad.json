@@ -1,0 +1,358 @@
+[
+  {
+    "filas": 1000,
+    "bytes": 49798,
+    "rep": 1,
+    "total_s": 6.148411989212036,
+    "etapas": {
+      "csv_import": 2.977528,
+      "inspection": 0.787169,
+      "comprehension": 0.151374,
+      "exploration": 0.243746,
+      "dashboard": 0.284677,
+      "automatic_report": 0.162498
+    }
+  },
+  {
+    "filas": 1000,
+    "bytes": 49817,
+    "rep": 2,
+    "total_s": 6.150701284408569,
+    "etapas": {
+      "csv_import": 3.211739,
+      "inspection": 0.846038,
+      "comprehension": 0.140889,
+      "exploration": 0.237273,
+      "dashboard": 0.21052,
+      "automatic_report": 0.156226
+    }
+  },
+  {
+    "filas": 1000,
+    "bytes": 49904,
+    "rep": 3,
+    "total_s": 7.173662424087524,
+    "etapas": {
+      "csv_import": 3.203963,
+      "inspection": 0.848756,
+      "comprehension": 0.133843,
+      "exploration": 0.207168,
+      "dashboard": 0.219789,
+      "automatic_report": 0.15295
+    }
+  },
+  {
+    "filas": 1000,
+    "bytes": 49903,
+    "rep": 4,
+    "total_s": 6.142958164215088,
+    "etapas": {
+      "csv_import": 3.054445,
+      "inspection": 0.802278,
+      "comprehension": 0.12652,
+      "exploration": 0.241901,
+      "dashboard": 0.217958,
+      "automatic_report": 0.157908
+    }
+  },
+  {
+    "filas": 1000,
+    "bytes": 50029,
+    "rep": 5,
+    "total_s": 6.152941465377808,
+    "etapas": {
+      "csv_import": 3.096957,
+      "inspection": 0.77968,
+      "comprehension": 0.128784,
+      "exploration": 0.232407,
+      "dashboard": 0.197924,
+      "automatic_report": 0.157564
+    }
+  },
+  {
+    "filas": 10000,
+    "bytes": 517638,
+    "rep": 1,
+    "total_s": 8.18410587310791,
+    "etapas": {
+      "csv_import": 4.309236,
+      "inspection": 0.872141,
+      "comprehension": 0.199476,
+      "exploration": 0.460029,
+      "dashboard": 0.459038,
+      "automatic_report": 0.144606
+    }
+  },
+  {
+    "filas": 10000,
+    "bytes": 517535,
+    "rep": 2,
+    "total_s": 8.187520503997803,
+    "etapas": {
+      "csv_import": 3.947763,
+      "inspection": 0.888956,
+      "comprehension": 0.247947,
+      "exploration": 0.492255,
+      "dashboard": 0.458293,
+      "automatic_report": 0.161393
+    }
+  },
+  {
+    "filas": 10000,
+    "bytes": 518114,
+    "rep": 3,
+    "total_s": 7.16019868850708,
+    "etapas": {
+      "csv_import": 3.781466,
+      "inspection": 0.827878,
+      "comprehension": 0.19816,
+      "exploration": 0.482681,
+      "dashboard": 0.455537,
+      "automatic_report": 0.164145
+    }
+  },
+  {
+    "filas": 10000,
+    "bytes": 517741,
+    "rep": 4,
+    "total_s": 7.173284530639648,
+    "etapas": {
+      "csv_import": 3.816299,
+      "inspection": 0.842538,
+      "comprehension": 0.198929,
+      "exploration": 0.438611,
+      "dashboard": 0.458712,
+      "automatic_report": 0.160045
+    }
+  },
+  {
+    "filas": 10000,
+    "bytes": 517132,
+    "rep": 5,
+    "total_s": 8.183726072311401,
+    "etapas": {
+      "csv_import": 3.976398,
+      "inspection": 0.850511,
+      "comprehension": 0.215844,
+      "exploration": 0.478662,
+      "dashboard": 0.378507,
+      "automatic_report": 0.151046
+    }
+  },
+  {
+    "filas": 100000,
+    "bytes": 5375393,
+    "rep": 1,
+    "total_s": 23.485517024993896,
+    "etapas": {
+      "csv_import": 13.836953,
+      "inspection": 1.544496,
+      "comprehension": 0.936424,
+      "exploration": 2.453245,
+      "dashboard": 3.076616,
+      "automatic_report": 0.170223
+    }
+  },
+  {
+    "filas": 100000,
+    "bytes": 5377099,
+    "rep": 2,
+    "total_s": 22.452373266220093,
+    "etapas": {
+      "csv_import": 13.145858,
+      "inspection": 1.437878,
+      "comprehension": 0.973604,
+      "exploration": 2.649963,
+      "dashboard": 2.817272,
+      "automatic_report": 0.147503
+    }
+  },
+  {
+    "filas": 100000,
+    "bytes": 5375462,
+    "rep": 3,
+    "total_s": 22.462687015533447,
+    "etapas": {
+      "csv_import": 13.13433,
+      "inspection": 1.538243,
+      "comprehension": 0.999205,
+      "exploration": 2.815599,
+      "dashboard": 2.890475,
+      "automatic_report": 0.153419
+    }
+  },
+  {
+    "filas": 250000,
+    "bytes": 13771683,
+    "rep": 1,
+    "total_s": 58.14950132369995,
+    "etapas": {
+      "csv_import": 37.355707,
+      "inspection": 2.916641,
+      "comprehension": 2.324919,
+      "exploration": 6.647015,
+      "dashboard": 6.998242,
+      "automatic_report": 0.141848
+    }
+  },
+  {
+    "filas": 250000,
+    "bytes": 13770539,
+    "rep": 2,
+    "total_s": 57.11549425125122,
+    "etapas": {
+      "csv_import": 36.704432,
+      "inspection": 2.791665,
+      "comprehension": 2.319525,
+      "exploration": 6.285348,
+      "dashboard": 6.927899,
+      "automatic_report": 0.147178
+    }
+  },
+  {
+    "filas": 250000,
+    "bytes": 13771477,
+    "rep": 3,
+    "total_s": 58.1443886756897,
+    "etapas": {
+      "csv_import": 38.147594,
+      "inspection": 2.726275,
+      "comprehension": 2.181183,
+      "exploration": 6.374818,
+      "dashboard": 7.016306,
+      "automatic_report": 0.163548
+    }
+  },
+  {
+    "filas": 500000,
+    "bytes": 27769631,
+    "rep": 1,
+    "total_s": 114.19861936569214,
+    "etapas": {
+      "csv_import": 77.727696,
+      "inspection": 4.911652,
+      "comprehension": 4.309511,
+      "exploration": 13.168304,
+      "dashboard": 13.513205,
+      "automatic_report": 0.151488
+    }
+  },
+  {
+    "filas": 500000,
+    "bytes": 27768044,
+    "rep": 2,
+    "total_s": 114.17773294448853,
+    "etapas": {
+      "csv_import": 77.468882,
+      "inspection": 4.99642,
+      "comprehension": 4.488106,
+      "exploration": 12.519879,
+      "dashboard": 13.164411,
+      "automatic_report": 0.159705
+    }
+  },
+  {
+    "filas": 500000,
+    "bytes": 27767494,
+    "rep": 3,
+    "total_s": 114.19087195396423,
+    "etapas": {
+      "csv_import": 77.389417,
+      "inspection": 4.771985,
+      "comprehension": 4.591945,
+      "exploration": 13.279638,
+      "dashboard": 13.285798,
+      "automatic_report": 0.151545
+    }
+  },
+  {
+    "filas": 900000,
+    "esquema": "8 columnas",
+    "bytes": 50162530,
+    "rep": 1,
+    "total_s": 203.83862900733948,
+    "etapas": {
+      "csv_import": 140.943972,
+      "inspection": 7.754043,
+      "comprehension": 7.817618,
+      "exploration": 23.075464,
+      "dashboard": 22.345815,
+      "automatic_report": 0.15191
+    }
+  },
+  {
+    "filas": 900000,
+    "esquema": "8 columnas",
+    "bytes": 50155298,
+    "rep": 2,
+    "total_s": 207.8565559387207,
+    "etapas": {
+      "csv_import": 144.611471,
+      "inspection": 8.076481,
+      "comprehension": 7.814445,
+      "exploration": 23.222389,
+      "dashboard": 22.658152,
+      "automatic_report": 0.14856
+    }
+  },
+  {
+    "filas": 900000,
+    "esquema": "8 columnas",
+    "bytes": 50156868,
+    "rep": 3,
+    "total_s": 207.94182229042053,
+    "etapas": {
+      "csv_import": 144.119336,
+      "inspection": 8.080255,
+      "comprehension": 7.794704,
+      "exploration": 23.049226,
+      "dashboard": 22.56593,
+      "automatic_report": 0.158181
+    }
+  },
+  {
+    "filas": 1000000,
+    "esquema": "5 columnas",
+    "bytes": 27387752,
+    "rep": 1,
+    "total_s": 146.8809781074524,
+    "etapas": {
+      "csv_import": 85.277796,
+      "inspection": 4.273971,
+      "comprehension": 3.805779,
+      "exploration": 32.380168,
+      "dashboard": 19.316694,
+      "automatic_report": 0.13912
+    }
+  },
+  {
+    "filas": 1000000,
+    "esquema": "5 columnas",
+    "bytes": 27388174,
+    "rep": 2,
+    "total_s": 143.6913878917694,
+    "etapas": {
+      "csv_import": 85.364761,
+      "inspection": 4.532846,
+      "comprehension": 3.638182,
+      "exploration": 29.570784,
+      "dashboard": 18.747085,
+      "automatic_report": 0.146584
+    }
+  },
+  {
+    "filas": 1000000,
+    "esquema": "5 columnas",
+    "bytes": 27388522,
+    "rep": 3,
+    "total_s": 142.7156937122345,
+    "etapas": {
+      "csv_import": 84.14703,
+      "inspection": 4.522521,
+      "comprehension": 3.823704,
+      "exploration": 30.15816,
+      "dashboard": 18.633942,
+      "automatic_report": 0.146359
+    }
+  }
+]

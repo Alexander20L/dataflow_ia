@@ -1,0 +1,1224 @@
+{
+  "global": {
+    "por_clase": {
+      "identificador": {
+        "vp": 16,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.7619047619047619,
+        "f1": 0.8648648648648648,
+        "soporte": 21
+      },
+      "tiempo": {
+        "vp": 18,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 18
+      },
+      "medida": {
+        "vp": 48,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.9056603773584906,
+        "recall": 1.0,
+        "f1": 0.9504950495049505,
+        "soporte": 48
+      },
+      "categórica": {
+        "vp": 45,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1": 0.967741935483871,
+        "soporte": 45
+      },
+      "texto": {
+        "vp": 6,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "soporte": 9
+      }
+    },
+    "exactitud": 0.9432624113475178,
+    "macro_f1": 0.9166203699707373,
+    "n": 141,
+    "aciertos": 133
+  },
+  "por_estilo": {
+    "español": {
+      "por_clase": {
+        "identificador": {
+          "vp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 7
+        },
+        "tiempo": {
+          "vp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 6
+        },
+        "medida": {
+          "vp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 16
+        },
+        "categórica": {
+          "vp": 15,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "soporte": 15
+        },
+        "texto": {
+          "vp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "soporte": 3
+        }
+      },
+      "exactitud": 0.9787234042553191,
+      "macro_f1": 0.9535483870967741,
+      "n": 47,
+      "aciertos": 46
+    },
+    "inglés": {
+      "por_clase": {
+        "identificador": {
+          "vp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 7
+        },
+        "tiempo": {
+          "vp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 6
+        },
+        "medida": {
+          "vp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 16
+        },
+        "categórica": {
+          "vp": 15,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "soporte": 15
+        },
+        "texto": {
+          "vp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "soporte": 3
+        }
+      },
+      "exactitud": 0.9787234042553191,
+      "macro_f1": 0.9535483870967741,
+      "n": 47,
+      "aciertos": 46
+    },
+    "genérico": {
+      "por_clase": {
+        "identificador": {
+          "vp": 2,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.2857142857142857,
+          "f1": 0.4444444444444445,
+          "soporte": 7
+        },
+        "tiempo": {
+          "vp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 6
+        },
+        "medida": {
+          "vp": 16,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.7619047619047619,
+          "recall": 1.0,
+          "f1": 0.8648648648648648,
+          "soporte": 16
+        },
+        "categórica": {
+          "vp": 15,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "soporte": 15
+        },
+        "texto": {
+          "vp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "soporte": 3
+        }
+      },
+      "exactitud": 0.8723404255319149,
+      "macro_f1": 0.8154102489586361,
+      "n": 47,
+      "aciertos": 41
+    }
+  },
+  "confusion": {
+    "identificador": {
+      "identificador": 16,
+      "medida": 5
+    },
+    "tiempo": {
+      "tiempo": 18
+    },
+    "categórica": {
+      "categórica": 45
+    },
+    "medida": {
+      "medida": 48
+    },
+    "texto": {
+      "texto": 6,
+      "categórica": 3
+    }
+  },
+  "pares": [
+    [
+      "ventas",
+      "español",
+      "id_venta",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "ventas",
+      "español",
+      "fecha",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "ventas",
+      "español",
+      "id_cliente",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "ventas",
+      "español",
+      "region",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "ventas",
+      "español",
+      "canal",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "ventas",
+      "español",
+      "cantidad",
+      "medida",
+      "medida"
+    ],
+    [
+      "ventas",
+      "español",
+      "precio_unitario",
+      "medida",
+      "medida"
+    ],
+    [
+      "ventas",
+      "español",
+      "total",
+      "medida",
+      "medida"
+    ],
+    [
+      "ventas",
+      "español",
+      "comentario",
+      "texto",
+      "texto"
+    ],
+    [
+      "ventas",
+      "inglés",
+      "sale_id",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "ventas",
+      "inglés",
+      "sale_date",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "ventas",
+      "inglés",
+      "customer_id",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "ventas",
+      "inglés",
+      "region",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "ventas",
+      "inglés",
+      "channel",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "ventas",
+      "inglés",
+      "quantity",
+      "medida",
+      "medida"
+    ],
+    [
+      "ventas",
+      "inglés",
+      "unit_price",
+      "medida",
+      "medida"
+    ],
+    [
+      "ventas",
+      "inglés",
+      "total_amount",
+      "medida",
+      "medida"
+    ],
+    [
+      "ventas",
+      "inglés",
+      "comment",
+      "texto",
+      "texto"
+    ],
+    [
+      "ventas",
+      "genérico",
+      "c1",
+      "identificador",
+      "medida"
+    ],
+    [
+      "ventas",
+      "genérico",
+      "c2",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "ventas",
+      "genérico",
+      "c3",
+      "identificador",
+      "medida"
+    ],
+    [
+      "ventas",
+      "genérico",
+      "c4",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "ventas",
+      "genérico",
+      "c5",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "ventas",
+      "genérico",
+      "c6",
+      "medida",
+      "medida"
+    ],
+    [
+      "ventas",
+      "genérico",
+      "c7",
+      "medida",
+      "medida"
+    ],
+    [
+      "ventas",
+      "genérico",
+      "c8",
+      "medida",
+      "medida"
+    ],
+    [
+      "ventas",
+      "genérico",
+      "c9",
+      "texto",
+      "texto"
+    ],
+    [
+      "educacion",
+      "español",
+      "codigo_estudiante",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "educacion",
+      "español",
+      "carrera",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "educacion",
+      "español",
+      "turno",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "educacion",
+      "español",
+      "fecha_matricula",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "educacion",
+      "español",
+      "nota_final",
+      "medida",
+      "medida"
+    ],
+    [
+      "educacion",
+      "español",
+      "asistencia_pct",
+      "medida",
+      "medida"
+    ],
+    [
+      "educacion",
+      "español",
+      "creditos",
+      "medida",
+      "medida"
+    ],
+    [
+      "educacion",
+      "español",
+      "estado",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "educacion",
+      "inglés",
+      "student_code",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "educacion",
+      "inglés",
+      "major",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "educacion",
+      "inglés",
+      "shift",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "educacion",
+      "inglés",
+      "enrollment_date",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "educacion",
+      "inglés",
+      "final_grade",
+      "medida",
+      "medida"
+    ],
+    [
+      "educacion",
+      "inglés",
+      "attendance_pct",
+      "medida",
+      "medida"
+    ],
+    [
+      "educacion",
+      "inglés",
+      "credits",
+      "medida",
+      "medida"
+    ],
+    [
+      "educacion",
+      "inglés",
+      "status",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "educacion",
+      "genérico",
+      "c1",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "educacion",
+      "genérico",
+      "c2",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "educacion",
+      "genérico",
+      "c3",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "educacion",
+      "genérico",
+      "c4",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "educacion",
+      "genérico",
+      "c5",
+      "medida",
+      "medida"
+    ],
+    [
+      "educacion",
+      "genérico",
+      "c6",
+      "medida",
+      "medida"
+    ],
+    [
+      "educacion",
+      "genérico",
+      "c7",
+      "medida",
+      "medida"
+    ],
+    [
+      "educacion",
+      "genérico",
+      "c8",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "salud",
+      "español",
+      "id_atencion",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "salud",
+      "español",
+      "fecha_atencion",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "salud",
+      "español",
+      "sexo",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "salud",
+      "español",
+      "servicio",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "salud",
+      "español",
+      "edad",
+      "medida",
+      "medida"
+    ],
+    [
+      "salud",
+      "español",
+      "dias_hospitalizacion",
+      "medida",
+      "medida"
+    ],
+    [
+      "salud",
+      "español",
+      "costo",
+      "medida",
+      "medida"
+    ],
+    [
+      "salud",
+      "español",
+      "observacion",
+      "texto",
+      "texto"
+    ],
+    [
+      "salud",
+      "inglés",
+      "visit_id",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "salud",
+      "inglés",
+      "visit_date",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "salud",
+      "inglés",
+      "sex",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "salud",
+      "inglés",
+      "department",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "salud",
+      "inglés",
+      "age",
+      "medida",
+      "medida"
+    ],
+    [
+      "salud",
+      "inglés",
+      "length_of_stay_days",
+      "medida",
+      "medida"
+    ],
+    [
+      "salud",
+      "inglés",
+      "cost",
+      "medida",
+      "medida"
+    ],
+    [
+      "salud",
+      "inglés",
+      "notes",
+      "texto",
+      "texto"
+    ],
+    [
+      "salud",
+      "genérico",
+      "c1",
+      "identificador",
+      "medida"
+    ],
+    [
+      "salud",
+      "genérico",
+      "c2",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "salud",
+      "genérico",
+      "c3",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "salud",
+      "genérico",
+      "c4",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "salud",
+      "genérico",
+      "c5",
+      "medida",
+      "medida"
+    ],
+    [
+      "salud",
+      "genérico",
+      "c6",
+      "medida",
+      "medida"
+    ],
+    [
+      "salud",
+      "genérico",
+      "c7",
+      "medida",
+      "medida"
+    ],
+    [
+      "salud",
+      "genérico",
+      "c8",
+      "texto",
+      "texto"
+    ],
+    [
+      "rrhh",
+      "español",
+      "id_empleado",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "rrhh",
+      "español",
+      "nombre",
+      "texto",
+      "categórica"
+    ],
+    [
+      "rrhh",
+      "español",
+      "area",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "rrhh",
+      "español",
+      "cargo",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "rrhh",
+      "español",
+      "fecha_ingreso",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "rrhh",
+      "español",
+      "salario",
+      "medida",
+      "medida"
+    ],
+    [
+      "rrhh",
+      "español",
+      "horas_extra",
+      "medida",
+      "medida"
+    ],
+    [
+      "rrhh",
+      "inglés",
+      "employee_id",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "rrhh",
+      "inglés",
+      "full_name",
+      "texto",
+      "categórica"
+    ],
+    [
+      "rrhh",
+      "inglés",
+      "department_name",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "rrhh",
+      "inglés",
+      "position",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "rrhh",
+      "inglés",
+      "hire_date",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "rrhh",
+      "inglés",
+      "salary",
+      "medida",
+      "medida"
+    ],
+    [
+      "rrhh",
+      "inglés",
+      "overtime_hours",
+      "medida",
+      "medida"
+    ],
+    [
+      "rrhh",
+      "genérico",
+      "c1",
+      "identificador",
+      "medida"
+    ],
+    [
+      "rrhh",
+      "genérico",
+      "c2",
+      "texto",
+      "categórica"
+    ],
+    [
+      "rrhh",
+      "genérico",
+      "c3",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "rrhh",
+      "genérico",
+      "c4",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "rrhh",
+      "genérico",
+      "c5",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "rrhh",
+      "genérico",
+      "c6",
+      "medida",
+      "medida"
+    ],
+    [
+      "rrhh",
+      "genérico",
+      "c7",
+      "medida",
+      "medida"
+    ],
+    [
+      "inventario",
+      "español",
+      "sku",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "inventario",
+      "español",
+      "almacen",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "inventario",
+      "español",
+      "categoria",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "inventario",
+      "español",
+      "stock",
+      "medida",
+      "medida"
+    ],
+    [
+      "inventario",
+      "español",
+      "costo_unitario",
+      "medida",
+      "medida"
+    ],
+    [
+      "inventario",
+      "español",
+      "fecha_corte",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "inventario",
+      "español",
+      "proveedor",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "inventario",
+      "inglés",
+      "sku",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "inventario",
+      "inglés",
+      "warehouse",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "inventario",
+      "inglés",
+      "category",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "inventario",
+      "inglés",
+      "stock_units",
+      "medida",
+      "medida"
+    ],
+    [
+      "inventario",
+      "inglés",
+      "unit_cost",
+      "medida",
+      "medida"
+    ],
+    [
+      "inventario",
+      "inglés",
+      "snapshot_date",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "inventario",
+      "inglés",
+      "supplier",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "inventario",
+      "genérico",
+      "c1",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "inventario",
+      "genérico",
+      "c2",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "inventario",
+      "genérico",
+      "c3",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "inventario",
+      "genérico",
+      "c4",
+      "medida",
+      "medida"
+    ],
+    [
+      "inventario",
+      "genérico",
+      "c5",
+      "medida",
+      "medida"
+    ],
+    [
+      "inventario",
+      "genérico",
+      "c6",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "inventario",
+      "genérico",
+      "c7",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "logistica",
+      "español",
+      "id_envio",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "logistica",
+      "español",
+      "fecha_envio",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "logistica",
+      "español",
+      "origen",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "logistica",
+      "español",
+      "destino",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "logistica",
+      "español",
+      "peso_kg",
+      "medida",
+      "medida"
+    ],
+    [
+      "logistica",
+      "español",
+      "distancia_km",
+      "medida",
+      "medida"
+    ],
+    [
+      "logistica",
+      "español",
+      "tiempo_entrega_h",
+      "medida",
+      "medida"
+    ],
+    [
+      "logistica",
+      "español",
+      "transportista",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "logistica",
+      "inglés",
+      "shipment_id",
+      "identificador",
+      "identificador"
+    ],
+    [
+      "logistica",
+      "inglés",
+      "ship_date",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "logistica",
+      "inglés",
+      "origin",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "logistica",
+      "inglés",
+      "destination",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "logistica",
+      "inglés",
+      "weight_kg",
+      "medida",
+      "medida"
+    ],
+    [
+      "logistica",
+      "inglés",
+      "distance_km",
+      "medida",
+      "medida"
+    ],
+    [
+      "logistica",
+      "inglés",
+      "delivery_hours",
+      "medida",
+      "medida"
+    ],
+    [
+      "logistica",
+      "inglés",
+      "carrier",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "logistica",
+      "genérico",
+      "c1",
+      "identificador",
+      "medida"
+    ],
+    [
+      "logistica",
+      "genérico",
+      "c2",
+      "tiempo",
+      "tiempo"
+    ],
+    [
+      "logistica",
+      "genérico",
+      "c3",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "logistica",
+      "genérico",
+      "c4",
+      "categórica",
+      "categórica"
+    ],
+    [
+      "logistica",
+      "genérico",
+      "c5",
+      "medida",
+      "medida"
+    ],
+    [
+      "logistica",
+      "genérico",
+      "c6",
+      "medida",
+      "medida"
+    ],
+    [
+      "logistica",
+      "genérico",
+      "c7",
+      "medida",
+      "medida"
+    ],
+    [
+      "logistica",
+      "genérico",
+      "c8",
+      "categórica",
+      "categórica"
+    ]
+  ]
+}

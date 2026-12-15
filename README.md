@@ -251,3 +251,7 @@ Un servidor Linux con Docker Compose, Caddy (HTTPS automático) delante de la we
 ## Dependencias
 
 El último `npm install` del incremento 0.3 informó 0 vulnerabilidades. El contrato OpenAPI y el cliente generado se verifican en CI. `apps/api/requirements.lock` fija dependencias del entorno verificado para desarrollo, CI y Docker; al actualizarlas se deben regenerar contratos y repetir pruebas. La versión efectiva de Polars se conserva en cada diagnóstico para reproducibilidad.
+
+## Pruebas y licencia
+
+Las pruebas del proyecto (documentos de los anexos, código, resultados y logs) y los scripts de la evaluación del informe técnico están en [`test/`](test/README.md); los diagramas, con su código PlantUML, en [`docs/diagramas`](docs/diagramas). El código se publica con la [licencia MIT](LICENSE).

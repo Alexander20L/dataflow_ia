@@ -1,0 +1,391 @@
+{
+  "esquemas": [
+    {
+      "esquema": "S1 escuela",
+      "verdad": [
+        [
+          "asistencia.csv",
+          "id_estudiante",
+          "estudiantes.csv",
+          "id"
+        ],
+        [
+          "estudiantes.csv",
+          "id_carrera",
+          "carreras.csv",
+          "id"
+        ],
+        [
+          "notas.csv",
+          "id_estudiante",
+          "estudiantes.csv",
+          "id"
+        ]
+      ],
+      "hallado": [
+        [
+          "asistencia.csv",
+          "id_estudiante",
+          "estudiantes.csv",
+          "id"
+        ],
+        [
+          "estudiantes.csv",
+          "id_carrera",
+          "carreras.csv",
+          "id"
+        ],
+        [
+          "notas.csv",
+          "id_estudiante",
+          "estudiantes.csv",
+          "id"
+        ]
+      ],
+      "vp": 3,
+      "fp": 0,
+      "fn": 0,
+      "rechazados": []
+    },
+    {
+      "esquema": "S2 tienda",
+      "verdad": [
+        [
+          "ventas.csv",
+          "id_cliente",
+          "clientes.csv",
+          "id_cliente"
+        ],
+        [
+          "ventas.csv",
+          "id_producto",
+          "productos.csv",
+          "id_producto"
+        ]
+      ],
+      "hallado": [
+        [
+          "ventas.csv",
+          "id_cliente",
+          "clientes.csv",
+          "id_cliente"
+        ],
+        [
+          "ventas.csv",
+          "id_producto",
+          "productos.csv",
+          "id_producto"
+        ]
+      ],
+      "vp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rechazados": [
+        [
+          "clientes.csv",
+          "nombre",
+          "productos.csv",
+          "nombre",
+          "200 valor(es) de «nombre» no están en «productos.csv.nombre»: unirlas dejaría registros sin pareja."
+        ],
+        [
+          "productos.csv",
+          "nombre",
+          "clientes.csv",
+          "nombre",
+          "60 valor(es) de «nombre» no están en «clientes.csv.nombre»: unirlas dejaría registros sin pareja."
+        ]
+      ]
+    },
+    {
+      "esquema": "S3 hospital",
+      "verdad": [
+        [
+          "citas.csv",
+          "medico_id",
+          "medicos.csv",
+          "id"
+        ],
+        [
+          "citas.csv",
+          "paciente_id",
+          "pacientes.csv",
+          "id"
+        ]
+      ],
+      "hallado": [
+        [
+          "citas.csv",
+          "medico_id",
+          "medicos.csv",
+          "id"
+        ],
+        [
+          "citas.csv",
+          "paciente_id",
+          "pacientes.csv",
+          "id"
+        ]
+      ],
+      "vp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rechazados": [
+        [
+          "medicos.csv",
+          "nombre",
+          "pacientes.csv",
+          "nombre",
+          "30 valor(es) de «nombre» no están en «pacientes.csv.nombre»: unirlas dejaría registros sin pareja."
+        ],
+        [
+          "pacientes.csv",
+          "nombre",
+          "medicos.csv",
+          "nombre",
+          "400 valor(es) de «nombre» no están en «medicos.csv.nombre»: unirlas dejaría registros sin pareja."
+        ]
+      ]
+    },
+    {
+      "esquema": "S4 RR. HH.",
+      "verdad": [
+        [
+          "empleados.csv",
+          "codigo_departamento",
+          "departamentos.csv",
+          "codigo"
+        ],
+        [
+          "planillas.csv",
+          "id_empleado",
+          "empleados.csv",
+          "id_empleado"
+        ]
+      ],
+      "hallado": [
+        [
+          "empleados.csv",
+          "codigo_departamento",
+          "departamentos.csv",
+          "codigo"
+        ],
+        [
+          "planillas.csv",
+          "id_empleado",
+          "empleados.csv",
+          "id_empleado"
+        ]
+      ],
+      "vp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rechazados": [
+        [
+          "departamentos.csv",
+          "nombre",
+          "empleados.csv",
+          "nombre",
+          "4 valor(es) de «nombre» no están en «empleados.csv.nombre»: unirlas dejaría registros sin pareja."
+        ],
+        [
+          "empleados.csv",
+          "nombre",
+          "departamentos.csv",
+          "nombre",
+          "250 valor(es) de «nombre» no están en «departamentos.csv.nombre»: unirlas dejaría registros sin pareja."
+        ]
+      ]
+    },
+    {
+      "esquema": "S5 ingles",
+      "verdad": [
+        [
+          "order_items.csv",
+          "order_id",
+          "orders.csv",
+          "order_id"
+        ],
+        [
+          "order_items.csv",
+          "product_id",
+          "products.csv",
+          "product_id"
+        ],
+        [
+          "orders.csv",
+          "customer_id",
+          "customers.csv",
+          "customer_id"
+        ]
+      ],
+      "hallado": [
+        [
+          "order_items.csv",
+          "order_id",
+          "orders.csv",
+          "order_id"
+        ],
+        [
+          "order_items.csv",
+          "product_id",
+          "products.csv",
+          "product_id"
+        ],
+        [
+          "orders.csv",
+          "customer_id",
+          "customers.csv",
+          "customer_id"
+        ]
+      ],
+      "vp": 3,
+      "fp": 0,
+      "fn": 0,
+      "rechazados": [
+        [
+          "customers.csv",
+          "name",
+          "products.csv",
+          "name",
+          "150 valor(es) de «name» no están en «products.csv.name»: unirlas dejaría registros sin pareja."
+        ],
+        [
+          "products.csv",
+          "name",
+          "customers.csv",
+          "name",
+          "40 valor(es) de «name» no están en «customers.csv.name»: unirlas dejaría registros sin pareja."
+        ]
+      ]
+    },
+    {
+      "esquema": "S6 trampa (mismo id)",
+      "verdad": [],
+      "hallado": [],
+      "vp": 0,
+      "fp": 0,
+      "fn": 0,
+      "rechazados": [
+        [
+          "empleados.csv",
+          "nombre",
+          "productos.csv",
+          "nombre",
+          "100 valor(es) de «nombre» no están en «productos.csv.nombre»: unirlas dejaría registros sin pareja."
+        ],
+        [
+          "productos.csv",
+          "nombre",
+          "empleados.csv",
+          "nombre",
+          "100 valor(es) de «nombre» no están en «empleados.csv.nombre»: unirlas dejaría registros sin pareja."
+        ]
+      ]
+    },
+    {
+      "esquema": "S7 dificil (nombre distinto)",
+      "verdad": [
+        [
+          "pedidos.csv",
+          "comprador",
+          "clientes.csv",
+          "id"
+        ]
+      ],
+      "hallado": [],
+      "vp": 0,
+      "fp": 0,
+      "fn": 1,
+      "rechazados": []
+    },
+    {
+      "esquema": "S8 dificil (claves huerfanas)",
+      "verdad": [
+        [
+          "ventas.csv",
+          "id_cliente",
+          "clientes.csv",
+          "id_cliente"
+        ]
+      ],
+      "hallado": [],
+      "vp": 0,
+      "fp": 0,
+      "fn": 1,
+      "rechazados": [
+        [
+          "ventas.csv",
+          "id_cliente",
+          "clientes.csv",
+          "id_cliente",
+          "18 valor(es) de «id_cliente» no están en «clientes.csv.id_cliente»: unirlas dejaría registros sin pareja."
+        ]
+      ]
+    },
+    {
+      "esquema": "S9 trampa (atributos homonimos)",
+      "verdad": [
+        [
+          "eventos.csv",
+          "id_sede",
+          "sedes.csv",
+          "id_sede"
+        ]
+      ],
+      "hallado": [
+        [
+          "eventos.csv",
+          "id_sede",
+          "sedes.csv",
+          "id_sede"
+        ]
+      ],
+      "vp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rechazados": []
+    },
+    {
+      "esquema": "S10 logistica",
+      "verdad": [
+        [
+          "envios.csv",
+          "id_ruta",
+          "rutas.csv",
+          "id_ruta"
+        ],
+        [
+          "rutas.csv",
+          "id_almacen",
+          "almacenes.csv",
+          "id_almacen"
+        ]
+      ],
+      "hallado": [
+        [
+          "envios.csv",
+          "id_ruta",
+          "rutas.csv",
+          "id_ruta"
+        ],
+        [
+          "rutas.csv",
+          "id_almacen",
+          "almacenes.csv",
+          "id_almacen"
+        ]
+      ],
+      "vp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rechazados": []
+    }
+  ],
+  "vp": 15,
+  "fp": 0,
+  "fn": 2,
+  "precision": 1.0,
+  "recall": 0.8823529411764706,
+  "f1": 0.9375
+}

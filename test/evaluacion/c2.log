@@ -1,0 +1,15 @@
+S1 escuela                         VP 3  FP 0  FN 0   extra=[] faltan=[] rechazados=0
+S2 tienda                          VP 2  FP 0  FN 0   extra=[] faltan=[] rechazados=2
+S3 hospital                        VP 2  FP 0  FN 0   extra=[] faltan=[] rechazados=2
+S4 RR. HH.                         VP 2  FP 0  FN 0   extra=[] faltan=[] rechazados=2
+S5 ingles                          VP 3  FP 0  FN 0   extra=[] faltan=[] rechazados=2
+S6 trampa (mismo id)               VP 0  FP 0  FN 0   extra=[] faltan=[] rechazados=2
+S7 dificil (nombre distinto)       VP 0  FP 0  FN 1   extra=[] faltan=[('pedidos.csv', 'comprador', 'clientes.csv', 'id')] rechazados=0
+S8 dificil (claves huerfanas)      VP 0  FP 0  FN 1   extra=[] faltan=[('ventas.csv', 'id_cliente', 'clientes.csv', 'id_cliente')] rechazados=1
+S9 trampa (atributos homonimos)    VP 1  FP 0  FN 0   extra=[] faltan=[] rechazados=0
+S10 logistica                      VP 2  FP 0  FN 0   extra=[] faltan=[] rechazados=0
+VP 15 FP 0 FN 2 | precision 1.000 recall 0.882 F1 0.938
+
+real	0m11.884s
+user	0m0.000s
+sys	0m0.015s

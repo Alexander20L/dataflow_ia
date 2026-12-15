@@ -1,0 +1,4558 @@
+{
+  "corridas": [
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 1,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0027,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 2,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0024,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 3,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0022,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0033,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0014,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 4,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.001,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 5,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0019,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0017,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0009,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 6,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0009,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0047,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 7,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0022,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 8,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0009,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 1,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0119,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 2,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0148,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0029,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0041,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 3,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0101,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0018,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 4,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0078,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0008,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0036,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 5,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0078,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 6,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0139,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0011,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0017,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 7,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.004,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0016,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0017,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 8,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0025,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0012,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0115,
+          "plantado": true,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 1,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0008,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0623,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0017,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 2,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0491,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0032,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 3,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.049,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0042,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 4,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0025,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0556,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0016,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 5,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0219,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 6,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0483,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0027,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0009,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 7,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0019,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0393,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 8,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.054,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0012,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0047,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0058,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 2,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 1,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0042,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0012,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0824,
+          "plantado": true,
+          "clase": "descriptive"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 2,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0026,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0038,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0844,
+          "plantado": true,
+          "clase": "descriptive"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 3,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0012,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0055,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0912,
+          "plantado": true,
+          "clase": "descriptive"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 1,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 4,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.1314,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0016,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 5,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0999,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 6,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0008,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0018,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0039,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0867,
+          "plantado": true,
+          "clase": "descriptive"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 7,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0008,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0012,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0974,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0027,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 8,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0026,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0008,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0686,
+          "plantado": true,
+          "clase": "descriptive"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 9,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0011,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0028,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 10,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 11,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0009,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0024,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0015,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 12,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0049,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 13,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0014,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0021,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0012,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 14,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0024,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 15,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0009,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0025,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 16,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0021,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0011,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 17,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0033,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.002,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 18,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0026,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.001,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 19,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0014,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0046,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0031,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "nula",
+      "d": 0.0,
+      "rep": 20,
+      "efecto_en": null,
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0017,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0066,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": false,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 4
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 9,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0027,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0033,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0017,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0022,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 10,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0071,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0053,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 11,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0079,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0026,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 12,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0176,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0025,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0022,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 13,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0042,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0093,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0037,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 1,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 14,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0008,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0025,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0068,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0047,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 15,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0097,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0019,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 16,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0024,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0068,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0008,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 17,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0156,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0021,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0025,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 18,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0109,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0031,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.002,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 19,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0065,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0025,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "pequeño",
+      "d": 0.2,
+      "rep": 20,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0028,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0041,
+          "plantado": true,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": false,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 9,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0369,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0008,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 10,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0023,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0305,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0015,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 11,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.047,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0014,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0032,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 12,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0474,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0024,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 13,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0472,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 14,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0426,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0033,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 15,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0489,
+          "plantado": true,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0038,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0048,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.004,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 16,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0367,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0028,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0019,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 17,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0012,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0284,
+          "plantado": true,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 18,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0438,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0006,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0023,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 19,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0613,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0008,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0021,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "mediano",
+      "d": 0.5,
+      "rep": 20,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.062,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0017,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0027,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0029,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 9,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0049,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0801,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0028,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 10,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0011,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0921,
+          "plantado": true,
+          "clase": "descriptive"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 11,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.109,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0011,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0026,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0013,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 12,
+      "efecto_en": "region",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0008,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.1127,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 13,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.115,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0028,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 14,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.1379,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0009,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0036,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 15,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0009,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0939,
+          "plantado": true,
+          "clase": "descriptive"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 16,
+      "efecto_en": "segmento",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0007,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0849,
+          "plantado": true,
+          "clase": "descriptive"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 17,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0009,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.002,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.0997,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0042,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 18,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0014,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0005,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.1046,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0003,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 19,
+      "efecto_en": "turno",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0004,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.1104,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0027,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    },
+    {
+      "condicion": "grande",
+      "d": 0.8,
+      "rep": 20,
+      "efecto_en": "canal",
+      "pruebas": [
+        {
+          "medida": "ventas",
+          "dims": [
+            "canal"
+          ],
+          "tipo": "factor",
+          "significativa": true,
+          "tamano_efecto": 0.1216,
+          "plantado": true,
+          "clase": "descriptive"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "region"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0016,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "turno"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0001,
+          "plantado": false,
+          "clase": "discarded"
+        },
+        {
+          "medida": "ventas",
+          "dims": [
+            "segmento"
+          ],
+          "tipo": "factor",
+          "significativa": false,
+          "tamano_efecto": 0.0011,
+          "plantado": false,
+          "clase": "discarded"
+        }
+      ],
+      "evaluo": true,
+      "detectado": true,
+      "fp": 0,
+      "sin_efecto": 3
+    }
+  ],
+  "resumen": {
+    "nula": {
+      "datasets": 20,
+      "evaluados": 0,
+      "detectados": 0,
+      "sensibilidad": null,
+      "sensibilidad_ic95": null,
+      "pruebas_sin_efecto": 80,
+      "falsos_positivos": 0,
+      "tasa_fp": 0.0,
+      "tasa_fp_ic95": [
+        0.0,
+        0.0458197362645751
+      ],
+      "tamano_efecto_medio": null
+    },
+    "pequeño": {
+      "datasets": 20,
+      "evaluados": 20,
+      "detectados": 17,
+      "sensibilidad": 0.85,
+      "sensibilidad_ic95": [
+        0.6395767041130426,
+        0.9476322080405041
+      ],
+      "pruebas_sin_efecto": 60,
+      "falsos_positivos": 1,
+      "tasa_fp": 0.016666666666666666,
+      "tasa_fp_ic95": [
+        0.002948083860873682,
+        0.08855338226779477
+      ],
+      "tamano_efecto_medio": 0.00934
+    },
+    "mediano": {
+      "datasets": 20,
+      "evaluados": 20,
+      "detectados": 20,
+      "sensibilidad": 1.0,
+      "sensibilidad_ic95": [
+        0.8388698745050667,
+        1.0
+      ],
+      "pruebas_sin_efecto": 60,
+      "falsos_positivos": 2,
+      "tasa_fp": 0.03333333333333333,
+      "tasa_fp_ic95": [
+        0.009189126490150246,
+        0.11363987528925378
+      ],
+      "tamano_efecto_medio": 0.04561
+    },
+    "grande": {
+      "datasets": 20,
+      "evaluados": 20,
+      "detectados": 20,
+      "sensibilidad": 1.0,
+      "sensibilidad_ic95": [
+        0.8388698745050667,
+        1.0
+      ],
+      "pruebas_sin_efecto": 60,
+      "falsos_positivos": 1,
+      "tasa_fp": 0.016666666666666666,
+      "tasa_fp_ic95": [
+        0.002948083860873682,
+        0.08855338226779477
+      ],
+      "tamano_efecto_medio": 0.10019499999999999
+    }
+  },
+  "especificidad_global": 0.9846153846153847,
+  "fp_total": 4,
+  "pruebas_sin_efecto_total": 260
+}
