@@ -1,3 +1,5 @@
 # Las entradas de prueba se guardan byte a byte (CN-08 prueba CRLF, BOM y codificaciones).
 caja-negra/*/evidencias/entradas/** binary
 caja-negra/*/evidencias/descargas/** binary
+# Pruebas deterministas: las entradas se comprueban por su SHA-256.
+determinismo/datos/** binary

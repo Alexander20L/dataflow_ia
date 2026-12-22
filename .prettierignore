@@ -27,3 +27,6 @@ test/carga/
 test/caja-negra/escenarios-0.48.2/
 test/caja-blanca/caminos-0.48.2/
 test/evaluacion/
+test/determinismo/datos/
+test/determinismo/referencia/
+test/determinismo/evidencias/
