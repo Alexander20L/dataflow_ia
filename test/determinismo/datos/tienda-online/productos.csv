@@ -1,0 +1,52 @@
+id_producto,nombre_producto,categoria,precio_lista
+P001,Audífonos Básico,Electrónica,96.00
+P002,Audífonos Plus,Electrónica,120.00
+P003,Audífonos Pro,Electrónica,180.00
+P004,Teclado Básico,Electrónica,76.00
+P005,Teclado Plus,Electrónica,95.00
+P006,Teclado Pro,Electrónica,142.50
+P007,"Monitor 24"" Básico",Electrónica,552.00
+P008,"Monitor 24"" Plus",Electrónica,690.00
+P009,"Monitor 24"" Pro",Electrónica,1035.00
+P010,Mouse Básico,Electrónica,36.00
+P011,Mouse Plus,Electrónica,45.00
+P012,Mouse Pro,Electrónica,67.50
+P013,Parlante Básico,Electrónica,168.00
+P014,Parlante Plus,Electrónica,210.00
+P015,Parlante Pro,Electrónica,315.00
+P016,Licuadora Básico,Hogar,192.00
+P017,Licuadora Plus,Hogar,240.00
+P018,Licuadora Pro,Hogar,360.00
+P019,Sartén Básico,Hogar,68.00
+P020,Sartén Plus,Hogar,85.00
+P021,Sartén Pro,Hogar,127.50
+P022,Juego de sábanas Básico,Hogar,104.00
+P023,Juego de sábanas Plus,Hogar,130.00
+P024,Juego de sábanas Pro,Hogar,195.00
+P025,Lámpara Básico,Hogar,60.00
+P026,Lámpara Plus,Hogar,75.00
+P027,Lámpara Pro,Hogar,112.50
+P028,Polo Básico,Ropa,32.00
+P029,Polo Plus,Ropa,40.00
+P030,Polo Pro,Ropa,60.00
+P031,Casaca Básico,Ropa,144.00
+P032,Casaca Plus,Ropa,180.00
+P033,Casaca Pro,Ropa,270.00
+P034,Jean Básico,Ropa,96.00
+P035,Jean Plus,Ropa,120.00
+P036,Jean Pro,Ropa,180.00
+P037,Zapatillas Básico,Ropa,208.00
+P038,Zapatillas Plus,Ropa,260.00
+P039,Zapatillas Pro,Ropa,390.00
+P040,Café 500 g Básico,Alimentos,25.60
+P041,Café 500 g Plus,Alimentos,32.00
+P042,Café 500 g Pro,Alimentos,48.00
+P043,Aceite 1 L Básico,Alimentos,9.60
+P044,Aceite 1 L Plus,Alimentos,12.00
+P045,Aceite 1 L Pro,Alimentos,18.00
+P046,Arroz 5 kg Básico,Alimentos,19.20
+P047,Arroz 5 kg Plus,Alimentos,24.00
+P048,Arroz 5 kg Pro,Alimentos,36.00
+P049,Chocolate Básico,Alimentos,7.20
+P050,Chocolate Plus,Alimentos,9.00
+P051,Chocolate Pro,Alimentos,13.50

@@ -15,10 +15,22 @@ test/
 ├── funcionales/         40 casos de historias de usuario (Playwright)
 ├── humo/                16 comprobaciones sobre el despliegue en Docker (Playwright)
 ├── carga/               9 escenarios de usuarios concurrentes (httpx asíncrono)
+├── determinismo/        todo repetido desde cero y comparado: un comando, PASA o FALLA
 ├── evaluacion/          experimentos A a E de la Sección 5 del informe técnico (scripts y JSON)
 ├── comun/               entorno y servidores de prueba compartidos (CN/CB)
 ├── plan-de-pruebas.xlsx matriz de pruebas
 └── requirements.txt     herramientas sólo de calidad
+```
+
+## Empezar por aquí: pruebas deterministas
+
+[`determinismo/`](determinismo/README.md) ejecuta con un solo comando los análisis completos, las
+condiciones de caja negra y los caminos de caja blanca varias veces desde cero, sin IA real ni cuentas,
+y comprueba que el resultado es siempre idéntico:
+
+```powershell
+docker compose -f infrastructure/compose/compose.yaml up -d postgres
+apps/api/.venv/Scripts/python.exe test/determinismo/ejecutar.py
 ```
 
 ## Pruebas del informe técnico (API 0.48.2)

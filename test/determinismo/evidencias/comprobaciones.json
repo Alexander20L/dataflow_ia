@@ -1,0 +1,236 @@
+{
+ "atipicos": [
+  {
+   "cumple": true,
+   "detalle": "filas afectadas: 5",
+   "que": "Se avisan los 5 importes atípicos",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "filas: [38, 152, 289, 403, 518]",
+   "que": "Las filas señaladas son las sembradas",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "columnas: []",
+   "que": "No hay avisos de atípicos en otras columnas",
+   "tipo": "ausencia"
+  }
+ ],
+ "azar": [
+  {
+   "cumple": true,
+   "detalle": "objetivo elegido: 'abandono'",
+   "que": "El objetivo del análisis es «abandono»",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "factores probados: 6",
+   "que": "Se prueban los factores candidatos",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "relevantes: []",
+   "que": "Ningún factor queda como relevante (todo es azar)",
+   "tipo": "ausencia"
+  }
+ ],
+ "cambio": [
+  {
+   "cumple": true,
+   "detalle": "periodo: ['fecha'] 24",
+   "que": "El periodo es la fecha de venta (24 meses)",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "cambios: [('1.1', 'relevant'), ('2', 'relevant')]",
+   "que": "Se detecta el cambio entre periodos",
+   "tipo": "efecto"
+  }
+ ],
+ "claves": [
+  {
+   "cumple": true,
+   "detalle": "avisos: ['id_linea']",
+   "que": "Se avisan los identificadores repetidos de la clave «id_linea»",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "avisos: ['id_linea']",
+   "que": "No se avisan las referencias «id_pedido» e «id_producto»",
+   "tipo": "ausencia"
+  }
+ ],
+ "confusion": [
+  {
+   "cumple": true,
+   "detalle": "objetivo elegido: 'devuelto'",
+   "que": "El objetivo del análisis es «devuelto»",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "clase: relevant",
+   "que": "El factor «producto» se prueba y queda como relevante",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "comprobaciones: [('cuartil de importe', 'holds'), ('producto', 'explained')]",
+   "que": "El efecto de la región se comprueba con el producto y no se sostiene",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "clase: secondary",
+   "que": "La región no queda como factor relevante sin advertir la confusión",
+   "tipo": "ausencia"
+  }
+ ],
+ "continuo": [
+  {
+   "cumple": true,
+   "detalle": "objetivo elegido: 'renuncio'",
+   "que": "El objetivo del análisis es «renuncio»",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "clase: relevant",
+   "que": "El factor «cuartil de salario» se prueba y queda como relevante",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "clase: inconclusive",
+   "que": "El factor «cuartil de edad» (sin efecto) no queda como relevante",
+   "tipo": "ausencia"
+  }
+ ],
+ "escala": [
+  {
+   "cumple": true,
+   "detalle": "objetivo elegido: 'renuncio'",
+   "que": "El objetivo del análisis es «renuncio»",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "clase: relevant",
+   "que": "El factor «satisfaccion» se prueba y queda como relevante",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "clase: discarded",
+   "que": "El factor «area» (sin efecto) no queda como relevante",
+   "tipo": "ausencia"
+  },
+  {
+   "cumple": true,
+   "detalle": "clase: inconclusive",
+   "que": "El factor «cuartil de salario» (sin efecto) no queda como relevante",
+   "tipo": "ausencia"
+  }
+ ],
+ "factor": [
+  {
+   "cumple": true,
+   "detalle": "objetivo elegido: 'renuncio'",
+   "que": "El objetivo del análisis es «renuncio»",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "clase: relevant",
+   "que": "El factor «area» se prueba y queda como relevante",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "clase: inconclusive",
+   "que": "El factor «sede» (sin efecto) no queda como relevante",
+   "tipo": "ausencia"
+  },
+  {
+   "cumple": true,
+   "detalle": "clase: discarded",
+   "que": "El factor «turno» (sin efecto) no queda como relevante",
+   "tipo": "ausencia"
+  }
+ ],
+ "fechas": [
+  {
+   "cumple": true,
+   "detalle": "periodo: ['fecha_pedido'] 2025-01–2025-12",
+   "que": "El periodo usa la fecha del pedido (2025)",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "",
+   "que": "Ninguna evolución usa la fecha de alta del cliente",
+   "tipo": "ausencia"
+  }
+ ],
+ "formula": [
+  {
+   "cumple": true,
+   "detalle": "fórmulas: ['total']",
+   "que": "Se reconoce «total» como columna calculada de cantidad y precio",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "nodos: []",
+   "que": "No se investiga la asociación de «total» con sus fuentes",
+   "tipo": "ausencia"
+  }
+ ],
+ "pequenos": [
+  {
+   "cumple": true,
+   "detalle": "nodos: []",
+   "que": "Ningún promedio por oficina (6 registros cada una) queda como relevante",
+   "tipo": "ausencia"
+  },
+  {
+   "cumple": true,
+   "detalle": "nodos: []",
+   "que": "La región (sin efecto) no queda como factor relevante",
+   "tipo": "ausencia"
+  }
+ ],
+ "personales": [
+  {
+   "cumple": true,
+   "detalle": "marcadas: ['correo', 'nombre_completo', 'telefono']",
+   "que": "Se marcan como personales el nombre, el correo y el teléfono",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "excluidas: ['nombre_completo', 'correo', 'telefono']",
+   "que": "La comprensión excluye esas columnas de la IA",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "textos: ['sin dato']",
+   "que": "Se detecta «sin dato» como valor faltante en «ciudad»",
+   "tipo": "efecto"
+  },
+  {
+   "cumple": true,
+   "detalle": "marcadas: ['correo', 'nombre_completo', 'telefono']",
+   "que": "No se marcan como personales la ciudad ni las compras",
+   "tipo": "ausencia"
+  }
+ ]
+}

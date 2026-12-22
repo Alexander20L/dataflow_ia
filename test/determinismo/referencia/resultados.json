@@ -1,0 +1,1170 @@
+{
+ "analisis": {
+  "reglas-atipicos": "b76937fe46832c9c3cdf19ac5d02fc9bdb1f2a2ffa7575355bd84ccb35c01389",
+  "reglas-azar": "232858931e7884689f50902dc2f494a23ef0f09c601b2af6f074129487ce5fb2",
+  "reglas-cambio": "b521920bfbc9834548319ae14cceb165a46ed5f1aa6f9ab2ef6e24d7ebfd654f",
+  "reglas-claves": "126a51800829a913e536eca754e837940dcaacea52bc9110e6fca9be486612d7",
+  "reglas-confusion": "641a42ef5aab03f63808c569d1eda383e9b0fdb0329319e1764fb672f4d9d471",
+  "reglas-continuo": "335e914f0493a50d1b1bc653405e96edab335989ea71c3acc3aa4ee25a406bf0",
+  "reglas-escala": "a74dcb8e939b3be6d48ea2c3bf0793ee211b2aa37500f26bd26ff6839877a4c1",
+  "reglas-factor": "bb6d19a694ba59debc6626f5558c948300c563205c02de0bd09a70f63c9afd4d",
+  "reglas-fechas": "edc9abbce80056478a0ff1e24cd88e209a8dcaa73e7864c0dc4a6f534a40d918",
+  "reglas-formula": "2d807a47069d78d3842d0c7fd1095942cf41bd6c2f0a33c42603f543ae03591c",
+  "reglas-pequenos": "08d52ecdb21c15a070a2f0453e7179b9ede414419c004ba43677945d61ebd4b7",
+  "reglas-personales": "3d45c624841403918b2a751eb5988c7c324b6924b69f47b4eca34accedb3be5e",
+  "simulada-cambio": "0eb680ec3de07bafd4a19a0b4477c810c97f164e85cdff0d27be543bfa12a812",
+  "simulada-confusion": "7d5f6464b5b3d882f4f3a669a37e15b2567fd1010d57e50f5648edc2f99b4889",
+  "simulada-inventario_almacenes.pdf": "59af149f629b971be4015f9ed4056279b8733e40971413a448214c40bac66c4f",
+  "simulada-personal_rotacion.xlsx": "80c6142251fe15b75a461a18fcf2e6157a77345feaa198ef90a8191ef83b4357",
+  "simulada-ventas_tiendas_2025.csv": "3f1d49f99f253a18533cdbdd7f7a1e94e443fb36f1a071051f02e68259293c1b"
+ },
+ "caja_blanca": [
+  {
+   "camino": "C1",
+   "entrada": "Intento por encima del límite (record_attempt = False)",
+   "esc": "authenticate",
+   "esperado": "RATE_LIMITED (429)",
+   "obtenido": "RATE_LIMITED (429)",
+   "ok": true,
+   "recorrido": "1-2-3"
+  },
+  {
+   "camino": "C2",
+   "entrada": "Registro con un correo ya existente",
+   "esc": "authenticate",
+   "esperado": "ACCOUNT_UNAVAILABLE (409)",
+   "obtenido": "ACCOUNT_UNAVAILABLE (409)",
+   "ok": true,
+   "recorrido": "1-2-4-5-6"
+  },
+  {
+   "camino": "C3",
+   "entrada": "Registro de un correo nuevo, sin verificación obligatoria",
+   "esc": "authenticate",
+   "esperado": "cuenta creada y sesión verificada",
+   "obtenido": "cuenta creada y sesión verificada",
+   "ok": true,
+   "recorrido": "1-2-4-5-7-8-16-18-21"
+  },
+  {
+   "camino": "C4",
+   "entrada": "Registro con verificación obligatoria; el correo sale",
+   "esc": "authenticate",
+   "esperado": "cuenta creada y sesión sin verificar, código enviado",
+   "obtenido": "cuenta creada y sesión sin verificar, código enviado",
+   "ok": true,
+   "recorrido": "1-2-4-5-7-8-9-16-17-18-19-21"
+  },
+  {
+   "camino": "C5",
+   "entrada": "Registro con verificación obligatoria; el correo falla",
+   "esc": "authenticate",
+   "esperado": "cuenta creada y sesión sin verificar, código no enviado",
+   "obtenido": "cuenta creada y sesión sin verificar, código no enviado",
+   "ok": true,
+   "recorrido": "1-2-4-5-7-8-9-16-17-18-19-20-21"
+  },
+  {
+   "camino": "C6",
+   "entrada": "Inicio de sesión con un correo no registrado",
+   "esc": "authenticate",
+   "esperado": "INVALID_CREDENTIALS (401)",
+   "obtenido": "INVALID_CREDENTIALS (401)",
+   "ok": true,
+   "recorrido": "1-2-4-10-12-13-14"
+  },
+  {
+   "camino": "C7",
+   "entrada": "Inicio de sesión con contraseña incorrecta",
+   "esc": "authenticate",
+   "esperado": "INVALID_CREDENTIALS (401)",
+   "obtenido": "INVALID_CREDENTIALS (401)",
+   "ok": true,
+   "recorrido": "1-2-4-10-11-13-14"
+  },
+  {
+   "camino": "C8",
+   "entrada": "Inicio de sesión correcto, correo verificado",
+   "esc": "authenticate",
+   "esperado": "sesión verificada",
+   "obtenido": "sesión verificada",
+   "ok": true,
+   "recorrido": "1-2-4-10-11-13-15-16-18-21"
+  },
+  {
+   "camino": "C9",
+   "entrada": "Inicio de sesión correcto, correo SIN verificar (Fase 39.2)",
+   "esc": "authenticate",
+   "esperado": "sesión sin verificar",
+   "obtenido": "sesión sin verificar",
+   "ok": true,
+   "recorrido": "1-2-4-10-11-13-15-16-17-18-21"
+  },
+  {
+   "camino": "C10",
+   "entrada": "Inicio de sesión correcto, cuenta anterior a la verificación (sin fila)",
+   "esc": "authenticate",
+   "esperado": "sesión verificada",
+   "obtenido": "sesión verificada",
+   "ok": true,
+   "recorrido": "1-2-4-10-11-13-15-16-18-21 (sin fila)"
+  },
+  {
+   "camino": "C1",
+   "entrada": "«15/03/2024» con orden año-mes-día",
+   "esc": "as_date",
+   "esperado": "None",
+   "obtenido": "None",
+   "ok": true,
+   "recorrido": "1-2-3-4"
+  },
+  {
+   "camino": "C2",
+   "entrada": "«2024/03/15» con orden año-mes-día",
+   "esc": "as_date",
+   "esperado": "2024-03-15",
+   "obtenido": "2024-03-15",
+   "ok": true,
+   "recorrido": "1-2-3-5"
+  },
+  {
+   "camino": "C3",
+   "entrada": "«2024/03/15» con orden día-mes-año",
+   "esc": "as_date",
+   "esperado": "None",
+   "obtenido": "None",
+   "ok": true,
+   "recorrido": "1-6-7-8"
+  },
+  {
+   "camino": "C4",
+   "entrada": "«15/03/2024» con orden día-mes-año",
+   "esc": "as_date",
+   "esperado": "2024-03-15",
+   "obtenido": "2024-03-15",
+   "ok": true,
+   "recorrido": "1-6-7-9-10-11"
+  },
+  {
+   "camino": "C5",
+   "entrada": "«03/15/2024» con orden mes-día-año",
+   "esc": "as_date",
+   "esperado": "2024-03-15",
+   "obtenido": "2024-03-15",
+   "ok": true,
+   "recorrido": "1-6-7-9-10-12"
+  },
+  {
+   "camino": "C6",
+   "entrada": "«31/02/2024» (fecha imposible)",
+   "esc": "as_date",
+   "esperado": "None",
+   "obtenido": "None",
+   "ok": true,
+   "recorrido": "calendar: excepción"
+  },
+  {
+   "camino": "C7",
+   "entrada": "«15/03/0000» (año cero)",
+   "esc": "as_date",
+   "esperado": "None",
+   "obtenido": "None",
+   "ok": true,
+   "recorrido": "calendar: año < 1"
+  },
+  {
+   "camino": "C1",
+   "entrada": "Sin clave única; meses [1, 1, 1]",
+   "esc": "date_role",
+   "esperado": "events",
+   "obtenido": "events",
+   "ok": true,
+   "recorrido": "1-2-3-4-5-6"
+  },
+  {
+   "camino": "C2",
+   "entrada": "Clave única; sin meses []",
+   "esc": "date_role",
+   "esperado": "events",
+   "obtenido": "events",
+   "ok": true,
+   "recorrido": "1-2-3-6"
+  },
+  {
+   "camino": "C3",
+   "entrada": "Clave única; meses [3, 4, 5] (mediana 4)",
+   "esc": "date_role",
+   "esperado": "events",
+   "obtenido": "events",
+   "ok": true,
+   "recorrido": "1-2-3-4-6"
+  },
+  {
+   "camino": "C4",
+   "entrada": "Clave única; meses [1, 1, 2] (mediana 1)",
+   "esc": "date_role",
+   "esperado": "attribute",
+   "obtenido": "attribute",
+   "ok": true,
+   "recorrido": "1-2-3-4-5"
+  },
+  {
+   "camino": "M1",
+   "entrada": "median([])",
+   "esc": "date_role",
+   "esperado": "0.0",
+   "obtenido": "0.0",
+   "ok": true,
+   "recorrido": "median: lista vacía"
+  },
+  {
+   "camino": "M2",
+   "entrada": "median([5, 1, 3])",
+   "esc": "date_role",
+   "esperado": "3.0",
+   "obtenido": "3.0",
+   "ok": true,
+   "recorrido": "median: cantidad impar"
+  },
+  {
+   "camino": "M3",
+   "entrada": "median([4, 1, 3, 2])",
+   "esc": "date_role",
+   "esperado": "2.5",
+   "obtenido": "2.5",
+   "ok": true,
+   "recorrido": "median: cantidad par"
+  },
+  {
+   "camino": "C1",
+   "entrada": "Sin lista ni modo público",
+   "esc": "decide",
+   "esperado": "Denied(DISABLED)",
+   "obtenido": "Denied(DISABLED)",
+   "ok": true,
+   "recorrido": "1-2"
+  },
+  {
+   "camino": "C2",
+   "entrada": "Servidor de la lista con dirección 10.0.0.5",
+   "esc": "decide",
+   "esperado": "Allowed(10.0.0.5, allowlist)",
+   "obtenido": "Allowed(10.0.0.5, allowlist)",
+   "ok": true,
+   "recorrido": "1-3-4-5"
+  },
+  {
+   "camino": "C3",
+   "entrada": "Servidor de la lista sin direcciones",
+   "esc": "decide",
+   "esperado": "Denied(HOST_UNKNOWN)",
+   "obtenido": "Denied(HOST_UNKNOWN)",
+   "ok": true,
+   "recorrido": "1-3-4-6"
+  },
+  {
+   "camino": "C4",
+   "entrada": "Servidor fuera de la lista, sin modo público",
+   "esc": "decide",
+   "esperado": "Denied(HOST_NOT_ALLOWED)",
+   "obtenido": "Denied(HOST_NOT_ALLOWED)",
+   "ok": true,
+   "recorrido": "1-3-7-8"
+  },
+  {
+   "camino": "C5",
+   "entrada": "Modo público, sin direcciones",
+   "esc": "decide",
+   "esperado": "Denied(HOST_UNKNOWN)",
+   "obtenido": "Denied(HOST_UNKNOWN)",
+   "ok": true,
+   "recorrido": "1-3-7-9-10"
+  },
+  {
+   "camino": "C6",
+   "entrada": "Modo público, dirección privada 10.0.0.5",
+   "esc": "decide",
+   "esperado": "Denied(HOST_PRIVATE)",
+   "obtenido": "Denied(HOST_PRIVATE)",
+   "ok": true,
+   "recorrido": "1-3-7-9-11-12"
+  },
+  {
+   "camino": "C7",
+   "entrada": "Modo público, dirección pública 8.8.8.8",
+   "esc": "decide",
+   "esperado": "Allowed(8.8.8.8, public)",
+   "obtenido": "Allowed(8.8.8.8, public)",
+   "ok": true,
+   "recorrido": "1-3-7-9-11-13"
+  },
+  {
+   "camino": "C8",
+   "entrada": "Modo público, 8.8.8.8 pública pero en la red denegada 8.8.8.0/24",
+   "esc": "decide",
+   "esperado": "Denied(HOST_PRIVATE)",
+   "obtenido": "Denied(HOST_PRIVATE)",
+   "ok": true,
+   "recorrido": "1-3-7-9-11-12 (denegada)"
+  },
+  {
+   "camino": "C1",
+   "entrada": "IPv4 10.0.0.1",
+   "esc": "embedded_ipv4",
+   "esperado": "None",
+   "obtenido": "None",
+   "ok": true,
+   "recorrido": "1-2"
+  },
+  {
+   "camino": "C2",
+   "entrada": "IPv6 mapeada ::ffff:10.0.0.1",
+   "esc": "embedded_ipv4",
+   "esperado": "10.0.0.1",
+   "obtenido": "10.0.0.1",
+   "ok": true,
+   "recorrido": "1-3-4"
+  },
+  {
+   "camino": "C3",
+   "entrada": "NAT64 64:ff9b::a00:1",
+   "esc": "embedded_ipv4",
+   "esperado": "10.0.0.1",
+   "obtenido": "10.0.0.1",
+   "ok": true,
+   "recorrido": "1-3-5-6"
+  },
+  {
+   "camino": "C4",
+   "entrada": "6to4 2002:a00:1::",
+   "esc": "embedded_ipv4",
+   "esperado": "10.0.0.1",
+   "obtenido": "10.0.0.1",
+   "ok": true,
+   "recorrido": "1-3-5-7-8"
+  },
+  {
+   "camino": "C5",
+   "entrada": "IPv6 normal 2001:4860:4860::8888",
+   "esc": "embedded_ipv4",
+   "esperado": "None",
+   "obtenido": "None",
+   "ok": true,
+   "recorrido": "1-3-5-7-9"
+  },
+  {
+   "camino": "C1",
+   "entrada": "Texto «no-es-ip»",
+   "esc": "is_public",
+   "esperado": "False",
+   "obtenido": "False",
+   "ok": true,
+   "recorrido": "1-2"
+  },
+  {
+   "camino": "C2",
+   "entrada": "::ffff:10.0.0.1 (IPv4 privada dentro)",
+   "esc": "is_public",
+   "esperado": "False",
+   "obtenido": "False",
+   "ok": true,
+   "recorrido": "1-3-4-5"
+  },
+  {
+   "camino": "C3",
+   "entrada": "8.8.8.8 (pública, sin IPv4 dentro)",
+   "esc": "is_public",
+   "esperado": "True",
+   "obtenido": "True",
+   "ok": true,
+   "recorrido": "1-3-4-6"
+  },
+  {
+   "camino": "C4",
+   "entrada": "192.168.1.10 (privada)",
+   "esc": "is_public",
+   "esperado": "False",
+   "obtenido": "False",
+   "ok": true,
+   "recorrido": "1-3-4-6"
+  },
+  {
+   "camino": "C5",
+   "entrada": "ff0e::1 (multidifusión global)",
+   "esc": "is_public",
+   "esperado": "False",
+   "obtenido": "False",
+   "ok": true,
+   "recorrido": "1-3-4-6"
+  },
+  {
+   "camino": "C6",
+   "entrada": "64:ff9b::808:808 (NAT64 con IPv4 pública)",
+   "esc": "is_public",
+   "esperado": "True",
+   "obtenido": "True",
+   "ok": true,
+   "recorrido": "1-3-4-6"
+  },
+  {
+   "camino": "C1",
+   "entrada": "Tres valores [1, 2, 3] (menos de 4)",
+   "esc": "quartile_bands",
+   "esperado": "[None, None, None]",
+   "obtenido": "[None, None, None]",
+   "ok": true,
+   "recorrido": "1-2-3"
+  },
+  {
+   "camino": "C3",
+   "entrada": "Un valor no numérico («abc») y uno vacío entre otros",
+   "esc": "quartile_bands",
+   "esperado": "None en «abc» y en el vacío",
+   "obtenido": "None en «abc» y en el vacío",
+   "ok": true,
+   "recorrido": "…-5-6-7-5"
+  },
+  {
+   "camino": "C4",
+   "entrada": "[1, 2, 3, 4, 5]: el 1 (≤ Q1)",
+   "esc": "quartile_bands",
+   "esperado": "Q1 (hasta 2)",
+   "obtenido": "Q1 (hasta 2)",
+   "ok": true,
+   "recorrido": "…-5-6-8-12-5"
+  },
+  {
+   "camino": "C5",
+   "entrada": "[1, 2, 3, 4, 5]: el 3 (≤ mediana)",
+   "esc": "quartile_bands",
+   "esperado": "Q2 (2 a 3)",
+   "obtenido": "Q2 (2 a 3)",
+   "ok": true,
+   "recorrido": "…-5-6-8-9-13-5"
+  },
+  {
+   "camino": "C6",
+   "entrada": "[1, 2, 3, 4, 5]: el 4 (≤ Q3)",
+   "esc": "quartile_bands",
+   "esperado": "Q3 (3 a 4)",
+   "obtenido": "Q3 (3 a 4)",
+   "ok": true,
+   "recorrido": "…-5-6-8-9-10-14-5"
+  },
+  {
+   "camino": "C7",
+   "entrada": "[1, 2, 3, 4, 5]: el 5 (> Q3)",
+   "esc": "quartile_bands",
+   "esperado": "Q4 (más de 4)",
+   "obtenido": "Q4 (más de 4)",
+   "ok": true,
+   "recorrido": "…-5-6-8-9-10-15-5"
+  },
+  {
+   "camino": "L1",
+   "entrada": "[1.5, 2.25, 3.75, 4.5, 10]: límite Q1 con coma (Fase 39.1)",
+   "esc": "quartile_bands",
+   "esperado": "True",
+   "obtenido": "True",
+   "ok": true,
+   "recorrido": "límites con decimales"
+  },
+  {
+   "camino": "L2",
+   "entrada": "[7, 7, 7, 7]: todos iguales (Q1 = Q2 = Q3)",
+   "esc": "quartile_bands",
+   "esperado": "Q1 (hasta 7)",
+   "obtenido": "Q1 (hasta 7)",
+   "ok": true,
+   "recorrido": "valor igual al límite"
+  },
+  {
+   "camino": "C1",
+   "entrada": "Tendencia con importancia 60",
+   "esc": "insight_class",
+   "esperado": "relevant",
+   "obtenido": "relevant",
+   "ok": true,
+   "recorrido": "1-5-6"
+  },
+  {
+   "camino": "C2",
+   "entrada": "Tendencia con importancia 10",
+   "esc": "insight_class",
+   "esperado": "None",
+   "obtenido": "None",
+   "ok": true,
+   "recorrido": "1-5-7"
+  },
+  {
+   "camino": "C3",
+   "entrada": "Estacionalidad con «24 meses seguidos»",
+   "esc": "insight_class",
+   "esperado": "descriptive",
+   "obtenido": "descriptive",
+   "ok": true,
+   "recorrido": "1-2-3-4"
+  },
+  {
+   "camino": "C4",
+   "entrada": "Estacionalidad con «36 meses seguidos» (límite exacto) e importancia 50",
+   "esc": "insight_class",
+   "esperado": "relevant",
+   "obtenido": "relevant",
+   "ok": true,
+   "recorrido": "1-2-3-5-6"
+  },
+  {
+   "camino": "C5",
+   "entrada": "Estacionalidad sin cobertura legible («»)",
+   "esc": "insight_class",
+   "esperado": "descriptive",
+   "obtenido": "descriptive",
+   "ok": true,
+   "recorrido": "1-2-3-4 (sin meses)"
+  },
+  {
+   "camino": "C6",
+   "entrada": "Estacionalidad con «35 meses seguidos» (límite − 1)",
+   "esc": "insight_class",
+   "esperado": "descriptive",
+   "obtenido": "descriptive",
+   "ok": true,
+   "recorrido": "1-2-3-4 (límite)"
+  },
+  {
+   "camino": "S1",
+   "entrada": "seasonal_months(«24 meses seguidos»)",
+   "esc": "insight_class",
+   "esperado": "24",
+   "obtenido": "24",
+   "ok": true,
+   "recorrido": "seasonal_months: 1-2"
+  },
+  {
+   "camino": "S2",
+   "entrada": "seasonal_months(«sin datos»)",
+   "esc": "insight_class",
+   "esperado": "None",
+   "obtenido": "None",
+   "ok": true,
+   "recorrido": "seasonal_months: 1-3"
+  }
+ ],
+ "caja_negra": [
+  {
+   "condicion": "Nombre, correo y contraseña vacíos",
+   "esperado": "422 VALIDATION_ERROR: body.email, body.name, body.password",
+   "id": "1.1",
+   "obtenido": "422 VALIDATION_ERROR: body.email, body.name, body.password",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Nombre de 1 carácter (límite: 2)",
+   "esperado": "422 VALIDATION_ERROR: body.name",
+   "id": "1.2",
+   "obtenido": "422 VALIDATION_ERROR: body.name",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Correo sin «@»",
+   "esperado": "422 VALIDATION_ERROR: body.email",
+   "id": "1.3",
+   "obtenido": "422 VALIDATION_ERROR: body.email",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Contraseña de 11 caracteres (límite: 12)",
+   "esperado": "422 VALIDATION_ERROR: body.password",
+   "id": "1.4",
+   "obtenido": "422 VALIDATION_ERROR: body.password",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Correo que ya tiene una cuenta",
+   "esperado": "409 ACCOUNT_UNAVAILABLE: No se puede crear esta cuenta.",
+   "id": "1.5",
+   "obtenido": "409 ACCOUNT_UNAVAILABLE: No se puede crear esta cuenta.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Nombre de 2 caracteres y contraseña de 12 (límites exactos)",
+   "esperado": "201; correo verificado: False",
+   "id": "1.6",
+   "obtenido": "201; correo verificado: False",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Iniciar sesión sin haber verificado el correo",
+   "esperado": "200; correo verificado: False",
+   "id": "2.1",
+   "obtenido": "200; correo verificado: False",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Código de 5 dígitos",
+   "esperado": "422 VALIDATION_ERROR: body.code",
+   "id": "2.2",
+   "obtenido": "422 VALIDATION_ERROR: body.code",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Código incorrecto, intento 1 de 5",
+   "esperado": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 4 intentos.",
+   "id": "2.3",
+   "obtenido": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 4 intentos.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Código incorrecto, intento 2 de 5",
+   "esperado": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 3 intentos.",
+   "id": "2.4",
+   "obtenido": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 3 intentos.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Código incorrecto, intento 3 de 5",
+   "esperado": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 2 intentos.",
+   "id": "2.5",
+   "obtenido": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 2 intentos.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Código incorrecto, intento 4 de 5",
+   "esperado": "422 EMAIL_CODE_INVALID: El código no es correcto. Te queda 1 intento.",
+   "id": "2.6",
+   "obtenido": "422 EMAIL_CODE_INVALID: El código no es correcto. Te queda 1 intento.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Código incorrecto, intento 5 de 5",
+   "esperado": "422 EMAIL_CODE_INVALID: El código no es correcto. Pide uno nuevo.",
+   "id": "2.7",
+   "obtenido": "422 EMAIL_CODE_INVALID: El código no es correcto. Pide uno nuevo.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Usar los datos sin verificar el correo",
+   "esperado": "403 EMAIL_NOT_VERIFIED: Verifica tu correo para continuar.",
+   "id": "2.8",
+   "obtenido": "403 EMAIL_NOT_VERIFIED: Verifica tu correo para continuar.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Correo sin cuenta",
+   "esperado": "401 INVALID_CREDENTIALS: Correo o contraseña incorrectos.",
+   "id": "2.9",
+   "obtenido": "401 INVALID_CREDENTIALS: Correo o contraseña incorrectos.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Contraseña incorrecta (el mismo mensaje)",
+   "esperado": "401 INVALID_CREDENTIALS: Correo o contraseña incorrectos.",
+   "id": "2.10",
+   "obtenido": "401 INVALID_CREDENTIALS: Correo o contraseña incorrectos.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Correo y contraseña correctos de una cuenta verificada",
+   "esperado": "200; correo verificado: True",
+   "id": "2.11",
+   "obtenido": "200; correo verificado: True",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Cerrar la sesión y volver a pedir los datos",
+   "esperado": "204; después 401 UNAUTHENTICATED: Inicia sesión para continuar.",
+   "id": "2.12",
+   "obtenido": "204; después 401 UNAUTHENTICATED: Inicia sesión para continuar.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Pedir el código para un correo con cuenta y para otro sin cuenta (misma respuesta)",
+   "esperado": "202 y 202",
+   "id": "3.1",
+   "obtenido": "202 y 202",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Contraseña nueva de 10 caracteres (límite: 12)",
+   "esperado": "422 VALIDATION_ERROR: body.password",
+   "id": "3.2",
+   "obtenido": "422 VALIDATION_ERROR: body.password",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Archivo de texto (.txt)",
+   "esperado": "422 CSV_REQUIRED: Selecciona un nombre de archivo CSV válido.",
+   "id": "4.1",
+   "obtenido": "422 CSV_REQUIRED: Selecciona un nombre de archivo CSV válido.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Excel antiguo (.xls)",
+   "esperado": "422 UNSUPPORTED_FORMAT: Sólo se admiten libros .xlsx; guarda el archivo como «Libro de Excel (.xlsx)».",
+   "id": "4.2",
+   "obtenido": "422 UNSUPPORTED_FORMAT: Sólo se admiten libros .xlsx; guarda el archivo como «Libro de Excel (.xlsx)».",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "CSV vacío (0 bytes)",
+   "esperado": "422 EMPTY_FILE: El archivo está vacío.",
+   "id": "4.3",
+   "obtenido": "422 EMPTY_FILE: El archivo está vacío.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "CSV de 50 MB + 1 byte (límite: 50 MB)",
+   "esperado": "413 FILE_TOO_LARGE: El CSV supera el límite de 50 MB.",
+   "id": "4.4",
+   "obtenido": "413 FILE_TOO_LARGE: El CSV supera el límite de 50 MB.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Ningún archivo rechazado crea una versión",
+   "esperado": "0 versiones",
+   "id": "4.5",
+   "obtenido": "0 versiones",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Nombre del proyecto de 2 caracteres (límite: 3)",
+   "esperado": "422 VALIDATION_ERROR: body.name",
+   "id": "4.6",
+   "obtenido": "422 VALIDATION_ERROR: body.name",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Un solo archivo (mínimo: 2)",
+   "esperado": "422 RELATED_INVALID: Elige entre 2 y 5 archivos CSV o .xlsx.",
+   "id": "5.1",
+   "obtenido": "422 RELATED_INVALID: Elige entre 2 y 5 archivos CSV o .xlsx.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Seis archivos (máximo: 5)",
+   "esperado": "422 RELATED_INVALID: Elige entre 2 y 5 archivos CSV o .xlsx.",
+   "id": "5.2",
+   "obtenido": "422 RELATED_INVALID: Elige entre 2 y 5 archivos CSV o .xlsx.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Un CSV y un PDF",
+   "esperado": "422 RELATED_FORMAT: «b.pdf»: sólo se admiten archivos CSV o .xlsx.",
+   "id": "5.3",
+   "obtenido": "422 RELATED_FORMAT: «b.pdf»: sólo se admiten archivos CSV o .xlsx.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Dos CSV sin una clave común",
+   "esperado": "2 tablas por separado, 0 relaciones, 0 vistas",
+   "id": "5.4",
+   "obtenido": "2 tablas por separado, 0 relaciones, 0 vistas",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Los cuatro CSV de la tienda online",
+   "esperado": "4 tablas, 2 vistas; primero «detalle_pedidos (tablas unidas)»; detalle_pedidos → pedidos (N:1), detalle_pedidos → productos (N:1), pedidos → clientes (N:1)",
+   "id": "5.5",
+   "obtenido": "4 tablas, 2 vistas; primero «detalle_pedidos (tablas unidas)»; detalle_pedidos → pedidos (N:1), detalle_pedidos → productos (N:1), pedidos → clientes (N:1)",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Buscar «P0450» en 800 registros",
+   "esperado": "1 registros",
+   "id": "6.1",
+   "obtenido": "1 registros",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Buscar «Zapatillas» en 800 registros",
+   "esperado": "193 registros",
+   "id": "6.2",
+   "obtenido": "193 registros",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Buscar «XYZ-no-existe» en 800 registros",
+   "esperado": "0 registros",
+   "id": "6.3",
+   "obtenido": "0 registros",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Sin filtros",
+   "esperado": "1462 de 1462 registros",
+   "id": "7.1",
+   "obtenido": "1462 de 1462 registros",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "«Desde» (2025-06) posterior a «Hasta» (2025-01)",
+   "esperado": "422 DASHBOARD_FILTER_INVALID: El inicio del periodo es posterior a su final.",
+   "id": "7.2",
+   "obtenido": "422 DASHBOARD_FILTER_INVALID: El inicio del periodo es posterior a su final.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Desde 2025-01 y tienda Surco",
+   "esperado": "365 de 1462 registros",
+   "id": "7.3",
+   "obtenido": "365 de 1462 registros",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "«Ver los registros» con esos filtros",
+   "esperado": "365 registros; el primero es la fila 734 del archivo",
+   "id": "7.4",
+   "obtenido": "365 registros; el primero es la fila 734 del archivo",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Historial del informe tras la carga",
+   "esperado": "v1 load succeeded",
+   "id": "8.1",
+   "obtenido": "v1 load succeeded",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Aprobar un hallazgo",
+   "esperado": "approved",
+   "id": "8.2",
+   "obtenido": "approved",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Rechazar el mismo hallazgo",
+   "esperado": "rejected",
+   "id": "8.3",
+   "obtenido": "rejected",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Buscar «Confusión»",
+   "esperado": "1: Confusión",
+   "id": "9.1",
+   "obtenido": "1: Confusión",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Buscar un nombre inexistente",
+   "esperado": "0: ",
+   "id": "9.2",
+   "obtenido": "0: ",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Filtrar por «Archivado»",
+   "esperado": "1: Proyecto archivado",
+   "id": "9.3",
+   "obtenido": "1: Proyecto archivado",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Cambiar el nombre a 2 caracteres (límite: 3)",
+   "esperado": "422 VALIDATION_ERROR: body.name",
+   "id": "9.4",
+   "obtenido": "422 VALIDATION_ERROR: body.name",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Editar un proyecto archivado",
+   "esperado": "409 PROJECT_ARCHIVED: El proyecto está archivado.",
+   "id": "9.5",
+   "obtenido": "409 PROJECT_ARCHIVED: El proyecto está archivado.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Descargar el original de ventas_tiendas_2025.csv",
+   "esperado": "SHA-256 210a72be5572505b7cc91b6a6c2318ea8fd3372a1dad3d1f38b9ce4e934edc4a",
+   "id": "10.1",
+   "obtenido": "SHA-256 210a72be5572505b7cc91b6a6c2318ea8fd3372a1dad3d1f38b9ce4e934edc4a",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Descargar el original de personal_rotacion.xlsx",
+   "esperado": "SHA-256 2aec3a1e0f3b515d4000c09b8431b5f3703031e258e572dc347599d42c1aa6ae",
+   "id": "10.2",
+   "obtenido": "SHA-256 2aec3a1e0f3b515d4000c09b8431b5f3703031e258e572dc347599d42c1aa6ae",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Descargar el original de inventario_almacenes.pdf",
+   "esperado": "SHA-256 d638050cbe1e7b6694a47128da71c02a9d01c9225d1797d0569518af763cfbfe",
+   "id": "10.3",
+   "obtenido": "SHA-256 d638050cbe1e7b6694a47128da71c02a9d01c9225d1797d0569518af763cfbfe",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Exportar «CSV estándar»: mismas filas, columnas y valores",
+   "esperado": "4000 filas, 11 columnas, idénticas: True",
+   "id": "10.4",
+   "obtenido": "4000 filas, 11 columnas, idénticas: True",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Exportar «Excel regional»",
+   "esperado": "BOM: True, «;»: True, CRLF: True",
+   "id": "10.5",
+   "obtenido": "BOM: True, «;»: True, CRLF: True",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Descargar el informe en PDF",
+   "esperado": "200 application/pdf %PDF-",
+   "id": "10.6",
+   "obtenido": "200 application/pdf %PDF-",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Original de una versión que no existe",
+   "esperado": "404 VERSION_NOT_FOUND: Versión no encontrada.",
+   "id": "10.7",
+   "obtenido": "404 VERSION_NOT_FOUND: Versión no encontrada.",
+   "resultado": "PASA"
+  },
+  {
+   "condicion": "Original de otra cuenta",
+   "esperado": "404 VERSION_NOT_FOUND: Versión no encontrada.",
+   "id": "10.8",
+   "obtenido": "404 VERSION_NOT_FOUND: Versión no encontrada.",
+   "resultado": "PASA"
+  }
+ ],
+ "comprobaciones": {
+  "atipicos": [
+   {
+    "cumple": true,
+    "detalle": "filas afectadas: 5",
+    "que": "Se avisan los 5 importes atípicos",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "filas: [38, 152, 289, 403, 518]",
+    "que": "Las filas señaladas son las sembradas",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "columnas: []",
+    "que": "No hay avisos de atípicos en otras columnas",
+    "tipo": "ausencia"
+   }
+  ],
+  "azar": [
+   {
+    "cumple": true,
+    "detalle": "objetivo elegido: 'abandono'",
+    "que": "El objetivo del análisis es «abandono»",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "factores probados: 6",
+    "que": "Se prueban los factores candidatos",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "relevantes: []",
+    "que": "Ningún factor queda como relevante (todo es azar)",
+    "tipo": "ausencia"
+   }
+  ],
+  "cambio": [
+   {
+    "cumple": true,
+    "detalle": "periodo: ['fecha'] 24",
+    "que": "El periodo es la fecha de venta (24 meses)",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "cambios: [('1.1', 'relevant'), ('2', 'relevant')]",
+    "que": "Se detecta el cambio entre periodos",
+    "tipo": "efecto"
+   }
+  ],
+  "claves": [
+   {
+    "cumple": true,
+    "detalle": "avisos: ['id_linea']",
+    "que": "Se avisan los identificadores repetidos de la clave «id_linea»",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "avisos: ['id_linea']",
+    "que": "No se avisan las referencias «id_pedido» e «id_producto»",
+    "tipo": "ausencia"
+   }
+  ],
+  "confusion": [
+   {
+    "cumple": true,
+    "detalle": "objetivo elegido: 'devuelto'",
+    "que": "El objetivo del análisis es «devuelto»",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "clase: relevant",
+    "que": "El factor «producto» se prueba y queda como relevante",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "comprobaciones: [('cuartil de importe', 'holds'), ('producto', 'explained')]",
+    "que": "El efecto de la región se comprueba con el producto y no se sostiene",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "clase: secondary",
+    "que": "La región no queda como factor relevante sin advertir la confusión",
+    "tipo": "ausencia"
+   }
+  ],
+  "continuo": [
+   {
+    "cumple": true,
+    "detalle": "objetivo elegido: 'renuncio'",
+    "que": "El objetivo del análisis es «renuncio»",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "clase: relevant",
+    "que": "El factor «cuartil de salario» se prueba y queda como relevante",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "clase: inconclusive",
+    "que": "El factor «cuartil de edad» (sin efecto) no queda como relevante",
+    "tipo": "ausencia"
+   }
+  ],
+  "escala": [
+   {
+    "cumple": true,
+    "detalle": "objetivo elegido: 'renuncio'",
+    "que": "El objetivo del análisis es «renuncio»",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "clase: relevant",
+    "que": "El factor «satisfaccion» se prueba y queda como relevante",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "clase: discarded",
+    "que": "El factor «area» (sin efecto) no queda como relevante",
+    "tipo": "ausencia"
+   },
+   {
+    "cumple": true,
+    "detalle": "clase: inconclusive",
+    "que": "El factor «cuartil de salario» (sin efecto) no queda como relevante",
+    "tipo": "ausencia"
+   }
+  ],
+  "factor": [
+   {
+    "cumple": true,
+    "detalle": "objetivo elegido: 'renuncio'",
+    "que": "El objetivo del análisis es «renuncio»",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "clase: relevant",
+    "que": "El factor «area» se prueba y queda como relevante",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "clase: inconclusive",
+    "que": "El factor «sede» (sin efecto) no queda como relevante",
+    "tipo": "ausencia"
+   },
+   {
+    "cumple": true,
+    "detalle": "clase: discarded",
+    "que": "El factor «turno» (sin efecto) no queda como relevante",
+    "tipo": "ausencia"
+   }
+  ],
+  "fechas": [
+   {
+    "cumple": true,
+    "detalle": "periodo: ['fecha_pedido'] 2025-01–2025-12",
+    "que": "El periodo usa la fecha del pedido (2025)",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "",
+    "que": "Ninguna evolución usa la fecha de alta del cliente",
+    "tipo": "ausencia"
+   }
+  ],
+  "formula": [
+   {
+    "cumple": true,
+    "detalle": "fórmulas: ['total']",
+    "que": "Se reconoce «total» como columna calculada de cantidad y precio",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "nodos: []",
+    "que": "No se investiga la asociación de «total» con sus fuentes",
+    "tipo": "ausencia"
+   }
+  ],
+  "pequenos": [
+   {
+    "cumple": true,
+    "detalle": "nodos: []",
+    "que": "Ningún promedio por oficina (6 registros cada una) queda como relevante",
+    "tipo": "ausencia"
+   },
+   {
+    "cumple": true,
+    "detalle": "nodos: []",
+    "que": "La región (sin efecto) no queda como factor relevante",
+    "tipo": "ausencia"
+   }
+  ],
+  "personales": [
+   {
+    "cumple": true,
+    "detalle": "marcadas: ['correo', 'nombre_completo', 'telefono']",
+    "que": "Se marcan como personales el nombre, el correo y el teléfono",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "excluidas: ['nombre_completo', 'correo', 'telefono']",
+    "que": "La comprensión excluye esas columnas de la IA",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "textos: ['sin dato']",
+    "que": "Se detecta «sin dato» como valor faltante en «ciudad»",
+    "tipo": "efecto"
+   },
+   {
+    "cumple": true,
+    "detalle": "marcadas: ['correo', 'nombre_completo', 'telefono']",
+    "que": "No se marcan como personales la ciudad ni las compras",
+    "tipo": "ausencia"
+   }
+  ]
+ }
+}
