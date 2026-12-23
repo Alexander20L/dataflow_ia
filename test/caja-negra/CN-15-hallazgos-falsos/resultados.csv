@@ -1,0 +1,7 @@
+caso,descripcion,esperado,obtenido,resultado
+H01,Archivos sin efecto en los que se anuncia alguna diferencia,como mucho 1 de 20 (5 %),0/20,PASA
+H02,Proporción de hallazgos significativos que son falsos,compatible con el 5 % (IC 95 %),4/61 (IC 0.026 a 0.157),PASA
+H03,Hallazgos falsos que llegan a mostrarse a la persona,0,0,PASA
+H04,"Efectos grandes (0,8 desviaciones) detectados y mostrados",20/20,20/20,PASA
+H05,"Efectos medianos (0,5) detectados",≥ 16/20,20/20,PASA
+H06,Efectos medianos que además se muestran,≥ 16/20,11/20,OBSERVADO

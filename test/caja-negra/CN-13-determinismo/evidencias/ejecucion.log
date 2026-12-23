@@ -1,0 +1,68 @@
+Pasada 1
+  sin IA, factor: 4/4 comprobaciones
+  sin IA, escala: 4/4 comprobaciones
+  sin IA, continuo: 3/3 comprobaciones
+  sin IA, azar: 3/3 comprobaciones
+  sin IA, pequenos: 2/2 comprobaciones
+  sin IA, confusion: 4/4 comprobaciones
+  sin IA, cambio: 2/2 comprobaciones
+  sin IA, atipicos: 3/3 comprobaciones
+  sin IA, fechas: 2/2 comprobaciones
+  sin IA, claves: 2/2 comprobaciones
+  sin IA, formula: 2/2 comprobaciones
+  sin IA, personales: 4/4 comprobaciones
+  IA simulada, confusion
+  IA simulada, cambio
+  IA simulada, ventas_tiendas_2025.csv
+  IA simulada, personal_rotacion.xlsx
+  IA simulada, inventario_almacenes.pdf
+  caja negra: 54/54 pasan
+  caja blanca: 59/59 pasan
+Pasada 2
+  sin IA, factor: 4/4 comprobaciones
+  sin IA, escala: 4/4 comprobaciones
+  sin IA, continuo: 3/3 comprobaciones
+  sin IA, azar: 3/3 comprobaciones
+  sin IA, pequenos: 2/2 comprobaciones
+  sin IA, confusion: 4/4 comprobaciones
+  sin IA, cambio: 2/2 comprobaciones
+  sin IA, atipicos: 3/3 comprobaciones
+  sin IA, fechas: 2/2 comprobaciones
+  sin IA, claves: 2/2 comprobaciones
+  sin IA, formula: 2/2 comprobaciones
+  sin IA, personales: 4/4 comprobaciones
+  IA simulada, confusion
+  IA simulada, cambio
+  IA simulada, ventas_tiendas_2025.csv
+  IA simulada, personal_rotacion.xlsx
+  IA simulada, inventario_almacenes.pdf
+  caja negra: 54/54 pasan
+  caja blanca: 59/59 pasan
+Comparación entre pasadas
+  analisis: IDÉNTICO (pasada 1 y 2)
+  comprobaciones: IDÉNTICO (pasada 1 y 2)
+  caja_negra: IDÉNTICO (pasada 1 y 2)
+  caja_blanca: IDÉNTICO (pasada 1 y 2)
+Comparación con la referencia guardada
+  analisis reglas-factor: IDÉNTICO (referencia)
+  analisis reglas-escala: IDÉNTICO (referencia)
+  analisis reglas-continuo: IDÉNTICO (referencia)
+  analisis reglas-azar: IDÉNTICO (referencia)
+  analisis reglas-pequenos: IDÉNTICO (referencia)
+  analisis reglas-confusion: IDÉNTICO (referencia)
+  analisis reglas-cambio: IDÉNTICO (referencia)
+  analisis reglas-atipicos: IDÉNTICO (referencia)
+  analisis reglas-fechas: IDÉNTICO (referencia)
+  analisis reglas-claves: IDÉNTICO (referencia)
+  analisis reglas-formula: IDÉNTICO (referencia)
+  analisis reglas-personales: IDÉNTICO (referencia)
+  analisis simulada-confusion: IDÉNTICO (referencia)
+  analisis simulada-cambio: IDÉNTICO (referencia)
+  analisis simulada-ventas_tiendas_2025.csv: IDÉNTICO (referencia)
+  analisis simulada-personal_rotacion.xlsx: IDÉNTICO (referencia)
+  analisis simulada-inventario_almacenes.pdf: IDÉNTICO (referencia)
+  comprobaciones: IDÉNTICO (referencia)
+  caja_negra: IDÉNTICO (referencia)
+  caja_blanca: IDÉNTICO (referencia)
+Fallos: 0; diferencias: 0
+VEREDICTO: PASA (362 s)

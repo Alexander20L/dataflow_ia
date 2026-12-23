@@ -1,0 +1,14 @@
+{
+  "fecha_utc": "2026-12-23T04:32:00+00:00",
+  "commit": "dbdad843897d46349285e86902974390de310dc5",
+  "rama": "docs/antecedentes-estado-del-arte",
+  "codigo_sin_cambios_locales": true,
+  "sistema": "Windows 10 (10.0.19045)",
+  "procesador": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "cpus_logicas": 6,
+  "python": "3.12.10",
+  "node": "v24.20.0",
+  "postgresql": "postgres (PostgreSQL) 17.11",
+  "base_de_datos": "temporal, creada y borrada por la prueba",
+  "proveedor_ia": "fake (servidores de prueba)"
+}

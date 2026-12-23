@@ -1,0 +1,12 @@
+{
+  "prueba": "CB-12",
+  "fecha": "2026-12-23",
+  "casos": 36,
+  "casos_que_pasan": 36,
+  "por_tamano": {
+    "50": "12/12",
+    "200": "12/12",
+    "1000": "12/12"
+  },
+  "veredicto": "PASA"
+}

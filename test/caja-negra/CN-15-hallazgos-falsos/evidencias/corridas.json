@@ -1,0 +1,3362 @@
+[
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "nula",
+    "efecto_en": null,
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "pequeño",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "mediano",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "region",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "segmento",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "turno",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  },
+  {
+    "condicion": "grande",
+    "efecto_en": "canal",
+    "pruebas": [
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "canal"
+        ],
+        "significativa": true,
+        "clase": "descriptive",
+        "real": true
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "region"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "turno"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      },
+      {
+        "medida": "ventas",
+        "dimensiones": [
+          "segmento"
+        ],
+        "significativa": false,
+        "clase": "discarded",
+        "real": false
+      }
+    ]
+  }
+]

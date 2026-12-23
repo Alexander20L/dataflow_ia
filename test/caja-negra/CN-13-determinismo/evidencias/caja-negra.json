@@ -1,0 +1,380 @@
+[
+ {
+  "condicion": "Nombre, correo y contraseña vacíos",
+  "esperado": "422 VALIDATION_ERROR: body.email, body.name, body.password",
+  "id": "1.1",
+  "obtenido": "422 VALIDATION_ERROR: body.email, body.name, body.password",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Nombre de 1 carácter (límite: 2)",
+  "esperado": "422 VALIDATION_ERROR: body.name",
+  "id": "1.2",
+  "obtenido": "422 VALIDATION_ERROR: body.name",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Correo sin «@»",
+  "esperado": "422 VALIDATION_ERROR: body.email",
+  "id": "1.3",
+  "obtenido": "422 VALIDATION_ERROR: body.email",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Contraseña de 11 caracteres (límite: 12)",
+  "esperado": "422 VALIDATION_ERROR: body.password",
+  "id": "1.4",
+  "obtenido": "422 VALIDATION_ERROR: body.password",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Correo que ya tiene una cuenta",
+  "esperado": "409 ACCOUNT_UNAVAILABLE: No se puede crear esta cuenta.",
+  "id": "1.5",
+  "obtenido": "409 ACCOUNT_UNAVAILABLE: No se puede crear esta cuenta.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Nombre de 2 caracteres y contraseña de 12 (límites exactos)",
+  "esperado": "201; correo verificado: False",
+  "id": "1.6",
+  "obtenido": "201; correo verificado: False",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Iniciar sesión sin haber verificado el correo",
+  "esperado": "200; correo verificado: False",
+  "id": "2.1",
+  "obtenido": "200; correo verificado: False",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Código de 5 dígitos",
+  "esperado": "422 VALIDATION_ERROR: body.code",
+  "id": "2.2",
+  "obtenido": "422 VALIDATION_ERROR: body.code",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Código incorrecto, intento 1 de 5",
+  "esperado": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 4 intentos.",
+  "id": "2.3",
+  "obtenido": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 4 intentos.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Código incorrecto, intento 2 de 5",
+  "esperado": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 3 intentos.",
+  "id": "2.4",
+  "obtenido": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 3 intentos.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Código incorrecto, intento 3 de 5",
+  "esperado": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 2 intentos.",
+  "id": "2.5",
+  "obtenido": "422 EMAIL_CODE_INVALID: El código no es correcto. Te quedan 2 intentos.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Código incorrecto, intento 4 de 5",
+  "esperado": "422 EMAIL_CODE_INVALID: El código no es correcto. Te queda 1 intento.",
+  "id": "2.6",
+  "obtenido": "422 EMAIL_CODE_INVALID: El código no es correcto. Te queda 1 intento.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Código incorrecto, intento 5 de 5",
+  "esperado": "422 EMAIL_CODE_INVALID: El código no es correcto. Pide uno nuevo.",
+  "id": "2.7",
+  "obtenido": "422 EMAIL_CODE_INVALID: El código no es correcto. Pide uno nuevo.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Usar los datos sin verificar el correo",
+  "esperado": "403 EMAIL_NOT_VERIFIED: Verifica tu correo para continuar.",
+  "id": "2.8",
+  "obtenido": "403 EMAIL_NOT_VERIFIED: Verifica tu correo para continuar.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Correo sin cuenta",
+  "esperado": "401 INVALID_CREDENTIALS: Correo o contraseña incorrectos.",
+  "id": "2.9",
+  "obtenido": "401 INVALID_CREDENTIALS: Correo o contraseña incorrectos.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Contraseña incorrecta (el mismo mensaje)",
+  "esperado": "401 INVALID_CREDENTIALS: Correo o contraseña incorrectos.",
+  "id": "2.10",
+  "obtenido": "401 INVALID_CREDENTIALS: Correo o contraseña incorrectos.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Correo y contraseña correctos de una cuenta verificada",
+  "esperado": "200; correo verificado: True",
+  "id": "2.11",
+  "obtenido": "200; correo verificado: True",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Cerrar la sesión y volver a pedir los datos",
+  "esperado": "204; después 401 UNAUTHENTICATED: Inicia sesión para continuar.",
+  "id": "2.12",
+  "obtenido": "204; después 401 UNAUTHENTICATED: Inicia sesión para continuar.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Pedir el código para un correo con cuenta y para otro sin cuenta (misma respuesta)",
+  "esperado": "202 y 202",
+  "id": "3.1",
+  "obtenido": "202 y 202",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Contraseña nueva de 10 caracteres (límite: 12)",
+  "esperado": "422 VALIDATION_ERROR: body.password",
+  "id": "3.2",
+  "obtenido": "422 VALIDATION_ERROR: body.password",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Archivo de texto (.txt)",
+  "esperado": "422 CSV_REQUIRED: Selecciona un nombre de archivo CSV válido.",
+  "id": "4.1",
+  "obtenido": "422 CSV_REQUIRED: Selecciona un nombre de archivo CSV válido.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Excel antiguo (.xls)",
+  "esperado": "422 UNSUPPORTED_FORMAT: Sólo se admiten libros .xlsx; guarda el archivo como «Libro de Excel (.xlsx)».",
+  "id": "4.2",
+  "obtenido": "422 UNSUPPORTED_FORMAT: Sólo se admiten libros .xlsx; guarda el archivo como «Libro de Excel (.xlsx)».",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "CSV vacío (0 bytes)",
+  "esperado": "422 EMPTY_FILE: El archivo está vacío.",
+  "id": "4.3",
+  "obtenido": "422 EMPTY_FILE: El archivo está vacío.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "CSV de 50 MB + 1 byte (límite: 50 MB)",
+  "esperado": "413 FILE_TOO_LARGE: El CSV supera el límite de 50 MB.",
+  "id": "4.4",
+  "obtenido": "413 FILE_TOO_LARGE: El CSV supera el límite de 50 MB.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Ningún archivo rechazado crea una versión",
+  "esperado": "0 versiones",
+  "id": "4.5",
+  "obtenido": "0 versiones",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Nombre del proyecto de 2 caracteres (límite: 3)",
+  "esperado": "422 VALIDATION_ERROR: body.name",
+  "id": "4.6",
+  "obtenido": "422 VALIDATION_ERROR: body.name",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Un solo archivo (mínimo: 2)",
+  "esperado": "422 RELATED_INVALID: Elige entre 2 y 5 archivos CSV o .xlsx.",
+  "id": "5.1",
+  "obtenido": "422 RELATED_INVALID: Elige entre 2 y 5 archivos CSV o .xlsx.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Seis archivos (máximo: 5)",
+  "esperado": "422 RELATED_INVALID: Elige entre 2 y 5 archivos CSV o .xlsx.",
+  "id": "5.2",
+  "obtenido": "422 RELATED_INVALID: Elige entre 2 y 5 archivos CSV o .xlsx.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Un CSV y un PDF",
+  "esperado": "422 RELATED_FORMAT: «b.pdf»: sólo se admiten archivos CSV o .xlsx.",
+  "id": "5.3",
+  "obtenido": "422 RELATED_FORMAT: «b.pdf»: sólo se admiten archivos CSV o .xlsx.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Dos CSV sin una clave común",
+  "esperado": "2 tablas por separado, 0 relaciones, 0 vistas",
+  "id": "5.4",
+  "obtenido": "2 tablas por separado, 0 relaciones, 0 vistas",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Los cuatro CSV de la tienda online",
+  "esperado": "4 tablas, 2 vistas; primero «detalle_pedidos (tablas unidas)»; detalle_pedidos → pedidos (N:1), detalle_pedidos → productos (N:1), pedidos → clientes (N:1)",
+  "id": "5.5",
+  "obtenido": "4 tablas, 2 vistas; primero «detalle_pedidos (tablas unidas)»; detalle_pedidos → pedidos (N:1), detalle_pedidos → productos (N:1), pedidos → clientes (N:1)",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Buscar «P0450» en 800 registros",
+  "esperado": "1 registros",
+  "id": "6.1",
+  "obtenido": "1 registros",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Buscar «Zapatillas» en 800 registros",
+  "esperado": "193 registros",
+  "id": "6.2",
+  "obtenido": "193 registros",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Buscar «XYZ-no-existe» en 800 registros",
+  "esperado": "0 registros",
+  "id": "6.3",
+  "obtenido": "0 registros",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Sin filtros",
+  "esperado": "1462 de 1462 registros",
+  "id": "7.1",
+  "obtenido": "1462 de 1462 registros",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "«Desde» (2025-06) posterior a «Hasta» (2025-01)",
+  "esperado": "422 DASHBOARD_FILTER_INVALID: El inicio del periodo es posterior a su final.",
+  "id": "7.2",
+  "obtenido": "422 DASHBOARD_FILTER_INVALID: El inicio del periodo es posterior a su final.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Desde 2025-01 y tienda Surco",
+  "esperado": "365 de 1462 registros",
+  "id": "7.3",
+  "obtenido": "365 de 1462 registros",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "«Ver los registros» con esos filtros",
+  "esperado": "365 registros; el primero es la fila 734 del archivo",
+  "id": "7.4",
+  "obtenido": "365 registros; el primero es la fila 734 del archivo",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Historial del informe tras la carga",
+  "esperado": "v1 load succeeded",
+  "id": "8.1",
+  "obtenido": "v1 load succeeded",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Aprobar un hallazgo",
+  "esperado": "approved",
+  "id": "8.2",
+  "obtenido": "approved",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Rechazar el mismo hallazgo",
+  "esperado": "rejected",
+  "id": "8.3",
+  "obtenido": "rejected",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Buscar «Confusión»",
+  "esperado": "1: Confusión",
+  "id": "9.1",
+  "obtenido": "1: Confusión",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Buscar un nombre inexistente",
+  "esperado": "0: ",
+  "id": "9.2",
+  "obtenido": "0: ",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Filtrar por «Archivado»",
+  "esperado": "1: Proyecto archivado",
+  "id": "9.3",
+  "obtenido": "1: Proyecto archivado",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Cambiar el nombre a 2 caracteres (límite: 3)",
+  "esperado": "422 VALIDATION_ERROR: body.name",
+  "id": "9.4",
+  "obtenido": "422 VALIDATION_ERROR: body.name",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Editar un proyecto archivado",
+  "esperado": "409 PROJECT_ARCHIVED: El proyecto está archivado.",
+  "id": "9.5",
+  "obtenido": "409 PROJECT_ARCHIVED: El proyecto está archivado.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Descargar el original de ventas_tiendas_2025.csv",
+  "esperado": "SHA-256 210a72be5572505b7cc91b6a6c2318ea8fd3372a1dad3d1f38b9ce4e934edc4a",
+  "id": "10.1",
+  "obtenido": "SHA-256 210a72be5572505b7cc91b6a6c2318ea8fd3372a1dad3d1f38b9ce4e934edc4a",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Descargar el original de personal_rotacion.xlsx",
+  "esperado": "SHA-256 2aec3a1e0f3b515d4000c09b8431b5f3703031e258e572dc347599d42c1aa6ae",
+  "id": "10.2",
+  "obtenido": "SHA-256 2aec3a1e0f3b515d4000c09b8431b5f3703031e258e572dc347599d42c1aa6ae",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Descargar el original de inventario_almacenes.pdf",
+  "esperado": "SHA-256 d638050cbe1e7b6694a47128da71c02a9d01c9225d1797d0569518af763cfbfe",
+  "id": "10.3",
+  "obtenido": "SHA-256 d638050cbe1e7b6694a47128da71c02a9d01c9225d1797d0569518af763cfbfe",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Exportar «CSV estándar»: mismas filas, columnas y valores",
+  "esperado": "4000 filas, 11 columnas, idénticas: True",
+  "id": "10.4",
+  "obtenido": "4000 filas, 11 columnas, idénticas: True",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Exportar «Excel regional»",
+  "esperado": "BOM: True, «;»: True, CRLF: True",
+  "id": "10.5",
+  "obtenido": "BOM: True, «;»: True, CRLF: True",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Descargar el informe en PDF",
+  "esperado": "200 application/pdf %PDF-",
+  "id": "10.6",
+  "obtenido": "200 application/pdf %PDF-",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Original de una versión que no existe",
+  "esperado": "404 VERSION_NOT_FOUND: Versión no encontrada.",
+  "id": "10.7",
+  "obtenido": "404 VERSION_NOT_FOUND: Versión no encontrada.",
+  "resultado": "PASA"
+ },
+ {
+  "condicion": "Original de otra cuenta",
+  "esperado": "404 VERSION_NOT_FOUND: Versión no encontrada.",
+  "id": "10.8",
+  "obtenido": "404 VERSION_NOT_FOUND: Versión no encontrada.",
+  "resultado": "PASA"
+ }
+]

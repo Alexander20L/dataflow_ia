@@ -10,8 +10,8 @@ test/
 ├── documentos/          los 7 anexos de pruebas (Word y PDF)
 ├── unitarias/           pytest sin base de datos: clasificación, resultados y cobertura
 ├── integracion/         pytest con PostgreSQL, cola y worker; integ.py sobre el entorno completo
-├── caja-negra/          CN-01 a CN-12 (0.47.0) y escenarios-0.48.2/ (anexo, Playwright)
-├── caja-blanca/         CB-01 a CB-11 (0.47.0) y caminos-0.48.2/ (anexo, caminos de 8 funciones)
+├── caja-negra/          CN-01 a CN-12 (0.47.0), CN-13 a CN-18 (0.48.2) y escenarios-0.48.2/ (anexo, Playwright)
+├── caja-blanca/         CB-01 a CB-11 (0.47.0), CB-12 y CB-13 (0.48.2) y caminos-0.48.2/ (anexo, caminos de 8 funciones)
 ├── funcionales/         40 casos de historias de usuario (Playwright)
 ├── humo/                16 comprobaciones sobre el despliegue en Docker (Playwright)
 ├── carga/               9 escenarios de usuarios concurrentes (httpx asíncrono)
@@ -79,7 +79,7 @@ entradas). No se suben los archivos grandes que el propio script vuelve a crear:
 ## Pruebas de calidad CN y CB (API 0.47.0)
 
 Conjunto de pruebas de caja negra y de caja blanca sobre la versión `d903270` (API 0.47.0, rama
-`develop`, igual en contenido a `main`). Cada prueba vive en su propia carpeta con todo lo necesario
+`develop`, igual en contenido a `main`). CN-13 a CN-18, CB-12 y CB-13 se añadieron el 22/12/2026 sobre la API 0.48.2. Cada prueba vive en su propia carpeta con todo lo necesario
 para **repetirla** (scripts), **verificarla** (evidencias) y **medirla** (métricas). El plan, con la
 matriz y una hoja por prueba, está en [`plan-de-pruebas.xlsx`](plan-de-pruebas.xlsx).
 
@@ -114,36 +114,44 @@ especificación).
 
 ### Caja negra
 
-| ID    | Prueba                              | Técnica                                    | Resultado                            |
-| ----- | ----------------------------------- | ------------------------------------------ | ------------------------------------ |
-| CN-01 | Límites de carga                    | Partición de equivalencia y valores límite | PASA (15/15)                         |
-| CN-02 | Acceso y cuentas                    | Valores límite y transición de estados     | PASA (32/32)                         |
-| CN-03 | Tabla de decisión de relaciones     | Tabla de decisión                          | PASA (9/9)                           |
-| CN-04 | E2E en navegador (Playwright)       | Pruebas de extremo a extremo               | PASA (23/23)                         |
-| CN-05 | Contrato OpenAPI                    | Pruebas de contrato                        | OBSERVADO (79/80; 74/74 operaciones) |
-| CN-06 | Rendimiento                         | Carga, concurrencia y escalabilidad        | PASA (5/5)                           |
-| CN-07 | Seguridad                           | Pruebas basadas en riesgos (OWASP)         | OBSERVADO (30/31, 0 fallan)          |
-| CN-08 | CSV regionales y codificaciones     | Partición de equivalencia                  | PASA (12/12)                         |
-| CN-09 | Excel: selección de hoja            | Partición y tabla de decisión              | PASA (10/10)                         |
-| CN-10 | Métricas del Dataset contra oráculo | Oráculo independiente                      | PASA (52/52)                         |
-| CN-11 | Integridad de descargas             | Huellas SHA-256 e ida y vuelta             | PASA (13/13)                         |
-| CN-12 | Estadística contra SciPy            | Oráculo de referencia                      | PASA (133/133)                       |
+| ID    | Prueba                                          | Técnica                                                        | Resultado                            |
+| ----- | ----------------------------------------------- | -------------------------------------------------------------- | ------------------------------------ |
+| CN-01 | Límites de carga                                | Partición de equivalencia y valores límite                     | PASA (15/15)                         |
+| CN-02 | Acceso y cuentas                                | Valores límite y transición de estados                         | PASA (32/32)                         |
+| CN-03 | Tabla de decisión de relaciones                 | Tabla de decisión                                              | PASA (9/9)                           |
+| CN-04 | E2E en navegador (Playwright)                   | Pruebas de extremo a extremo                                   | PASA (23/23)                         |
+| CN-05 | Contrato OpenAPI                                | Pruebas de contrato                                            | OBSERVADO (79/80; 74/74 operaciones) |
+| CN-06 | Rendimiento                                     | Carga, concurrencia y escalabilidad                            | PASA (5/5)                           |
+| CN-07 | Seguridad                                       | Pruebas basadas en riesgos (OWASP)                             | OBSERVADO (30/31, 0 fallan)          |
+| CN-08 | CSV regionales y codificaciones                 | Partición de equivalencia                                      | PASA (12/12)                         |
+| CN-09 | Excel: selección de hoja                        | Partición y tabla de decisión                                  | PASA (10/10)                         |
+| CN-10 | Métricas del Dataset contra oráculo             | Oráculo independiente                                          | PASA (52/52)                         |
+| CN-11 | Integridad de descargas                         | Huellas SHA-256 e ida y vuelta                                 | PASA (13/13)                         |
+| CN-12 | Estadística contra SciPy                        | Oráculo de referencia                                          | PASA (133/133)                       |
+| CN-13 | Determinismo: mismo archivo, mismo resultado    | Repetición desde cero y comparación con una referencia         | PASA (4/4)                           |
+| CN-14 | Relaciones entre tablas en bases públicas       | Oráculo externo (claves foráneas publicadas de cada base)      | OBSERVADO (10/12)                    |
+| CN-15 | Hallazgos falsos y efectos reales               | Datos sintéticos con respuesta conocida e intervalos de Wilson | OBSERVADO (5/6)                      |
+| CN-16 | Recuperación ante caídas a mitad de un análisis | Inyección de fallos (corte brusco de procesos)                 | OBSERVADO (11/14)                    |
+| CN-17 | Copia de seguridad y restauración               | Ida y vuelta completa en un servidor desechable                | PASA (7/7)                           |
+| CN-18 | Peticiones simultáneas e idempotencia           | Pruebas de condiciones de carrera                              | PASA (9/9)                           |
 
 ### Caja blanca
 
-| ID    | Prueba                            | Técnica                                    | Resultado                   |
-| ----- | --------------------------------- | ------------------------------------------ | --------------------------- |
-| CB-01 | Cobertura del backend             | Cobertura de sentencias y ramas            | PASA (92,73 % / 81,10 %)    |
-| CB-02 | Caminos básicos                   | McCabe, V(G) y caminos independientes      | PASA (21/21, 100 %)         |
-| CB-03 | MC/DC de destinos de bases        | Cobertura de condición/decisión modificada | PASA (28/28)                |
-| CB-04 | Bucles y flujo de datos           | Pruebas de bucles y def-uso                | PASA (18/18)                |
-| CB-05 | Análisis estático                 | ruff, mypy, eslint, tsc y complejidad      | PASA (0 incidencias)        |
-| CB-06 | Reglas de arquitectura            | Análisis de dependencias (AST)             | PASA (17/17, 0 ciclos)      |
-| CB-07 | Pruebas de mutación               | Mutación (operadores AST propios)          | PASA (100 % efectivo)       |
-| CB-08 | Pruebas basadas en propiedades    | Hypothesis (3 600 ejemplos)                | PASA (12/12)                |
-| CB-09 | Cobertura de códigos de error     | Cobertura de condiciones de error          | OBSERVADO (46,9 % / 56,6 %) |
-| CB-10 | Migraciones de base de datos      | Ida y vuelta e inmutabilidad               | PASA                        |
-| CB-11 | Seguridad estática y dependencias | bandit, pip-audit, npm audit               | OBSERVADO                   |
+| ID    | Prueba                                           | Técnica                                              | Resultado                   |
+| ----- | ------------------------------------------------ | ---------------------------------------------------- | --------------------------- |
+| CB-01 | Cobertura del backend                            | Cobertura de sentencias y ramas                      | PASA (92,73 % / 81,10 %)    |
+| CB-02 | Caminos básicos                                  | McCabe, V(G) y caminos independientes                | PASA (21/21, 100 %)         |
+| CB-03 | MC/DC de destinos de bases                       | Cobertura de condición/decisión modificada           | PASA (28/28)                |
+| CB-04 | Bucles y flujo de datos                          | Pruebas de bucles y def-uso                          | PASA (18/18)                |
+| CB-05 | Análisis estático                                | ruff, mypy, eslint, tsc y complejidad                | PASA (0 incidencias)        |
+| CB-06 | Reglas de arquitectura                           | Análisis de dependencias (AST)                       | PASA (17/17, 0 ciclos)      |
+| CB-07 | Pruebas de mutación                              | Mutación (operadores AST propios)                    | PASA (100 % efectivo)       |
+| CB-08 | Pruebas basadas en propiedades                   | Hypothesis (3 600 ejemplos)                          | PASA (12/12)                |
+| CB-09 | Cobertura de códigos de error                    | Cobertura de condiciones de error                    | OBSERVADO (46,9 % / 56,6 %) |
+| CB-10 | Migraciones de base de datos                     | Ida y vuelta e inmutabilidad                         | PASA                        |
+| CB-11 | Seguridad estática y dependencias                | bandit, pip-audit, npm audit                         | OBSERVADO                   |
+| CB-12 | Exactitud del motor de consultas                 | Oráculo independiente (fracciones exactas de Python) | PASA (36/36)                |
+| CB-13 | La IA inventa cifras: verificación de sus textos | Respuestas hostiles de un proveedor de IA simulado   | OBSERVADO (27/30)           |
 
 ### Preparación (una sola vez)
 

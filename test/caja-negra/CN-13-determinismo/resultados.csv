@@ -1,0 +1,5 @@
+caso,descripcion,esperado,obtenido,resultado
+D01,Análisis completos idénticos en las dos pasadas y a la referencia,0 diferencias,"17 análisis, 0 diferencias",PASA
+D02,Efectos sembrados que se encuentran,todos,21/21,PASA
+D03,Condiciones de caja negra por la API,todos,54/54,PASA
+D04,Caminos de caja blanca,todos,59/59,PASA

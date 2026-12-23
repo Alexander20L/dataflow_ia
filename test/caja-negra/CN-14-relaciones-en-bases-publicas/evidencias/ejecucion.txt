@@ -1,0 +1,38 @@
+chinook {'tablas': 11, 'columnas': 64, 'filas': 15607, 'relaciones_verdaderas': 11, 'segundos_regla': 0.09}
+  sistema       VP   9 FP    0 FN   2  P 1.0  R 0.818  F1 0.900
+  declaradas    VP  10 FP    0 FN   1  P 1.0  R 0.909  F1 0.952
+  solo_nombre   VP   9 FP   22 FN   2  P 0.2903225806451613  R 0.818  F1 0.429
+  solo_valores  VP  10 FP   92 FN   1  P 0.09803921568627451  R 0.909  F1 0.177
+  sin_prefijo   VP   9 FP    0 FN   2  P 1.0  R 0.818  F1 0.900
+northwind {'tablas': 11, 'columnas': 84, 'filas': 3308, 'relaciones_verdaderas': 11, 'segundos_regla': 0.06}
+  sistema       VP   9 FP    0 FN   2  P 1.0  R 0.818  F1 0.900
+  declaradas    VP  10 FP    0 FN   1  P 1.0  R 0.909  F1 0.952
+  solo_nombre   VP   9 FP   27 FN   2  P 0.25  R 0.818  F1 0.383
+  solo_valores  VP  10 FP   33 FN   1  P 0.23255813953488372  R 0.909  F1 0.370
+  sin_prefijo   VP   9 FP    0 FN   2  P 1.0  R 0.818  F1 0.900
+tpch {'tablas': 8, 'columnas': 61, 'filas': 86805, 'relaciones_verdaderas': 9, 'segundos_regla': 0.469}
+  sistema       VP   0 FP    0 FN   9  P None  R 0.000  F1 0.000
+  declaradas    VP   9 FP    0 FN   0  P 1.0  R 1.000  F1 1.000
+  solo_nombre   VP   0 FP    0 FN   9  P None  R 0.000  F1 0.000
+  solo_valores  VP   9 FP   16 FN   0  P 0.36  R 1.000  F1 0.529
+  sin_prefijo   VP   9 FP    0 FN   0  P 1.0  R 1.000  F1 1.000
+tpcds {'tablas': 24, 'columnas': 425, 'filas': 1335485, 'relaciones_verdaderas': 107, 'segundos_regla': 3.137}
+  sistema       VP   0 FP    0 FN 107  P None  R 0.000  F1 0.000
+  declaradas    VP 103 FP    0 FN   4  P 1.0  R 0.963  F1 0.981
+  solo_nombre   VP   0 FP    0 FN 107  P None  R 0.000  F1 0.000
+  solo_valores  VP 103 FP  963 FN   4  P 0.09662288930581614  R 0.963  F1 0.176
+  sin_prefijo   VP  34 FP    1 FN  73  P 0.9714285714285714  R 0.318  F1 0.479
+R1a   northwind: relaciones inventadas                                       0                                                                      PASA
+R1b   northwind: relaciones detectadas sin claves declaradas                 9/11 (F1 0.900)                                                        PASA
+R1c   northwind: relaciones aceptadas con claves declaradas                  10/11, 0 falsas                                                        PASA
+R2a   chinook: relaciones inventadas                                         0                                                                      PASA
+R2b   chinook: relaciones detectadas sin claves declaradas                   9/11 (F1 0.900)                                                        PASA
+R2c   chinook: relaciones aceptadas con claves declaradas                    10/11, 0 falsas                                                        PASA
+R3a   tpch: relaciones inventadas                                            0                                                                      PASA
+R3b   tpch: relaciones detectadas sin claves declaradas                      0/9 (F1 0.000)                                                         OBSERVADO
+R3c   tpch: relaciones aceptadas con claves declaradas                       9/9, 0 falsas                                                          PASA
+R4a   tpcds: relaciones inventadas                                           0                                                                      PASA
+R4b   tpcds: relaciones detectadas sin claves declaradas                     0/107 (F1 0.000)                                                       OBSERVADO
+R4c   tpcds: relaciones aceptadas con claves declaradas                      103/107, 0 falsas                                                      PASA
+CN-14: 10/12 ┬À OBSERVADO
+exit=0; duracion_s=110

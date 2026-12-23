@@ -1,0 +1,17 @@
+{
+  "prueba": "CN-16",
+  "fecha": "2026-12-23",
+  "casos": 14,
+  "casos_que_pasan": 11,
+  "trabajos_cortados": 4,
+  "tipos_cortados": [
+    "csv_import",
+    "comprehension",
+    "exploration",
+    "automatic_report"
+  ],
+  "peor_recuperacion_s": 120,
+  "recuperados": "3/6",
+  "incompletos": ["comprehension-0", "exploration-0", "automatic_report-1"],
+  "veredicto": "OBSERVADO"
+}

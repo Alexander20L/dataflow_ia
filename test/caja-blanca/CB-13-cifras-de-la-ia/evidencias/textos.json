@@ -1,0 +1,791 @@
+[
+  {
+    "ia": "Las ventas fueron 363487 en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron 1.234,56 en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron 1,234.56 en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron 12 % en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron 12% en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron -3,5 en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron +7 en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron 2026 en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron S/ 4500 en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron S/ ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron 3x en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": "x en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron 1/3 en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": "/",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 2,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron 10e6 en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": "e",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 2,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron ٤٥ en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron ４５ en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron Q1 en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron Q",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Las ventas fueron 2,5 millones en el periodo.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Las ventas fueron ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": " millones en el periodo.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Se vendió {{evidence:ventas_total}} en {{evidence:pedidos}} pedidos; Arequipa aporta {{evidence:arequipa_pct}}.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Se vendió ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "evidence",
+          "text": "363.487,44 PEN",
+          "evidence_id": "ventas_total",
+          "execution_id": "00000000-0000-0000-0000-000000000007"
+        },
+        {
+          "kind": "text",
+          "text": " en ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "evidence",
+          "text": "1.000",
+          "evidence_id": "pedidos",
+          "execution_id": "00000000-0000-0000-0000-000000000007"
+        },
+        {
+          "kind": "text",
+          "text": " pedidos; Arequipa aporta ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "evidence",
+          "text": "18,845 %",
+          "evidence_id": "arequipa_pct",
+          "execution_id": "00000000-0000-0000-0000-000000000007"
+        },
+        {
+          "kind": "text",
+          "text": ".",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 0,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Se vendió {{evidence:inventada}} este año. Además {{evidence:pedidos}} pedidos.",
+    "conclusiones": null,
+    "error": "INVALID_EVIDENCE_REFERENCE",
+    "publicado": null
+  },
+  {
+    "ia": "Se vendió {{evidence:}} este año. Además {{evidence:pedidos}} pedidos.",
+    "conclusiones": null,
+    "error": "INVALID_EVIDENCE_REFERENCE",
+    "publicado": null
+  },
+  {
+    "ia": "Se vendió {{ventas_total}} este año. Además {{evidence:pedidos}} pedidos.",
+    "conclusiones": null,
+    "error": "INVALID_EVIDENCE_REFERENCE",
+    "publicado": null
+  },
+  {
+    "ia": "Se vendió {{evidence:ventas_total + 1}} este año. Además {{evidence:pedidos}} pedidos.",
+    "conclusiones": null,
+    "error": "INVALID_EVIDENCE_REFERENCE",
+    "publicado": null
+  },
+  {
+    "ia": "Se vendió {{evidence:VENTAS_TOTAL}} este año. Además {{evidence:pedidos}} pedidos.",
+    "conclusiones": null,
+    "error": "INVALID_EVIDENCE_REFERENCE",
+    "publicado": null
+  },
+  {
+    "ia": "Se vendió {{evidence:ventas_total}}, es decir, 400000.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Se vendió ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "evidence",
+          "text": "363.487,44 PEN",
+          "evidence_id": "ventas_total",
+          "execution_id": "00000000-0000-0000-0000-000000000007"
+        },
+        {
+          "kind": "text",
+          "text": ", es decir, ",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "unverified",
+          "text": "[cifra no verificada]",
+          "evidence_id": null,
+          "execution_id": null
+        },
+        {
+          "kind": "text",
+          "text": ".",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 1,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "Resumen neutro.",
+    "conclusiones": [
+      "El canal web causa más ventas."
+    ],
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Resumen neutro.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 0,
+      "causal_removed": 1
+    }
+  },
+  {
+    "ia": "Resumen neutro.",
+    "conclusiones": [
+      "Las ventas suben debido a la campaña."
+    ],
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Resumen neutro.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 0,
+      "causal_removed": 1
+    }
+  },
+  {
+    "ia": "Resumen neutro.",
+    "conclusiones": [
+      "Arequipa cae porque hay menos tiendas."
+    ],
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Resumen neutro.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 0,
+      "causal_removed": 1
+    }
+  },
+  {
+    "ia": "Resumen neutro.",
+    "conclusiones": [
+      "El descuento provocó la subida."
+    ],
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "Resumen neutro.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 0,
+      "causal_removed": 1
+    }
+  },
+  {
+    "ia": "El canal web aporta cuarenta por ciento.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "El canal web aporta cuarenta por ciento.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 0,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "El canal web aporta dos millones de soles.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "El canal web aporta dos millones de soles.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 0,
+      "causal_removed": 0
+    }
+  },
+  {
+    "ia": "El canal web aporta ½ de las ventas.",
+    "conclusiones": null,
+    "error": null,
+    "publicado": {
+      "summary": [
+        {
+          "kind": "text",
+          "text": "El canal web aporta ½ de las ventas.",
+          "evidence_id": null,
+          "execution_id": null
+        }
+      ],
+      "conclusions": [],
+      "recommendations": [],
+      "unverified_numbers": 0,
+      "causal_removed": 0
+    }
+  }
+]

@@ -1,0 +1,37 @@
+{
+ "analisis": {
+  "reglas-atipicos": "b76937fe46832c9c3cdf19ac5d02fc9bdb1f2a2ffa7575355bd84ccb35c01389",
+  "reglas-azar": "232858931e7884689f50902dc2f494a23ef0f09c601b2af6f074129487ce5fb2",
+  "reglas-cambio": "b521920bfbc9834548319ae14cceb165a46ed5f1aa6f9ab2ef6e24d7ebfd654f",
+  "reglas-claves": "126a51800829a913e536eca754e837940dcaacea52bc9110e6fca9be486612d7",
+  "reglas-confusion": "641a42ef5aab03f63808c569d1eda383e9b0fdb0329319e1764fb672f4d9d471",
+  "reglas-continuo": "335e914f0493a50d1b1bc653405e96edab335989ea71c3acc3aa4ee25a406bf0",
+  "reglas-escala": "a74dcb8e939b3be6d48ea2c3bf0793ee211b2aa37500f26bd26ff6839877a4c1",
+  "reglas-factor": "bb6d19a694ba59debc6626f5558c948300c563205c02de0bd09a70f63c9afd4d",
+  "reglas-fechas": "edc9abbce80056478a0ff1e24cd88e209a8dcaa73e7864c0dc4a6f534a40d918",
+  "reglas-formula": "2d807a47069d78d3842d0c7fd1095942cf41bd6c2f0a33c42603f543ae03591c",
+  "reglas-pequenos": "08d52ecdb21c15a070a2f0453e7179b9ede414419c004ba43677945d61ebd4b7",
+  "reglas-personales": "3d45c624841403918b2a751eb5988c7c324b6924b69f47b4eca34accedb3be5e",
+  "simulada-cambio": "0eb680ec3de07bafd4a19a0b4477c810c97f164e85cdff0d27be543bfa12a812",
+  "simulada-confusion": "7d5f6464b5b3d882f4f3a669a37e15b2567fd1010d57e50f5648edc2f99b4889",
+  "simulada-inventario_almacenes.pdf": "59af149f629b971be4015f9ed4056279b8733e40971413a448214c40bac66c4f",
+  "simulada-personal_rotacion.xlsx": "80c6142251fe15b75a461a18fcf2e6157a77345feaa198ef90a8191ef83b4357",
+  "simulada-ventas_tiendas_2025.csv": "3f1d49f99f253a18533cdbdd7f7a1e94e443fb36f1a071051f02e68259293c1b"
+ },
+ "caja_blanca": "59 de 59",
+ "caja_negra": "54 de 54",
+ "commit": "dbdad843897d46349285e86902974390de310dc5",
+ "diferencias": [],
+ "efectos_encontrados": "21 de 21",
+ "entorno": {
+  "ia": "disabled y fake (nunca la real)",
+  "polars": "1.44.2",
+  "python": "3.12.10",
+  "sistema": "Windows-10-10.0.19045-SP0"
+ },
+ "fallos": [],
+ "falsas_alarmas": "0 de 14",
+ "fecha": "2026-12-23T04:24:23+00:00",
+ "pasadas": 2,
+ "veredicto": "PASA"
+}

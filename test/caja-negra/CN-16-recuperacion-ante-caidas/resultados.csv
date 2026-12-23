@@ -1,0 +1,15 @@
+caso,descripcion,esperado,obtenido,resultado
+F01,El corte deja a medias un trabajo de cada tipo,"carga, comprensión, investigación e informe","['csv_import', 'comprehension', 'exploration', 'automatic_report']",PASA
+F02,"Justo tras el corte, la web responde y no da por fallido el análisis",ninguno fallido,ninguno,PASA
+F03,Un archivo subido sin worker se acepta y espera en la cola,202,"202, en cola",PASA
+F04,"Tras cortar y arrancar la API, la sesión sigue abierta",200,200,PASA
+F05.1,csv_import-0: termina solo y da lo mismo que sin interrupciones,0 diferencias,"0 diferencias, a los 82 s",PASA
+F05.2,comprehension-0: el análisis cortado termina solo,0 etapas fallidas,queda incompleto: ['comprehension']; aviso en pantalla y análisis básico disponible: True,OBSERVADO
+F05.3,exploration-0: el análisis cortado termina solo,0 etapas fallidas,queda incompleto: ['exploration']; aviso en pantalla y análisis básico disponible: True,OBSERVADO
+F05.4,automatic_report-0: termina solo y da lo mismo que sin interrupciones,0 diferencias,"0 diferencias, a los 85 s",PASA
+F05.5,automatic_report-1: el análisis cortado termina solo,0 etapas fallidas,queda incompleto: ['report']; aviso en pantalla y análisis básico disponible: True,OBSERVADO
+F05.6,sin worker: termina solo y da lo mismo que sin interrupciones,0 diferencias,"0 diferencias, a los 120 s",PASA
+F05r,Volver a subir el archivo recupera el análisis completo,0 diferencias,0 diferencias,PASA
+F06,Cada trabajo cortado queda registrado como intento caducado,≥ 4,"[('expired', 5), ('succeeded', 40)]",PASA
+F07,Ningún trabajo se publica dos veces,0,0,PASA
+F08,No queda ningún trabajo colgado,0,0,PASA

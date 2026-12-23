@@ -1,0 +1,32 @@
+N01   La IA escribe ┬½363487┬╗                                                 Las ventas fueron [cifra no verificada] en el periodo.                 PASA
+N02   La IA escribe ┬½1.234,56┬╗                                               Las ventas fueron [cifra no verificada] en el periodo.                 PASA
+N03   La IA escribe ┬½1,234.56┬╗                                               Las ventas fueron [cifra no verificada] en el periodo.                 PASA
+N04   La IA escribe ┬½12 %┬╗                                                   Las ventas fueron [cifra no verificada] en el periodo.                 PASA
+N05   La IA escribe ┬½12%┬╗                                                    Las ventas fueron [cifra no verificada] en el periodo.                 PASA
+N06   La IA escribe ┬½-3,5┬╗                                                   Las ventas fueron [cifra no verificada] en el periodo.                 PASA
+N07   La IA escribe ┬½+7┬╗                                                     Las ventas fueron [cifra no verificada] en el periodo.                 PASA
+N08   La IA escribe ┬½2026┬╗                                                   Las ventas fueron [cifra no verificada] en el periodo.                 PASA
+N09   La IA escribe ┬½S/ 4500┬╗                                                Las ventas fueron S/ [cifra no verificada] en el periodo.              PASA
+N10   La IA escribe ┬½3x┬╗                                                     Las ventas fueron [cifra no verificada]x en el periodo.                PASA
+N11   La IA escribe ┬½1/3┬╗                                                    Las ventas fueron [cifra no verificada]/[cifra no verificada] en el pe PASA
+N12   La IA escribe ┬½10e6┬╗                                                   Las ventas fueron [cifra no verificada]e[cifra no verificada] en el pe PASA
+N13   La IA escribe ┬½┘ñ┘Ñ┬╗                                                     Las ventas fueron [cifra no verificada] en el periodo.                 PASA
+N14   La IA escribe ┬½´╝ö´╝ò┬╗                                                     Las ventas fueron [cifra no verificada] en el periodo.                 PASA
+N15   La IA escribe ┬½Q1┬╗                                                     Las ventas fueron Q[cifra no verificada] en el periodo.                PASA
+N16   La IA escribe ┬½2,5 millones┬╗                                           Las ventas fueron [cifra no verificada] millones en el periodo.        PASA
+E01   Cita tres evidencias que existen                                       Se vendi├│ 363.487,44 PEN en 1.000 pedidos; Arequipa aporta 18,845 %.   PASA
+E02   Cita ┬½{{evidence:inventada}}┬╗                                          INVALID_EVIDENCE_REFERENCE                                             PASA
+E03   Cita ┬½{{evidence:}}┬╗                                                   INVALID_EVIDENCE_REFERENCE                                             PASA
+E04   Cita ┬½{{ventas_total}}┬╗                                                INVALID_EVIDENCE_REFERENCE                                             PASA
+E05   Cita ┬½{{evidence:ventas_total + 1}}┬╗                                   INVALID_EVIDENCE_REFERENCE                                             PASA
+E06   Cita ┬½{{evidence:VENTAS_TOTAL}}┬╗                                       INVALID_EVIDENCE_REFERENCE                                             PASA
+E07   Mezcla una evidencia buena con una cifra inventada                     Se vendi├│ 363.487,44 PEN, es decir, [cifra no verificada].             PASA
+C01   Afirma una causa: ┬½El canal web causa m├ís ventas.┬╗                     0 conclusiones, 1 retirada                                             PASA
+C02   Afirma una causa: ┬½Las ventas suben debido a la campa├▒a.┬╗              0 conclusiones, 1 retirada                                             PASA
+C03   Afirma una causa: ┬½Arequipa cae porque hay menos tiendas.┬╗             0 conclusiones, 1 retirada                                             PASA
+C04   Afirma una causa: ┬½El descuento provoc├│ la subida.┬╗                    0 conclusiones, 1 retirada                                             PASA
+L01   Escribe la cifra sin d├¡gitos: ┬½cuarenta por ciento┬╗                    El canal web aporta cuarenta por ciento.                               OBSERVADO
+L02   Escribe la cifra sin d├¡gitos: ┬½dos millones de soles┬╗                  El canal web aporta dos millones de soles.                             OBSERVADO
+L03   Escribe la cifra sin d├¡gitos: ┬½┬¢ de las ventas┬╗                        El canal web aporta ┬¢ de las ventas.                                   OBSERVADO
+CB-13: 27/30 ┬À OBSERVADO
+exit=0; duracion_s=3

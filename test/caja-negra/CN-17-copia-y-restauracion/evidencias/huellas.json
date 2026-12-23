@@ -1,0 +1,44 @@
+{
+  "ventas_tiendas_2025.csv": {
+    "original": [
+      "210a72be5572505b7cc91b6a6c2318ea8fd3372a1dad3d1f38b9ce4e934edc4a",
+      "210a72be5572505b7cc91b6a6c2318ea8fd3372a1dad3d1f38b9ce4e934edc4a"
+    ],
+    "export.csv": [
+      "210a72be5572505b7cc91b6a6c2318ea8fd3372a1dad3d1f38b9ce4e934edc4a",
+      "210a72be5572505b7cc91b6a6c2318ea8fd3372a1dad3d1f38b9ce4e934edc4a"
+    ],
+    "report.pdf": [
+      "d45e16d6532df77053c0e3e61419256476170beae2611a6f8ac6e9c8c5c632f4",
+      "d45e16d6532df77053c0e3e61419256476170beae2611a6f8ac6e9c8c5c632f4"
+    ]
+  },
+  "personal_rotacion.xlsx": {
+    "original": [
+      "2aec3a1e0f3b515d4000c09b8431b5f3703031e258e572dc347599d42c1aa6ae",
+      "2aec3a1e0f3b515d4000c09b8431b5f3703031e258e572dc347599d42c1aa6ae"
+    ],
+    "export.csv": [
+      "ad766c1830c31ae9ac8e53f4f639a0f8d9e774aff6ad05d89b77061c2f72c7d7",
+      "ad766c1830c31ae9ac8e53f4f639a0f8d9e774aff6ad05d89b77061c2f72c7d7"
+    ],
+    "report.pdf": [
+      "8e2b4ba9b4fadd33caee8dd0c59c21c1c99db6182995cb8442f0961d7775653d",
+      "8e2b4ba9b4fadd33caee8dd0c59c21c1c99db6182995cb8442f0961d7775653d"
+    ]
+  },
+  "inventario_almacenes.pdf": {
+    "original": [
+      "d638050cbe1e7b6694a47128da71c02a9d01c9225d1797d0569518af763cfbfe",
+      "d638050cbe1e7b6694a47128da71c02a9d01c9225d1797d0569518af763cfbfe"
+    ],
+    "export.csv": [
+      "e9c60e04c40ebc5837c948de2b4b9bf7a922f24a71028acab10f549e93178549",
+      "e9c60e04c40ebc5837c948de2b4b9bf7a922f24a71028acab10f549e93178549"
+    ],
+    "report.pdf": [
+      "cc2666e1068623be88495d89f813440ae8a9e70fe4993c644e470fa87953bbe8",
+      "cc2666e1068623be88495d89f813440ae8a9e70fe4993c644e470fa87953bbe8"
+    ]
+  }
+}

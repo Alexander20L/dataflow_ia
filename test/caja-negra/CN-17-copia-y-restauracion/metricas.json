@@ -1,0 +1,13 @@
+{
+  "prueba": "CN-17",
+  "fecha": "2026-12-23",
+  "casos": 7,
+  "casos_que_pasan": 7,
+  "tablas": 60,
+  "filas": 260,
+  "objetos": 39,
+  "copia_kib": 225,
+  "segundos_copia": 0.6,
+  "segundos_restauracion": 2.6,
+  "veredicto": "PASA"
+}

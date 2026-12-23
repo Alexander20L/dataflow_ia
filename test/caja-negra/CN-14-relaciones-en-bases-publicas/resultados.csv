@@ -1,0 +1,13 @@
+caso,descripcion,esperado,obtenido,resultado
+R1a,northwind: relaciones inventadas,0,0,PASA
+R1b,northwind: relaciones detectadas sin claves declaradas,"recall ≥ 0,80",9/11 (F1 0.900),PASA
+R1c,northwind: relaciones aceptadas con claves declaradas,"recall ≥ 0,80 y 0 falsas","10/11, 0 falsas",PASA
+R2a,chinook: relaciones inventadas,0,0,PASA
+R2b,chinook: relaciones detectadas sin claves declaradas,"recall ≥ 0,80",9/11 (F1 0.900),PASA
+R2c,chinook: relaciones aceptadas con claves declaradas,"recall ≥ 0,80 y 0 falsas","10/11, 0 falsas",PASA
+R3a,tpch: relaciones inventadas,0,0,PASA
+R3b,tpch: relaciones detectadas sin claves declaradas,"recall ≥ 0,80",0/9 (F1 0.000),OBSERVADO
+R3c,tpch: relaciones aceptadas con claves declaradas,"recall ≥ 0,80 y 0 falsas","9/9, 0 falsas",PASA
+R4a,tpcds: relaciones inventadas,0,0,PASA
+R4b,tpcds: relaciones detectadas sin claves declaradas,"recall ≥ 0,80",0/107 (F1 0.000),OBSERVADO
+R4c,tpcds: relaciones aceptadas con claves declaradas,"recall ≥ 0,80 y 0 falsas","103/107, 0 falsas",PASA

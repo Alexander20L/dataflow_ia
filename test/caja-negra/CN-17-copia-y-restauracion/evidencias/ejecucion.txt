@@ -1,0 +1,9 @@
+B01   Todas las tablas vuelven con las mismas filas                          60 tablas, 260 filas, 0 distintas                                      PASA
+B02   La cuenta entra con su contrase├▒a de siempre                           200                                                                    PASA
+B03   ventas_tiendas_2025.csv: an├ílisis, original, CSV e informe id├®nticos   4/4 ['publicado', 'original', 'export.csv', 'report.pdf']              PASA
+B04   personal_rotacion.xlsx: an├ílisis, original, CSV e informe id├®nticos    4/4 ['publicado', 'original', 'export.csv', 'report.pdf']              PASA
+B05   inventario_almacenes.pdf: an├ílisis, original, CSV e informe id├®nticos  4/4 ['publicado', 'original', 'export.csv', 'report.pdf']              PASA
+B06   El sistema restaurado analiza un archivo nuevo                         5/5 {'analysis': 'done', 'comprehension': 'done', 'exploration': 'done PASA
+B07   Restaurar encima de una base con cambios vuelve al momento de la copia 0 distintas; 404                                                       PASA
+CN-17: 7/7 ┬À PASA
+exit=0; duracion_s=100

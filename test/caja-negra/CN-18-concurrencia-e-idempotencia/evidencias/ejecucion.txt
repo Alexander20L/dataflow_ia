@@ -1,0 +1,11 @@
+C01   20 env├¡os simult├íneos del mismo archivo con la misma clave             {202: 20}, 1 versi├│n                                                   PASA
+C02   Ninguno de esos env├¡os da error del servidor                           0                                                                      PASA
+C03   La misma clave con otro contenido se rechaza                           409 IDEMPOTENCY_CONFLICT                                               PASA
+C04   5 rondas de 10 ediciones simult├íneas: s├│lo una gana                    5 guardadas, 45 con 409, 0 con otro c├│digo                             PASA
+C04b  El nombre guardado es el de la ├║nica edici├│n aceptada                  5/5                                                                    PASA
+C05   8 registros simult├íneos con el mismo correo                            {201: 1, 409: 7}, 1 cuenta                                             PASA
+C06   10 archivos subidos a la vez se aceptan                                10                                                                     PASA
+C07   Los diez terminan y sus resultados son id├®nticos entre s├¡              0 etapas fallidas, 0 distintos                                         PASA
+C08   Con tres workers, ning├║n trabajo se toma dos veces                     0                                                                      PASA
+CN-18: 9/9 ┬À PASA
+exit=0; duracion_s=116
