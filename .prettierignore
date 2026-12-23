@@ -30,3 +30,4 @@ test/evaluacion/
 test/determinismo/datos/
 test/determinismo/referencia/
 test/determinismo/evidencias/
+test/antecedentes/resultados/

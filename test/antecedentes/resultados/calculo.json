@@ -1,0 +1,297 @@
+{
+ "resumen": {
+  "50": "12/12",
+  "200": "12/12",
+  "1000": "12/12"
+ },
+ "filas": [
+  {
+   "filas": 50,
+   "pregunta": "p01",
+   "texto": "¿Cuántas ventas (filas) hay?",
+   "valor": "50",
+   "verdad": 50.0,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p02",
+   "texto": "¿Cuál es la suma de total?",
+   "valor": "18230.32",
+   "verdad": 18230.32,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p03",
+   "texto": "¿Cuál es el promedio de total?",
+   "valor": "364.606400",
+   "verdad": 364.6064,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p04",
+   "texto": "¿Cuál es la mediana de total?",
+   "valor": "212.15",
+   "verdad": 212.15,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p05",
+   "texto": "¿Cuál es la suma de total de la región Arequipa?",
+   "valor": "2410.61",
+   "verdad": 2410.61,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p06",
+   "texto": "¿Cuál es el promedio de total del canal Web?",
+   "valor": "464.042000",
+   "verdad": 464.042,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p07",
+   "texto": "¿Cuántas ventas hay de la categoría Hogar?",
+   "valor": "8",
+   "verdad": 8.0,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p08",
+   "texto": "¿Cuántas unidades (suma de cantidad) vendió el producto con más unidades?",
+   "valor": "22",
+   "verdad": 22.0,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p09",
+   "texto": "¿Cuál es la suma de total de marzo de 2025?",
+   "valor": "1332.68",
+   "verdad": 1332.68,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p10",
+   "texto": "¿Cuál es la mediana de total de la categoría Hogar?",
+   "valor": "234.195",
+   "verdad": 234.195,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p11",
+   "texto": "¿Cuál es la suma de total de la región Arequipa en el canal Tienda?",
+   "valor": "1591.13",
+   "verdad": 1591.13,
+   "correcta": true
+  },
+  {
+   "filas": 50,
+   "pregunta": "p12",
+   "texto": "¿Cuál es la suma de total dividida entre la suma de cantidad?",
+   "valor": "130.216571",
+   "verdad": 130.21657142857143,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p01",
+   "texto": "¿Cuántas ventas (filas) hay?",
+   "valor": "200",
+   "verdad": 200.0,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p02",
+   "texto": "¿Cuál es la suma de total?",
+   "valor": "68631.27",
+   "verdad": 68631.27,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p03",
+   "texto": "¿Cuál es el promedio de total?",
+   "valor": "343.156350",
+   "verdad": 343.15635,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p04",
+   "texto": "¿Cuál es la mediana de total?",
+   "valor": "226.88",
+   "verdad": 226.88,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p05",
+   "texto": "¿Cuál es la suma de total de la región Arequipa?",
+   "valor": "11789.71",
+   "verdad": 11789.71,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p06",
+   "texto": "¿Cuál es el promedio de total del canal Web?",
+   "valor": "434.877288",
+   "verdad": 434.87728813559323,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p07",
+   "texto": "¿Cuántas ventas hay de la categoría Hogar?",
+   "valor": "50",
+   "verdad": 50.0,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p08",
+   "texto": "¿Cuántas unidades (suma de cantidad) vendió el producto con más unidades?",
+   "valor": "55",
+   "verdad": 55.0,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p09",
+   "texto": "¿Cuál es la suma de total de marzo de 2025?",
+   "valor": "3408.46",
+   "verdad": 3408.46,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p10",
+   "texto": "¿Cuál es la mediana de total de la categoría Hogar?",
+   "valor": "239.57",
+   "verdad": 239.57,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p11",
+   "texto": "¿Cuál es la suma de total de la región Arequipa en el canal Tienda?",
+   "valor": "4898.83",
+   "verdad": 4898.83,
+   "correcta": true
+  },
+  {
+   "filas": 200,
+   "pregunta": "p12",
+   "texto": "¿Cuál es la suma de total dividida entre la suma de cantidad?",
+   "valor": "119.775340",
+   "verdad": 119.77534031413613,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p01",
+   "texto": "¿Cuántas ventas (filas) hay?",
+   "valor": "1000",
+   "verdad": 1000.0,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p02",
+   "texto": "¿Cuál es la suma de total?",
+   "valor": "363487.44",
+   "verdad": 363487.44,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p03",
+   "texto": "¿Cuál es el promedio de total?",
+   "valor": "363.487440",
+   "verdad": 363.48744,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p04",
+   "texto": "¿Cuál es la mediana de total?",
+   "valor": "219.34",
+   "verdad": 219.34,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p05",
+   "texto": "¿Cuál es la suma de total de la región Arequipa?",
+   "valor": "68499.04",
+   "verdad": 68499.04,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p06",
+   "texto": "¿Cuál es el promedio de total del canal Web?",
+   "valor": "443.933082",
+   "verdad": 443.93308243727597,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p07",
+   "texto": "¿Cuántas ventas hay de la categoría Hogar?",
+   "valor": "253",
+   "verdad": 253.0,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p08",
+   "texto": "¿Cuántas unidades (suma de cantidad) vendió el producto con más unidades?",
+   "valor": "216",
+   "verdad": 216.0,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p09",
+   "texto": "¿Cuál es la suma de total de marzo de 2025?",
+   "valor": "22442.69",
+   "verdad": 22442.69,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p10",
+   "texto": "¿Cuál es la mediana de total de la categoría Hogar?",
+   "valor": "281.01",
+   "verdad": 281.01,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p11",
+   "texto": "¿Cuál es la suma de total de la región Arequipa en el canal Tienda?",
+   "valor": "38025.55",
+   "verdad": 38025.55,
+   "correcta": true
+  },
+  {
+   "filas": 1000,
+   "pregunta": "p12",
+   "texto": "¿Cuál es la suma de total dividida entre la suma de cantidad?",
+   "valor": "128.486193",
+   "verdad": 128.48619300106046,
+   "correcta": true
+  }
+ ]
+}

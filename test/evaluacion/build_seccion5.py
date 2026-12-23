@@ -469,20 +469,25 @@ parrafo(f"Del 15/11 al 11/12/2026 el sistema registró {_tot[0]} llamadas reales
         "el acierto del juicio de la IA no se mide aquí (véase 6.3).")
 
 # 5.5
+REL = {b: json.loads((Path(__file__).resolve().parents[1] / f"antecedentes/resultados/relaciones_{b}.json")
+                     .read_text(encoding="utf-8"))["metodos"]["sistema"]["f1"] for b in ("northwind", "tpch", "tpcds")}
 doc.add_heading("5.5 Comparación con línea base y estado del arte", level=2)
 parrafo("Línea base interna. La versión anterior del propio sistema (Fase 33) sirve de línea base para el "
         "rendimiento del cálculo (experimento E). Línea base externa. La comparación con trabajos del estado "
-        "del arte requiere las métricas reportadas por esos autores, que se tomarán de la tabla de la Sección "
-        "2.2. Las filas marcadas deben completarse con los antecedentes verificados; no se incluyen cifras de "
-        "otros trabajos sin su fuente.")
-tabla("Tabla 5.11. Comparación con el estado del arte (por completar con la Sección 2.2)",
+        "del arte usa las cifras publicadas por sus autores. Los datos y las tareas no son los mismos, salvo en "
+        "relaciones: sobre las bases públicas de Auto-BI, DataFlow AI obtiene un F1 de "
+        f"{es(REL['northwind'], 2)} en Northwind, {es(REL['tpch'], 2)} en TPC-H y {es(REL['tpcds'], 2)} en TPC-DS sin claves "
+        "declaradas. El detalle está en el documento de antecedentes (test/antecedentes).")
+tabla("Tabla 5.11. Comparación con el estado del arte (cifras publicadas por cada autor)",
       ["Método", "Exactitud de tipos/papeles", "Detección de relaciones (F1)", "Hallazgos: sensibilidad / especificidad", "Fuente"],
       [["DataFlow AI (este trabajo)", f"{es(100 * g['exactitud'], 1)} %", es(C2["f1"], 3),
         f"{es(D['resumen']['mediano']['sensibilidad'], 2)} (d = 0,5) / {es(D['especificidad_global'], 3)}", "Este trabajo"],
        ["DataFlow AI — Fase 33 (línea base interna)", "—", "—", "—", f"Exp. E: −{es(s['reduccion_pct'], 1)} % de tiempo"],
-       ["[Antecedente 1 — completar]", "[valor reportado]", "[valor]", "[valor]", "[ref. de la Sección 2.2]"],
-       ["[Antecedente 2 — completar]", "[valor reportado]", "[valor]", "[valor]", "[ref.]"],
-       ["[Antecedente 3 — completar]", "[valor reportado]", "[valor]", "[valor]", "[ref.]"]],
+       ["Auto-BI", "—", "Northwind 1,00; TPC-H 1,00; TPC-DS 0,93", "—", "Lin et al., PVLDB 16(10), 2023"],
+       ["Producto comercial evaluado por Auto-BI", "—", "Northwind 0,95; TPC-H 0; TPC-DS 0", "—", "Lin et al., PVLDB 16(10), 2023"],
+       ["Sato", "F1 ponderado 0,925 (78 tipos)", "—", "—", "Zhang et al., PVLDB 13(12), 2020"],
+       ["Agentes de IA sin asistencia", "—", "—", "57,6 % de señales recuperadas; hallazgos falsos en 21 de 28 sesiones sin efecto",
+        "Eldridge et al., arXiv:2612.15333, 2026 (preprint)"]],
       [4.2, 2.8, 2.8, 3.6, 2.6])
 
 # 5.6
@@ -527,7 +532,6 @@ parrafo("Pendiente para completar la sección. ", None)
 vineta(" medir la usabilidad con el cuestionario SUS con usuarios reales (perfil, N y consentimiento informado en el Anexo G).", "Evaluación con usuarios:")
 vineta(" repetir C1 y D sobre conjuntos de datos públicos reales, con su verdad de referencia anotada a mano, para la validez externa.", "Datos reales:")
 vineta(" medir con el proveedor real el acierto del juicio de relevancia (el tiempo y el coste ya se miden en 5.4.8).", "IA real:")
-vineta(" completar la Tabla 5.11 con las métricas de los antecedentes de la Sección 2.2.", "Estado del arte:")
 
 doc.save(DESTINO)
 print("Guardado:", DESTINO)

@@ -1,0 +1,99 @@
+{
+ "base": "tpch",
+ "escala": 0.01,
+ "tablas": 8,
+ "columnas": 61,
+ "filas": 86805,
+ "relaciones_verdaderas": 9,
+ "segundos_regla": 0.223,
+ "metodos": {
+  "sistema": {
+   "vp": 0,
+   "fp": 0,
+   "fn": 9,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falsas": [],
+   "faltan": [
+    "customer.csv.c_nationkey",
+    "lineitem.csv.l_orderkey",
+    "lineitem.csv.l_partkey",
+    "lineitem.csv.l_suppkey",
+    "nation.csv.n_regionkey",
+    "orders.csv.o_custkey",
+    "partsupp.csv.ps_partkey",
+    "partsupp.csv.ps_suppkey",
+    "supplier.csv.s_nationkey"
+   ],
+   "descartadas": []
+  },
+  "declaradas": {
+   "vp": 9,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "falsas": [],
+   "faltan": []
+  },
+  "solo_nombre": {
+   "vp": 0,
+   "fp": 0,
+   "fn": 9,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falsas": [],
+   "faltan": [
+    "customer.csv.c_nationkey",
+    "lineitem.csv.l_orderkey",
+    "lineitem.csv.l_partkey",
+    "lineitem.csv.l_suppkey",
+    "nation.csv.n_regionkey",
+    "orders.csv.o_custkey",
+    "partsupp.csv.ps_partkey",
+    "partsupp.csv.ps_suppkey",
+    "supplier.csv.s_nationkey"
+   ]
+  },
+  "solo_valores": {
+   "vp": 9,
+   "fp": 16,
+   "fn": 0,
+   "precision": 0.36,
+   "recall": 1.0,
+   "f1": 0.5294117647058824,
+   "falsas": [
+    "customer.csv.c_custkey -> part.csv",
+    "lineitem.csv.l_linenumber -> customer.csv",
+    "lineitem.csv.l_linenumber -> nation.csv",
+    "lineitem.csv.l_linenumber -> orders.csv",
+    "lineitem.csv.l_linenumber -> part.csv",
+    "lineitem.csv.l_linenumber -> supplier.csv",
+    "lineitem.csv.l_suppkey -> customer.csv",
+    "lineitem.csv.l_suppkey -> part.csv",
+    "orders.csv.o_custkey -> part.csv",
+    "part.csv.p_size -> customer.csv",
+    "part.csv.p_size -> supplier.csv",
+    "partsupp.csv.ps_suppkey -> customer.csv",
+    "partsupp.csv.ps_suppkey -> part.csv",
+    "region.csv.r_regionkey -> nation.csv",
+    "supplier.csv.s_suppkey -> customer.csv",
+    "supplier.csv.s_suppkey -> part.csv"
+   ],
+   "faltan": []
+  },
+  "sin_prefijo": {
+   "vp": 9,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "falsas": [],
+   "faltan": []
+  }
+ }
+}
