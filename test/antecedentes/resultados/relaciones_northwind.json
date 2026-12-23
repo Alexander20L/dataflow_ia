@@ -1,0 +1,155 @@
+{
+ "base": "northwind",
+ "escala": null,
+ "tablas": 11,
+ "columnas": 84,
+ "filas": 3308,
+ "relaciones_verdaderas": 11,
+ "segundos_regla": 0.037,
+ "metodos": {
+  "sistema": {
+   "vp": 9,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.8181818181818182,
+   "f1": 0.9,
+   "falsas": [],
+   "faltan": [
+    "Employees.csv.ReportsTo",
+    "Orders.csv.ShipVia"
+   ],
+   "descartadas": [
+    "Customers.csv.Address -> Employees.csv: 91 valor(es) de «Address» no están en «Employees.csv.Address»: unirlas dejaría registros sin pareja.",
+    "Customers.csv.Address -> Suppliers.csv: 91 valor(es) de «Address» no están en «Suppliers.csv.Address»: unirlas dejaría registros sin pareja.",
+    "Customers.csv.City -> Suppliers.csv: 64 valor(es) de «City» no están en «Suppliers.csv.City»: unirlas dejaría registros sin pareja.",
+    "Customers.csv.CompanyName -> Shippers.csv: 91 valor(es) de «CompanyName» no están en «Shippers.csv.CompanyName»: unirlas dejaría registros sin pareja.",
+    "Customers.csv.CompanyName -> Suppliers.csv: 91 valor(es) de «CompanyName» no están en «Suppliers.csv.CompanyName»: unirlas dejaría registros sin pareja.",
+    "Customers.csv.ContactName -> Suppliers.csv: 91 valor(es) de «ContactName» no están en «Suppliers.csv.ContactName»: unirlas dejaría registros sin pareja.",
+    "Customers.csv.Phone -> Shippers.csv: 91 valor(es) de «Phone» no están en «Shippers.csv.Phone»: unirlas dejaría registros sin pareja.",
+    "Customers.csv.Phone -> Suppliers.csv: 91 valor(es) de «Phone» no están en «Suppliers.csv.Phone»: unirlas dejaría registros sin pareja.",
+    "Customers.csv.PostalCode -> Employees.csv: 86 valor(es) de «PostalCode» no están en «Employees.csv.PostalCode»: unirlas dejaría registros sin pareja.",
+    "Customers.csv.PostalCode -> Suppliers.csv: 85 valor(es) de «PostalCode» no están en «Suppliers.csv.PostalCode»: unirlas dejaría registros sin pareja.",
+    "Employees.csv.Address -> Customers.csv: 9 valor(es) de «Address» no están en «Customers.csv.Address»: unirlas dejaría registros sin pareja.",
+    "Employees.csv.Address -> Suppliers.csv: 9 valor(es) de «Address» no están en «Suppliers.csv.Address»: unirlas dejaría registros sin pareja.",
+    "Employees.csv.City -> Suppliers.csv: 4 valor(es) de «City» no están en «Suppliers.csv.City»: unirlas dejaría registros sin pareja.",
+    "Employees.csv.PostalCode -> Suppliers.csv: 9 valor(es) de «PostalCode» no están en «Suppliers.csv.PostalCode»: unirlas dejaría registros sin pareja.",
+    "Shippers.csv.CompanyName -> Customers.csv: 3 valor(es) de «CompanyName» no están en «Customers.csv.CompanyName»: unirlas dejaría registros sin pareja.",
+    "Shippers.csv.CompanyName -> Suppliers.csv: 3 valor(es) de «CompanyName» no están en «Suppliers.csv.CompanyName»: unirlas dejaría registros sin pareja.",
+    "Shippers.csv.Phone -> Customers.csv: 3 valor(es) de «Phone» no están en «Customers.csv.Phone»: unirlas dejaría registros sin pareja.",
+    "Shippers.csv.Phone -> Suppliers.csv: 2 valor(es) de «Phone» no están en «Suppliers.csv.Phone»: unirlas dejaría registros sin pareja.",
+    "Suppliers.csv.Address -> Customers.csv: 29 valor(es) de «Address» no están en «Customers.csv.Address»: unirlas dejaría registros sin pareja.",
+    "Suppliers.csv.Address -> Employees.csv: 29 valor(es) de «Address» no están en «Employees.csv.Address»: unirlas dejaría registros sin pareja.",
+    "Suppliers.csv.CompanyName -> Customers.csv: 29 valor(es) de «CompanyName» no están en «Customers.csv.CompanyName»: unirlas dejaría registros sin pareja.",
+    "Suppliers.csv.CompanyName -> Shippers.csv: 29 valor(es) de «CompanyName» no están en «Shippers.csv.CompanyName»: unirlas dejaría registros sin pareja.",
+    "Suppliers.csv.ContactName -> Customers.csv: 29 valor(es) de «ContactName» no están en «Customers.csv.ContactName»: unirlas dejaría registros sin pareja.",
+    "Suppliers.csv.Phone -> Customers.csv: 29 valor(es) de «Phone» no están en «Customers.csv.Phone»: unirlas dejaría registros sin pareja.",
+    "Suppliers.csv.Phone -> Shippers.csv: 28 valor(es) de «Phone» no están en «Shippers.csv.Phone»: unirlas dejaría registros sin pareja.",
+    "Suppliers.csv.PostalCode -> Employees.csv: 29 valor(es) de «PostalCode» no están en «Employees.csv.PostalCode»: unirlas dejaría registros sin pareja.",
+    "Territories.csv.TerritoryID -> EmployeeTerritories.csv: 4 valor(es) de «TerritoryID» no están en «EmployeeTerritories.csv.TerritoryID»: unirlas dejaría registros sin pareja."
+   ]
+  },
+  "declaradas": {
+   "vp": 10,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.9090909090909091,
+   "f1": 0.9523809523809523,
+   "falsas": [],
+   "faltan": [
+    "Employees.csv.ReportsTo"
+   ]
+  },
+  "solo_nombre": {
+   "vp": 9,
+   "fp": 27,
+   "fn": 2,
+   "precision": 0.25,
+   "recall": 0.8181818181818182,
+   "f1": 0.3829787234042553,
+   "falsas": [
+    "Customers.csv.Address -> Employees.csv",
+    "Customers.csv.Address -> Suppliers.csv",
+    "Customers.csv.City -> Suppliers.csv",
+    "Customers.csv.CompanyName -> Shippers.csv",
+    "Customers.csv.CompanyName -> Suppliers.csv",
+    "Customers.csv.ContactName -> Suppliers.csv",
+    "Customers.csv.Phone -> Shippers.csv",
+    "Customers.csv.Phone -> Suppliers.csv",
+    "Customers.csv.PostalCode -> Employees.csv",
+    "Customers.csv.PostalCode -> Suppliers.csv",
+    "Employees.csv.Address -> Customers.csv",
+    "Employees.csv.Address -> Suppliers.csv",
+    "Employees.csv.City -> Suppliers.csv",
+    "Employees.csv.PostalCode -> Suppliers.csv",
+    "Shippers.csv.CompanyName -> Customers.csv",
+    "Shippers.csv.CompanyName -> Suppliers.csv",
+    "Shippers.csv.Phone -> Customers.csv",
+    "Shippers.csv.Phone -> Suppliers.csv",
+    "Suppliers.csv.Address -> Customers.csv",
+    "Suppliers.csv.Address -> Employees.csv",
+    "Suppliers.csv.CompanyName -> Customers.csv",
+    "Suppliers.csv.CompanyName -> Shippers.csv",
+    "Suppliers.csv.ContactName -> Customers.csv",
+    "Suppliers.csv.Phone -> Customers.csv",
+    "Suppliers.csv.Phone -> Shippers.csv"
+   ],
+   "faltan": [
+    "Employees.csv.ReportsTo",
+    "Orders.csv.ShipVia"
+   ]
+  },
+  "solo_valores": {
+   "vp": 10,
+   "fp": 33,
+   "fn": 1,
+   "precision": 0.23255813953488372,
+   "recall": 0.9090909090909091,
+   "f1": 0.37037037037037035,
+   "falsas": [
+    "Categories.csv.CategoryID -> Employees.csv",
+    "Categories.csv.CategoryID -> Products.csv",
+    "Categories.csv.CategoryID -> Suppliers.csv",
+    "EmployeeTerritories.csv.EmployeeID -> Products.csv",
+    "EmployeeTerritories.csv.EmployeeID -> Suppliers.csv",
+    "Employees.csv.EmployeeID -> Products.csv",
+    "Employees.csv.EmployeeID -> Suppliers.csv",
+    "Employees.csv.ReportsTo -> Categories.csv",
+    "Employees.csv.ReportsTo -> Products.csv",
+    "Employees.csv.ReportsTo -> Suppliers.csv",
+    "Orders.csv.EmployeeID -> Products.csv",
+    "Orders.csv.EmployeeID -> Suppliers.csv",
+    "Orders.csv.ShipVia -> Categories.csv",
+    "Orders.csv.ShipVia -> Employees.csv",
+    "Orders.csv.ShipVia -> Products.csv",
+    "Orders.csv.ShipVia -> Region.csv",
+    "Orders.csv.ShipVia -> Suppliers.csv",
+    "Products.csv.CategoryID -> Employees.csv",
+    "Products.csv.CategoryID -> Suppliers.csv",
+    "Region.csv.RegionID -> Categories.csv",
+    "Region.csv.RegionID -> Employees.csv",
+    "Region.csv.RegionID -> Products.csv",
+    "Region.csv.RegionID -> Suppliers.csv",
+    "Shippers.csv.ShipperID -> Categories.csv",
+    "Shippers.csv.ShipperID -> Employees.csv"
+   ],
+   "faltan": [
+    "Employees.csv.ReportsTo"
+   ]
+  },
+  "sin_prefijo": {
+   "vp": 9,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.8181818181818182,
+   "f1": 0.9,
+   "falsas": [],
+   "faltan": [
+    "Employees.csv.ReportsTo",
+    "Orders.csv.ShipVia"
+   ]
+  }
+ }
+}

@@ -16,6 +16,7 @@ test/
 ├── humo/                16 comprobaciones sobre el despliegue en Docker (Playwright)
 ├── carga/               9 escenarios de usuarios concurrentes (httpx asíncrono)
 ├── determinismo/        todo repetido desde cero y comparado: un comando, PASA o FALLA
+├── antecedentes/        comparación con el estado del arte: mediciones, resultados y documento
 ├── evaluacion/          experimentos A a E de la Sección 5 del informe técnico (scripts y JSON)
 ├── comun/               entorno y servidores de prueba compartidos (CN/CB)
 ├── plan-de-pruebas.xlsx matriz de pruebas

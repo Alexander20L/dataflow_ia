@@ -1,0 +1,147 @@
+{
+ "base": "chinook",
+ "escala": null,
+ "tablas": 11,
+ "columnas": 64,
+ "filas": 15607,
+ "relaciones_verdaderas": 11,
+ "segundos_regla": 0.029,
+ "metodos": {
+  "sistema": {
+   "vp": 9,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.8181818181818182,
+   "f1": 0.9,
+   "falsas": [],
+   "faltan": [
+    "Customer.csv.SupportRepId",
+    "Employee.csv.ReportsTo"
+   ],
+   "descartadas": [
+    "Artist.csv.Name -> Genre.csv: 275 valor(es) de «Name» no están en «Genre.csv.Name»: unirlas dejaría registros sin pareja.",
+    "Artist.csv.Name -> MediaType.csv: 275 valor(es) de «Name» no están en «MediaType.csv.Name»: unirlas dejaría registros sin pareja.",
+    "Customer.csv.Address -> Employee.csv: 59 valor(es) de «Address» no están en «Employee.csv.Address»: unirlas dejaría registros sin pareja.",
+    "Customer.csv.Email -> Employee.csv: 59 valor(es) de «Email» no están en «Employee.csv.Email»: unirlas dejaría registros sin pareja.",
+    "Customer.csv.Fax -> Employee.csv: 12 valor(es) de «Fax» no están en «Employee.csv.Fax»: unirlas dejaría registros sin pareja.",
+    "Customer.csv.FirstName -> Employee.csv: 55 valor(es) de «FirstName» no están en «Employee.csv.FirstName»: unirlas dejaría registros sin pareja.",
+    "Customer.csv.LastName -> Employee.csv: 58 valor(es) de «LastName» no están en «Employee.csv.LastName»: unirlas dejaría registros sin pareja.",
+    "Customer.csv.PostalCode -> Employee.csv: 55 valor(es) de «PostalCode» no están en «Employee.csv.PostalCode»: unirlas dejaría registros sin pareja.",
+    "Employee.csv.Address -> Customer.csv: 8 valor(es) de «Address» no están en «Customer.csv.Address»: unirlas dejaría registros sin pareja.",
+    "Employee.csv.Email -> Customer.csv: 8 valor(es) de «Email» no están en «Customer.csv.Email»: unirlas dejaría registros sin pareja.",
+    "Employee.csv.LastName -> Customer.csv: 7 valor(es) de «LastName» no están en «Customer.csv.LastName»: unirlas dejaría registros sin pareja.",
+    "Employee.csv.Title -> Album.csv: 5 valor(es) de «Title» no están en «Album.csv.Title»: unirlas dejaría registros sin pareja.",
+    "Genre.csv.Name -> Artist.csv: 25 valor(es) de «Name» no están en «Artist.csv.Name»: unirlas dejaría registros sin pareja.",
+    "Genre.csv.Name -> MediaType.csv: 25 valor(es) de «Name» no están en «MediaType.csv.Name»: unirlas dejaría registros sin pareja.",
+    "MediaType.csv.Name -> Artist.csv: 5 valor(es) de «Name» no están en «Artist.csv.Name»: unirlas dejaría registros sin pareja.",
+    "MediaType.csv.Name -> Genre.csv: 5 valor(es) de «Name» no están en «Genre.csv.Name»: unirlas dejaría registros sin pareja.",
+    "Playlist.csv.Name -> Artist.csv: 14 valor(es) de «Name» no están en «Artist.csv.Name»: unirlas dejaría registros sin pareja.",
+    "Playlist.csv.Name -> Genre.csv: 12 valor(es) de «Name» no están en «Genre.csv.Name»: unirlas dejaría registros sin pareja.",
+    "Playlist.csv.Name -> MediaType.csv: 14 valor(es) de «Name» no están en «MediaType.csv.Name»: unirlas dejaría registros sin pareja.",
+    "Track.csv.Name -> Artist.csv: 3254 valor(es) de «Name» no están en «Artist.csv.Name»: unirlas dejaría registros sin pareja.",
+    "Track.csv.Name -> Genre.csv: 3257 valor(es) de «Name» no están en «Genre.csv.Name»: unirlas dejaría registros sin pareja.",
+    "Track.csv.Name -> MediaType.csv: 3257 valor(es) de «Name» no están en «MediaType.csv.Name»: unirlas dejaría registros sin pareja."
+   ]
+  },
+  "declaradas": {
+   "vp": 10,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.9090909090909091,
+   "f1": 0.9523809523809523,
+   "falsas": [],
+   "faltan": [
+    "Employee.csv.ReportsTo"
+   ]
+  },
+  "solo_nombre": {
+   "vp": 9,
+   "fp": 22,
+   "fn": 2,
+   "precision": 0.2903225806451613,
+   "recall": 0.8181818181818182,
+   "f1": 0.42857142857142855,
+   "falsas": [
+    "Artist.csv.Name -> Genre.csv",
+    "Artist.csv.Name -> MediaType.csv",
+    "Customer.csv.Address -> Employee.csv",
+    "Customer.csv.Email -> Employee.csv",
+    "Customer.csv.Fax -> Employee.csv",
+    "Customer.csv.FirstName -> Employee.csv",
+    "Customer.csv.LastName -> Employee.csv",
+    "Customer.csv.PostalCode -> Employee.csv",
+    "Employee.csv.Address -> Customer.csv",
+    "Employee.csv.Email -> Customer.csv",
+    "Employee.csv.LastName -> Customer.csv",
+    "Employee.csv.Title -> Album.csv",
+    "Genre.csv.Name -> Artist.csv",
+    "Genre.csv.Name -> MediaType.csv",
+    "MediaType.csv.Name -> Artist.csv",
+    "MediaType.csv.Name -> Genre.csv",
+    "Playlist.csv.Name -> Artist.csv",
+    "Playlist.csv.Name -> Genre.csv",
+    "Playlist.csv.Name -> MediaType.csv",
+    "Track.csv.Name -> Artist.csv",
+    "Track.csv.Name -> Genre.csv",
+    "Track.csv.Name -> MediaType.csv"
+   ],
+   "faltan": [
+    "Customer.csv.SupportRepId",
+    "Employee.csv.ReportsTo"
+   ]
+  },
+  "solo_valores": {
+   "vp": 10,
+   "fp": 92,
+   "fn": 1,
+   "precision": 0.09803921568627451,
+   "recall": 0.9090909090909091,
+   "f1": 0.17699115044247787,
+   "falsas": [
+    "Album.csv.AlbumId -> Invoice.csv",
+    "Album.csv.AlbumId -> InvoiceLine.csv",
+    "Album.csv.AlbumId -> Track.csv",
+    "Album.csv.ArtistId -> Invoice.csv",
+    "Album.csv.ArtistId -> InvoiceLine.csv",
+    "Album.csv.ArtistId -> Track.csv",
+    "Artist.csv.ArtistId -> Album.csv",
+    "Artist.csv.ArtistId -> Invoice.csv",
+    "Artist.csv.ArtistId -> InvoiceLine.csv",
+    "Artist.csv.ArtistId -> Track.csv",
+    "Customer.csv.CustomerId -> Album.csv",
+    "Customer.csv.CustomerId -> Artist.csv",
+    "Customer.csv.CustomerId -> Invoice.csv",
+    "Customer.csv.CustomerId -> InvoiceLine.csv",
+    "Customer.csv.CustomerId -> Track.csv",
+    "Customer.csv.SupportRepId -> Album.csv",
+    "Customer.csv.SupportRepId -> Artist.csv",
+    "Customer.csv.SupportRepId -> Genre.csv",
+    "Customer.csv.SupportRepId -> Invoice.csv",
+    "Customer.csv.SupportRepId -> InvoiceLine.csv",
+    "Customer.csv.SupportRepId -> MediaType.csv",
+    "Customer.csv.SupportRepId -> Playlist.csv",
+    "Customer.csv.SupportRepId -> Track.csv",
+    "Employee.csv.EmployeeId -> Album.csv",
+    "Employee.csv.EmployeeId -> Artist.csv"
+   ],
+   "faltan": [
+    "Employee.csv.ReportsTo"
+   ]
+  },
+  "sin_prefijo": {
+   "vp": 9,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.8181818181818182,
+   "f1": 0.9,
+   "falsas": [],
+   "faltan": [
+    "Customer.csv.SupportRepId",
+    "Employee.csv.ReportsTo"
+   ]
+  }
+ }
+}
