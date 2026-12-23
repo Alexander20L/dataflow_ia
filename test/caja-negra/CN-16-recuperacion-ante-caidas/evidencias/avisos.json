@@ -1,0 +1,128 @@
+{
+  "comprehension-0": [
+    {
+      "id": "analysis",
+      "title": "Análisis del archivo",
+      "state": "done",
+      "detail": "Terminado.",
+      "execution_id": "1a222be5-b096-4612-8d43-fd82d8e77489",
+      "finished_at": "2026-12-23T04:25:48.813561Z"
+    },
+    {
+      "id": "comprehension",
+      "title": "Entendimiento del negocio",
+      "state": "failed",
+      "detail": "Falló (ATTEMPTS_EXHAUSTED).",
+      "execution_id": "a84a5b0e-3f0e-4a5a-84ee-09a4cc6152f2",
+      "finished_at": "2026-12-23T04:28:15.038616Z"
+    },
+    {
+      "id": "exploration",
+      "title": "Investigación",
+      "state": "skipped",
+      "detail": "No se hizo: la etapa anterior no terminó.",
+      "execution_id": null,
+      "finished_at": null
+    },
+    {
+      "id": "dashboard",
+      "title": "Diseño del dashboard",
+      "state": "skipped",
+      "detail": "No aplica a esta carga (procesada antes de esta etapa o sin hallazgos).",
+      "execution_id": null,
+      "finished_at": null
+    },
+    {
+      "id": "report",
+      "title": "Informe",
+      "state": "skipped",
+      "detail": "No aplica a esta carga (procesada antes de esta etapa o sin hallazgos).",
+      "execution_id": null,
+      "finished_at": null
+    }
+  ],
+  "exploration-0": [
+    {
+      "id": "analysis",
+      "title": "Análisis del archivo",
+      "state": "done",
+      "detail": "Terminado.",
+      "execution_id": "c5eba66f-df56-40a5-9110-29d818d9f890",
+      "finished_at": "2026-12-23T04:26:08.464787Z"
+    },
+    {
+      "id": "comprehension",
+      "title": "Entendimiento del negocio",
+      "state": "done",
+      "detail": "Terminado.",
+      "execution_id": "8b89c860-3af9-4525-8e74-4498cd3a2b9b",
+      "finished_at": "2026-12-23T04:26:12.053886Z"
+    },
+    {
+      "id": "exploration",
+      "title": "Investigación",
+      "state": "failed",
+      "detail": "Falló (ATTEMPTS_EXHAUSTED).",
+      "execution_id": "dcbc890b-a2fd-4329-a469-5e232391670f",
+      "finished_at": "2026-12-23T04:28:16.239002Z"
+    },
+    {
+      "id": "dashboard",
+      "title": "Diseño del dashboard",
+      "state": "skipped",
+      "detail": "No se hizo: la etapa anterior no terminó.",
+      "execution_id": null,
+      "finished_at": null
+    },
+    {
+      "id": "report",
+      "title": "Informe",
+      "state": "skipped",
+      "detail": "No aplica a esta carga (procesada antes de esta etapa o sin hallazgos).",
+      "execution_id": null,
+      "finished_at": null
+    }
+  ],
+  "automatic_report-1": [
+    {
+      "id": "analysis",
+      "title": "Análisis del archivo",
+      "state": "done",
+      "detail": "Terminado.",
+      "execution_id": "a381da22-d083-4df4-89a3-712214ab72ff",
+      "finished_at": "2026-12-23T04:28:14.833851Z"
+    },
+    {
+      "id": "comprehension",
+      "title": "Entendimiento del negocio",
+      "state": "done",
+      "detail": "Terminado.",
+      "execution_id": "a3c913f4-1e4c-4e7e-b972-0d2daeac2757",
+      "finished_at": "2026-12-23T04:28:24.393722Z"
+    },
+    {
+      "id": "exploration",
+      "title": "Investigación",
+      "state": "done",
+      "detail": "Terminado.",
+      "execution_id": "fd8287b8-a0c3-417e-8598-34647f393242",
+      "finished_at": "2026-12-23T04:28:27.983317Z"
+    },
+    {
+      "id": "dashboard",
+      "title": "Diseño del dashboard",
+      "state": "done",
+      "detail": "Terminado.",
+      "execution_id": "b81c39de-a013-4159-937d-3586fcc0d789",
+      "finished_at": "2026-12-23T04:28:29.900305Z"
+    },
+    {
+      "id": "report",
+      "title": "Informe",
+      "state": "failed",
+      "detail": "Falló (ATTEMPTS_EXHAUSTED).",
+      "execution_id": "b1d5839b-d126-4915-a8e5-9536bdb882c3",
+      "finished_at": "2026-12-23T04:30:31.171977Z"
+    }
+  ]
+}

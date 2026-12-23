@@ -1,0 +1,17 @@
+{
+  "prueba": "CN-15",
+  "fecha": "2026-12-23",
+  "casos": 6,
+  "casos_que_pasan": 5,
+  "archivos": 80,
+  "pruebas_sin_efecto": 260,
+  "falsos": "4 de 61",
+  "tasa_falsos_pct": "6,6",
+  "nulas": "0 de 20",
+  "grandes": "20/20",
+  "medianos": "20/20",
+  "medianos_mostrados": "11/20",
+  "pequenos": "17/20",
+  "pequenos_mostrados": "0/20",
+  "veredicto": "OBSERVADO"
+}

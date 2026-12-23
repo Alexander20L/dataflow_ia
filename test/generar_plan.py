@@ -23,12 +23,18 @@ PLANTILLA = RAIZ / "casos de prueba - DataFlow AI.xlsx"
 SALIDA = CALIDAD / "plan-de-pruebas.xlsx"
 AUTORES = "Alexander Sarmiento Montoya, Jose Donayre Alvarez"
 FECHA = "07/12/2026"
+VERSION = "develop d903270 (API 0.47.0)"
+# Ampliación del plan: riesgos que las 23 primeras no cubrían.
+NUEVAS = {"CN-13", "CN-14", "CN-15", "CN-16", "CN-17", "CN-18", "CB-12", "CB-13"}
+FECHA_2, VERSION_2 = "22/12/2026", "main 353c0a1 (API 0.48.2)"
 COLORES = {"PASE": "FF00B050", "OBSERVADO": "FFC65911", "FALLA": "FFC00000", "PENDIENTE": "FF7F7F7F"}
 
 CN_EMAIL = "Cuenta creada por la propia prueba (correo único @example.com, verificada con el buzón en disco)"
 CB_EMAIL = "No aplica (prueba sin interfaz)"
 PRE_CN = ("Servidores de prueba en marcha (comun/servidores.ps1: API 8020 con worker y web 3020, base "
           "dataflow_calidad, IA determinista, correo a un buzón en disco, límites de .env.example).")
+PRE_AISLADA = ("PostgreSQL de Docker en marcha. La prueba crea su propia instancia (base, almacén, API y workers) "
+               "con comun/aislado.py y la borra al terminar.")
 PRE_CB = "Entorno de calidad (test/.venv) y PostgreSQL de Docker en marcha."
 
 # Cada prueba: número en la matriz, carpeta, nombre, área, severidad, técnica, precondiciones, datos,
@@ -138,6 +144,61 @@ PRUEBAS: list[dict[str, Any]] = [
                ("Elegir el objetivo gasto_mensual y esperar la nueva investigación.", "Factores con Kruskal-Wallis.", "PASE"),
                ("Comparar H, p, ε², promedios, intervalos t y valores q (BH).", "Iguales a SciPy.", "{coinciden}/{cifras_comparadas} cifras")],
      "problemas": "Observación de criterio: se crea «cuartil de cliente» a partir de un identificador."},
+    {"n": "1.12", "id": "CN-13", "dir": "caja-negra/CN-13-determinismo", "nombre": "Determinismo: mismo archivo, mismo resultado",
+     "area": "Toda la aplicación", "sev": "1 - Crítica", "tec": "Repetición desde cero y comparación con una referencia", "pre": PRE_AISLADA,
+     "datos": "17 archivos fijos (CSV, Excel y PDF) con efectos conocidos; 54 condiciones de caja negra y 59 caminos de caja blanca.",
+     "pasos": [("Analizar los 17 archivos dos veces, con base de datos y servidores nuevos cada vez.", "0 diferencias entre pasadas y con la referencia guardada.", "PASE ({analisis} análisis, {diferencias} diferencias)"),
+               ("Buscar los efectos sembrados en los archivos.", "Se encuentran todos.", "{efectos} efectos"),
+               ("Repetir las condiciones de caja negra por la API.", "Todas dan el resultado esperado.", "{condiciones} condiciones"),
+               ("Repetir los caminos de caja blanca.", "Todos dan el resultado esperado.", "{caminos} caminos")],
+     "problemas": "Ninguno. Se usa IA simulada o desactivada: los textos de la IA real sí pueden cambiar, pero no las cifras."},
+    {"n": "1.13", "id": "CN-14", "dir": "caja-negra/CN-14-relaciones-en-bases-publicas", "nombre": "Relaciones entre tablas en bases públicas",
+     "area": "Carga de datos", "sev": "2 - Alta", "tec": "Oráculo externo (claves foráneas publicadas de cada base)", "pre": PRE_CB,
+     "datos": "Northwind, Chinook, TPC-H y TPC-DS: 54 tablas y 138 relaciones reales, no creadas por el equipo.",
+     "pasos": [("Detectar relaciones en Northwind sin declarar las claves.", "Recall ≥ 0,80 y ninguna inventada.", "PASE ({northwind_vp}, 0 inventadas)"),
+               ("Lo mismo en Chinook.", "Recall ≥ 0,80 y ninguna inventada.", "PASE ({chinook_vp}, 0 inventadas)"),
+               ("Lo mismo en TPC-H y TPC-DS, cuyas columnas llevan el prefijo de su tabla.", "Recall ≥ 0,80 y ninguna inventada.", "OBSERVADO: {tpch_vp} y {tpcds_vp} detectadas, 0 inventadas"),
+               ("Repetir las cuatro con sus claves declaradas, como al conectar una base.", "Recall ≥ 0,80 y ninguna falsa.", "PASE ({northwind_declaradas}, {chinook_declaradas}, {tpch_declaradas} y {tpcds_declaradas})")],
+     "problemas": "Si cada columna lleva el prefijo de su tabla (l_orderkey y o_orderkey), no se detecta ninguna relación al subir archivos. "
+                  "Conectando la base de datos no ocurre, porque se usan sus claves."},
+    {"n": "1.14", "id": "CN-15", "dir": "caja-negra/CN-15-hallazgos-falsos", "nombre": "Hallazgos falsos y efectos reales",
+     "area": "Investigación", "sev": "1 - Crítica", "tec": "Datos sintéticos con respuesta conocida e intervalos de Wilson", "pre": PRE_AISLADA,
+     "datos": "80 CSV de 2 000 filas con semilla fija: 20 sin ningún efecto y 60 con un efecto pequeño, mediano o grande en una variable.",
+     "pasos": [("Analizar 20 archivos en los que no hay nada que encontrar.", "Como mucho 1 con alguna diferencia anunciada.", "PASE ({nulas})"),
+               ("Contar los hallazgos significativos que son falsos.", "Compatible con el 5 % (IC 95 %) y ninguno mostrado a la persona.", "PASE ({falsos}: {tasa_falsos_pct} %; 0 mostrados)"),
+               ("Buscar los efectos grandes.", "Los 20 se detectan y se muestran.", "{grandes}"),
+               ("Buscar los efectos medianos.", "Al menos 16 de 20 se detectan y se muestran.", "OBSERVADO: {medianos} detectados, {medianos_mostrados} mostrados"),
+               ("Buscar los efectos pequeños (sin criterio, a título informativo).", "Se informa cuántos se detectan.", "PASE ({pequenos} detectados, {pequenos_mostrados} mostrados)")],
+     "problemas": "El sistema detecta todos los efectos medianos, pero descarta 9 de 20 por considerarlos poco importantes. Es prudente, "
+                  "aunque puede ocultar diferencias útiles: conviene revisar el umbral de relevancia."},
+    {"n": "1.15", "id": "CN-16", "dir": "caja-negra/CN-16-recuperacion-ante-caidas", "nombre": "Recuperación ante caídas a mitad de un análisis",
+     "area": "Disponibilidad", "sev": "1 - Crítica", "tec": "Inyección de fallos (corte brusco de procesos)", "pre": PRE_AISLADA,
+     "datos": "CSV de ventas de 4 000 filas, subido varias veces; resultado de referencia sin interrupciones.",
+     "pasos": [("Matar el worker mientras lee el archivo, y arrancarlo de nuevo.", "El análisis termina solo y da lo mismo que sin el corte.", "PASE (0 diferencias)"),
+               ("Subir un archivo con el worker parado y reiniciar también la API.", "Se acepta, espera en la cola y la sesión sigue abierta.", "PASE"),
+               ("Matar el worker durante la comprensión, la investigación y el informe.", "El análisis termina solo.", "OBSERVADO: queda incompleto, con aviso en pantalla"),
+               ("Volver a subir el archivo que quedó incompleto.", "Análisis completo e idéntico a la referencia.", "PASE (0 diferencias)"),
+               ("Revisar la cola al terminar.", "Ningún trabajo colgado ni publicado dos veces.", "PASE")],
+     "problemas": "Las etapas que pueden usar la IA tienen un solo intento, para no pagar dos veces la misma llamada (ADR-029 y ADR-033). Si el worker "
+                  "cae en una de ellas, el análisis queda incompleto hasta volver a subir el archivo. Conviene reintentar cuando el corte no llegó a usar la IA."},
+    {"n": "1.16", "id": "CN-17", "dir": "caja-negra/CN-17-copia-y-restauracion", "nombre": "Copia de seguridad y restauración",
+     "area": "Operación", "sev": "1 - Crítica", "tec": "Ida y vuelta completa en un servidor desechable", "pre": PRE_AISLADA,
+     "datos": "Una cuenta con un CSV, un Excel y un PDF ya analizados ({tablas} tablas, {filas} filas y {objetos} archivos guardados).",
+     "pasos": [("Copiar la base (pg_dump) y los archivos, como hace backup.sh.", "La copia termina.", "PASE ({segundos_copia} s)"),
+               ("Restaurar en un PostgreSQL nuevo y contar las filas de cada tabla.", "Las mismas en todas las tablas.", "PASE ({segundos_restauracion} s)"),
+               ("Entrar con la misma cuenta y comparar análisis, original, CSV e informe PDF.", "Idénticos byte a byte en los 3 archivos.", "PASE"),
+               ("Analizar un archivo nuevo en el sistema restaurado.", "Terminan todas las etapas.", "PASE (5/5 etapas)"),
+               ("Restaurar otra vez, encima de los cambios nuevos.", "Todo vuelve al momento de la copia.", "PASE")],
+     "problemas": "Ninguno. Se probaron los comandos de backup.sh y del manual en este equipo, no el temporizador del servidor de producción."},
+    {"n": "1.17", "id": "CN-18", "dir": "caja-negra/CN-18-concurrencia-e-idempotencia", "nombre": "Peticiones simultáneas e idempotencia",
+     "area": "API", "sev": "1 - Crítica", "tec": "Pruebas de condiciones de carrera", "pre": PRE_AISLADA,
+     "datos": "{peticiones} peticiones lanzadas en grupos simultáneos de 8 a 20, con {workers} workers.",
+     "pasos": [("Enviar 20 veces a la vez el mismo archivo con la misma clave de idempotencia.", "Se crea una sola versión y nadie recibe un error.", "PASE (1 versión)"),
+               ("Reutilizar esa clave con otro archivo.", "409 IDEMPOTENCY_CONFLICT.", "PASE"),
+               ("Editar el mismo proyecto 10 veces a la vez, en 5 rondas.", "Se guarda una por ronda y las demás reciben 409.", "PASE (5 guardadas, 45 con 409)"),
+               ("Registrar 8 veces a la vez el mismo correo.", "Una sola cuenta.", "PASE"),
+               ("Subir 10 archivos iguales a la vez.", "Los 10 terminan con el mismo resultado y ningún trabajo se repite.", "PASE")],
+     "problemas": "Ninguno."},
     {"n": "2", "id": "CB-01", "dir": "caja-blanca/CB-01-cobertura-backend", "nombre": "Cobertura de sentencias y ramas del backend",
      "area": "Backend", "sev": "2 - Alta", "tec": "Cobertura de sentencias y de ramas (coverage.py)",
      "datos": "Batería completa del proyecto (apps/api/tests).",
@@ -213,6 +274,21 @@ PRUEBAS: list[dict[str, Any]] = [
                ("Auditar las dependencias de Python.", "Sin vulnerabilidades.", "OBSERVADO: 2 avisos con versión corregida"),
                ("Auditar las dependencias de npm de producción.", "Sin vulnerabilidades.", "0 en producción")],
      "problemas": "opentelemetry-api 1.45.1 → 1.45.2 y dnspython 2.9.0 → 2.9.2 (riesgo bajo)."},
+    {"n": "2.11", "id": "CB-12", "dir": "caja-blanca/CB-12-exactitud-del-motor", "nombre": "Exactitud del motor de consultas",
+     "area": "Investigación", "sev": "1 - Crítica", "tec": "Oráculo independiente (fracciones exactas de Python)",
+     "datos": "Muestras de 50, 200 y 1 000 filas de un archivo de ventas; 12 consultas: conteos, sumas, promedios, medianas, máximos y cocientes.",
+     "pasos": [("Calcular las 12 consultas con el motor en los 3 tamaños.", "Resultado para las 36.", "PASE"),
+               ("Compararlas con el cálculo independiente.", "Diferencia de 0,01 como mucho.", "{casos_que_pasan}/{casos}")],
+     "problemas": "Ninguno."},
+    {"n": "2.12", "id": "CB-13", "dir": "caja-blanca/CB-13-cifras-de-la-ia", "nombre": "La IA inventa cifras: verificación de sus textos",
+     "area": "IA", "sev": "1 - Crítica", "tec": "Respuestas hostiles de un proveedor de IA simulado",
+     "datos": "30 textos con cifras inventadas, evidencias falsas y afirmaciones de causa.",
+     "pasos": [("Escribir cifras inventadas con dígitos, en 16 formatos.", "Se retiran y se cuentan.", "{con_digitos}"),
+               ("Citar evidencias buenas, inexistentes y mal escritas.", "La buena muestra su valor exacto; una mala anula el texto.", "{referencias}"),
+               ("Afirmar que una cosa causa otra.", "La frase se retira.", "{causales}"),
+               ("Escribir la cifra con palabras o con ½.", "Se retira.", "OBSERVADO: {sin_digitos}; «cuarenta por ciento» llega al texto")],
+     "problemas": "El verificador sólo busca dígitos: una cifra inventada y escrita con palabras («cuarenta por ciento», «dos millones», «½») "
+                  "se publicaría. Las instrucciones de la IA lo prohíben, pero falta que el código lo compruebe."},
 ]
 
 
@@ -256,6 +332,9 @@ def hoja(wb: Workbook, plantilla: Worksheet, p: dict[str, Any], m: dict[str, Any
     ws = wb.create_sheet(p["id"])
     for col, dim in plantilla.column_dimensions.items():
         ws.column_dimensions[col].width = dim.width
+    # La plantilla agrupa C y D en una sola anchura y openpyxl sólo copia la primera.
+    ws.column_dimensions["C"].min = ws.column_dimensions["C"].max = 3
+    ws.column_dimensions["D"].width = ws.column_dimensions["C"].width
     v = campos(m)
     ws["A1"] = f"Caso de Prueba {p['n']} — {p['id']} {p['nombre']}"
     estilo(ws["A1"], plantilla["A1"])
@@ -270,7 +349,7 @@ def hoja(wb: Workbook, plantilla: Worksheet, p: dict[str, Any], m: dict[str, Any
              ("Asignado a:", "Script automatizado (ejecutar.ps1)"),
              ("Login Email", CN_EMAIL if p["id"].startswith("CN") else CB_EMAIL),
              ("Precondiciones:", p.get("pre", PRE_CN if p["id"].startswith("CN") else PRE_CB)),
-             ("Datos de prueba:", p["datos"]), ("Severidad:", p["sev"]),
+             ("Datos de prueba:", texto(p["datos"], v)), ("Severidad:", p["sev"]),
              ("Carpeta de evidencias:", f"test/{p['dir']}")]
     fila = 4
     for etiqueta, valor in filas:
@@ -302,9 +381,10 @@ def hoja(wb: Workbook, plantilla: Worksheet, p: dict[str, Any], m: dict[str, Any
         fila += 1
     fila += 1
     veredicto = estado(m)
+    fecha, version = (FECHA_2, VERSION_2) if p["id"] in NUEVAS else (FECHA, VERSION)
     for etiqueta, valor in (("Problemas encontrados", texto(p["problemas"], v)),
-                            ("Otros comentarios", f"Resultado: {veredicto}. Ejecutado el {FECHA} sobre develop d903270 "
-                                                  f"(API 0.47.0) con test/{p['dir']}/ejecutar.ps1. Cifras de "
+                            ("Otros comentarios", f"Resultado: {veredicto}. Ejecutado el {fecha} sobre {version} "
+                                                  f"con test/{p['dir']}/ejecutar.ps1. Cifras de "
                                                   "metricas.json; detalle por caso en resultados.csv y evidencias/.")):
         ws.cell(fila, 1, etiqueta)
         ws.cell(fila, 2, valor)
@@ -326,8 +406,8 @@ def main() -> None:
     for col, dim in matriz_p.column_dimensions.items():
         ws.column_dimensions[col].width = dim.width
     ws.column_dimensions["E"].width = 14
-    ws["B1"] = "Plan de pruebas de calidad — DataFlow AI (API 0.47.0, develop d903270)"
-    ws["B3"] = f"Fecha de creación del plan de pruebas: {FECHA}"
+    ws["B1"] = "Plan de pruebas de calidad — DataFlow AI (API 0.47.0 y 0.48.2)"
+    ws["B3"] = f"Fecha de creación del plan de pruebas: {FECHA} · Ampliado el {FECHA_2}"
     ws["B4"] = f"Plan de prueba creado por: {AUTORES}"
     for c in ("B1", "B3", "B4"):
         estilo(ws[c], matriz_p[c])
@@ -366,17 +446,17 @@ def main() -> None:
         fila += 1
     fila += 1
     leyenda = [
-        ("Grupos", "1 Caja negra (CN-01 a CN-12): se prueba desde fuera, por la interfaz pública, sin mirar el código. "
-                   "2 Caja blanca (CB-01 a CB-11): se prueba con conocimiento del código."),
+        ("Grupos", "1 Caja negra (CN-01 a CN-18): se prueba desde fuera, por la interfaz pública, sin mirar el código. "
+                   "2 Caja blanca (CB-01 a CB-13): se prueba con conocimiento del código."),
         ("Estado", "PASE = se cumplen todos los criterios de aceptación. OBSERVADO = la prueba se ejecutó y encontró algo "
                    "que mejorar o un criterio no alcanzado (ver Problemas encontrados en su hoja). FALLA = un comportamiento "
                    "contradice la especificación. PENDIENTE = aún no ejecutada."),
         ("Severidad", "Impacto si la prueba falla: 1 - Crítica (impide usar el sistema o expone datos), 2 - Alta (resultado "
                       "incorrecto en una función principal), 3 - Media (función secundaria o calidad interna), 4 - Baja."),
-        ("Evidencia", f"Cada prueba se ejecutó el {FECHA} sobre develop d903270 con su ejecutar.ps1. En su carpeta están "
+        ("Evidencia", f"CN-01 a CN-12 y CB-01 a CB-11 se ejecutaron el {FECHA} sobre {VERSION}; CN-13 a CN-18, CB-12 y CB-13, el {FECHA_2} sobre {VERSION_2}. Cada una con su ejecutar.ps1. En su carpeta están "
                       "el README (objetivo, técnica, criterios, resultados y hallazgos), resultados.csv, metricas.json y "
                       "evidencias/ (salidas completas y entorno.json)."),
-        ("Detalle", "Cada número de caso enlaza a su hoja (CN-01, …, CB-11) con los pasos, datos, resultado esperado y "
+        ("Detalle", "Cada número de caso enlaza a su hoja (CN-01, …, CB-13) con los pasos, datos, resultado esperado y "
                     "resultado de la prueba. Este archivo se regenera con test/generar_plan.py."),
     ]
     for etiqueta, valor in leyenda:

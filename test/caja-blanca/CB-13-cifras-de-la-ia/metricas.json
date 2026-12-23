@@ -1,0 +1,11 @@
+{
+  "prueba": "CB-13",
+  "fecha": "2026-12-23",
+  "casos": 30,
+  "casos_que_pasan": 27,
+  "con_digitos": "16/16",
+  "referencias": "7/7",
+  "causales": "4/4",
+  "sin_digitos": "0/3",
+  "veredicto": "OBSERVADO"
+}

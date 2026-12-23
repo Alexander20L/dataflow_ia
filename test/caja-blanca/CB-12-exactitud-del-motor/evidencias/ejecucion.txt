@@ -1,0 +1,39 @@
+{'50': '12/12', '200': '12/12', '1000': '12/12'}
+p01-50 ┬┐Cu├íntas ventas (filas) hay? (50 filas)                                50                                                                     PASA
+p02-50 ┬┐Cu├íl es la suma de total? (50 filas)                                  18230.32                                                               PASA
+p03-50 ┬┐Cu├íl es el promedio de total? (50 filas)                              364.606400                                                             PASA
+p04-50 ┬┐Cu├íl es la mediana de total? (50 filas)                               212.15                                                                 PASA
+p05-50 ┬┐Cu├íl es la suma de total de la regi├│n Arequipa? (50 filas)            2410.61                                                                PASA
+p06-50 ┬┐Cu├íl es el promedio de total del canal Web? (50 filas)                464.042000                                                             PASA
+p07-50 ┬┐Cu├íntas ventas hay de la categor├¡a Hogar? (50 filas)                  8                                                                      PASA
+p08-50 ┬┐Cu├íntas unidades (suma de cantidad) vendi├│ el producto con m├ís unidad 22                                                                     PASA
+p09-50 ┬┐Cu├íl es la suma de total de marzo de 2025? (50 filas)                 1332.68                                                                PASA
+p10-50 ┬┐Cu├íl es la mediana de total de la categor├¡a Hogar? (50 filas)         234.195                                                                PASA
+p11-50 ┬┐Cu├íl es la suma de total de la regi├│n Arequipa en el canal Tienda? (5 1591.13                                                                PASA
+p12-50 ┬┐Cu├íl es la suma de total dividida entre la suma de cantidad? (50 fila 130.216571                                                             PASA
+p01-200 ┬┐Cu├íntas ventas (filas) hay? (200 filas)                               200                                                                    PASA
+p02-200 ┬┐Cu├íl es la suma de total? (200 filas)                                 68631.27                                                               PASA
+p03-200 ┬┐Cu├íl es el promedio de total? (200 filas)                             343.156350                                                             PASA
+p04-200 ┬┐Cu├íl es la mediana de total? (200 filas)                              226.88                                                                 PASA
+p05-200 ┬┐Cu├íl es la suma de total de la regi├│n Arequipa? (200 filas)           11789.71                                                               PASA
+p06-200 ┬┐Cu├íl es el promedio de total del canal Web? (200 filas)               434.877288                                                             PASA
+p07-200 ┬┐Cu├íntas ventas hay de la categor├¡a Hogar? (200 filas)                 50                                                                     PASA
+p08-200 ┬┐Cu├íntas unidades (suma de cantidad) vendi├│ el producto con m├ís unidad 55                                                                     PASA
+p09-200 ┬┐Cu├íl es la suma de total de marzo de 2025? (200 filas)                3408.46                                                                PASA
+p10-200 ┬┐Cu├íl es la mediana de total de la categor├¡a Hogar? (200 filas)        239.57                                                                 PASA
+p11-200 ┬┐Cu├íl es la suma de total de la regi├│n Arequipa en el canal Tienda? (2 4898.83                                                                PASA
+p12-200 ┬┐Cu├íl es la suma de total dividida entre la suma de cantidad? (200 fil 119.775340                                                             PASA
+p01-1000 ┬┐Cu├íntas ventas (filas) hay? (1000 filas)                              1000                                                                   PASA
+p02-1000 ┬┐Cu├íl es la suma de total? (1000 filas)                                363487.44                                                              PASA
+p03-1000 ┬┐Cu├íl es el promedio de total? (1000 filas)                            363.487440                                                             PASA
+p04-1000 ┬┐Cu├íl es la mediana de total? (1000 filas)                             219.34                                                                 PASA
+p05-1000 ┬┐Cu├íl es la suma de total de la regi├│n Arequipa? (1000 filas)          68499.04                                                               PASA
+p06-1000 ┬┐Cu├íl es el promedio de total del canal Web? (1000 filas)              443.933082                                                             PASA
+p07-1000 ┬┐Cu├íntas ventas hay de la categor├¡a Hogar? (1000 filas)                253                                                                    PASA
+p08-1000 ┬┐Cu├íntas unidades (suma de cantidad) vendi├│ el producto con m├ís unidad 216                                                                    PASA
+p09-1000 ┬┐Cu├íl es la suma de total de marzo de 2025? (1000 filas)               22442.69                                                               PASA
+p10-1000 ┬┐Cu├íl es la mediana de total de la categor├¡a Hogar? (1000 filas)       281.01                                                                 PASA
+p11-1000 ┬┐Cu├íl es la suma de total de la regi├│n Arequipa en el canal Tienda? (1 38025.55                                                               PASA
+p12-1000 ┬┐Cu├íl es la suma de total dividida entre la suma de cantidad? (1000 fi 128.486193                                                             PASA
+CB-12: 36/36 ┬À PASA
+exit=0; duracion_s=4

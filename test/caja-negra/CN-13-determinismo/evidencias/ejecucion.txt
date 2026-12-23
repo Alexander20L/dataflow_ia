@@ -1,0 +1,92 @@
+Pasada 1
+  sin IA, factor: 4/4 comprobaciones
+  sin IA, escala: 4/4 comprobaciones
+  sin IA, continuo: 3/3 comprobaciones
+  sin IA, azar: 3/3 comprobaciones
+  sin IA, pequenos: 2/2 comprobaciones
+  sin IA, confusion: 4/4 comprobaciones
+  sin IA, cambio: 2/2 comprobaciones
+  sin IA, atipicos: 3/3 comprobaciones
+  sin IA, fechas: 2/2 comprobaciones
+  sin IA, claves: 2/2 comprobaciones
+  sin IA, formula: 2/2 comprobaciones
+  sin IA, personales: 4/4 comprobaciones
+  IA simulada, confusion
+  IA simulada, cambio
+  IA simulada, ventas_tiendas_2025.csv
+  IA simulada, personal_rotacion.xlsx
+  IA simulada, inventario_almacenes.pdf
+  caja negra: 54/54 pasan
+  caja blanca: 59/59 pasan
+Pasada 2
+  sin IA, factor: 4/4 comprobaciones
+  sin IA, escala: 4/4 comprobaciones
+  sin IA, continuo: 3/3 comprobaciones
+  sin IA, azar: 3/3 comprobaciones
+  sin IA, pequenos: 2/2 comprobaciones
+  sin IA, confusion: 4/4 comprobaciones
+  sin IA, cambio: 2/2 comprobaciones
+  sin IA, atipicos: 3/3 comprobaciones
+  sin IA, fechas: 2/2 comprobaciones
+  sin IA, claves: 2/2 comprobaciones
+  sin IA, formula: 2/2 comprobaciones
+  sin IA, personales: 4/4 comprobaciones
+  IA simulada, confusion
+  IA simulada, cambio
+  IA simulada, ventas_tiendas_2025.csv
+  IA simulada, personal_rotacion.xlsx
+  IA simulada, inventario_almacenes.pdf
+  caja negra: 54/54 pasan
+  caja blanca: 59/59 pasan
+Comparaci├│n entre pasadas
+  analisis: ID├ëNTICO (pasada 1 y 2)
+  comprobaciones: ID├ëNTICO (pasada 1 y 2)
+  caja_negra: ID├ëNTICO (pasada 1 y 2)
+  caja_blanca: ID├ëNTICO (pasada 1 y 2)
+Comparaci├│n con la referencia guardada
+  analisis reglas-factor: ID├ëNTICO (referencia)
+  analisis reglas-escala: ID├ëNTICO (referencia)
+  analisis reglas-continuo: ID├ëNTICO (referencia)
+  analisis reglas-azar: ID├ëNTICO (referencia)
+  analisis reglas-pequenos: ID├ëNTICO (referencia)
+  analisis reglas-confusion: ID├ëNTICO (referencia)
+  analisis reglas-cambio: ID├ëNTICO (referencia)
+  analisis reglas-atipicos: ID├ëNTICO (referencia)
+  analisis reglas-fechas: ID├ëNTICO (referencia)
+  analisis reglas-claves: ID├ëNTICO (referencia)
+  analisis reglas-formula: ID├ëNTICO (referencia)
+  analisis reglas-personales: ID├ëNTICO (referencia)
+  analisis simulada-confusion: ID├ëNTICO (referencia)
+  analisis simulada-cambio: ID├ëNTICO (referencia)
+  analisis simulada-ventas_tiendas_2025.csv: ID├ëNTICO (referencia)
+  analisis simulada-personal_rotacion.xlsx: ID├ëNTICO (referencia)
+  analisis simulada-inventario_almacenes.pdf: ID├ëNTICO (referencia)
+  comprobaciones: ID├ëNTICO (referencia)
+  caja_negra: ID├ëNTICO (referencia)
+  caja_blanca: ID├ëNTICO (referencia)
+Fallos: 0; diferencias: 0
+VEREDICTO: PASA (362 s)
+{
+ "caja_blanca": "59 de 59",
+ "caja_negra": "54 de 54",
+ "commit": "dbdad843897d46349285e86902974390de310dc5",
+ "diferencias": [],
+ "efectos_encontrados": "21 de 21",
+ "entorno": {
+  "ia": "disabled y fake (nunca la real)",
+  "polars": "1.44.2",
+  "python": "3.12.10",
+  "sistema": "Windows-10-10.0.19045-SP0"
+ },
+ "fallos": [],
+ "falsas_alarmas": "0 de 14",
+ "fecha": "2026-12-23T04:24:23+00:00",
+ "pasadas": 2,
+ "veredicto": "PASA"
+}
+D01   An├ílisis completos id├®nticos en las dos pasadas y a la referencia      17 an├ílisis, 0 diferencias                                             PASA
+D02   Efectos sembrados que se encuentran                                    21/21                                                                  PASA
+D03   Condiciones de caja negra por la API                                   54/54                                                                  PASA
+D04   Caminos de caja blanca                                                 59/59                                                                  PASA
+CN-13: 4/4 ┬À PASA
+exit=0; duracion_s=363

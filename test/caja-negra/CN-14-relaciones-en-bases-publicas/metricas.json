@@ -1,0 +1,19 @@
+{
+  "prueba": "CN-14",
+  "fecha": "2026-12-23",
+  "casos": 12,
+  "casos_que_pasan": 10,
+  "northwind_f1": 0.9,
+  "northwind_vp": "9/11",
+  "northwind_declaradas": "10/11",
+  "chinook_f1": 0.9,
+  "chinook_vp": "9/11",
+  "chinook_declaradas": "10/11",
+  "tpch_f1": 0.0,
+  "tpch_vp": "0/9",
+  "tpch_declaradas": "9/9",
+  "tpcds_f1": 0.0,
+  "tpcds_vp": "0/107",
+  "tpcds_declaradas": "103/107",
+  "veredicto": "OBSERVADO"
+}

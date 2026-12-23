@@ -1,0 +1,9 @@
+{
+  "prueba": "CN-18",
+  "fecha": "2026-12-23",
+  "casos": 9,
+  "casos_que_pasan": 9,
+  "peticiones": 89,
+  "workers": 3,
+  "veredicto": "PASA"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "trabajo": "csv_import",
+    "version": "2ef6ad5e-7275-4a83-b3b1-f61034a2f03f",
+    "etapas": {
+      "analysis": "running",
+      "comprehension": "pending",
+      "exploration": "pending",
+      "dashboard": "pending",
+      "investigation": "pending",
+      "report": "pending"
+    }
+  },
+  {
+    "trabajo": "comprehension",
+    "version": "c6b54334-67e3-4c6d-83f2-babe80325327",
+    "etapas": {
+      "analysis": "done",
+      "comprehension": "running",
+      "exploration": "pending",
+      "dashboard": "pending",
+      "report": "pending"
+    }
+  },
+  {
+    "trabajo": "exploration",
+    "version": "e5c45818-10ce-417c-8fa9-3d9aec705128",
+    "etapas": {
+      "analysis": "done",
+      "comprehension": "done",
+      "exploration": "running",
+      "dashboard": "pending",
+      "report": "pending"
+    }
+  },
+  {
+    "trabajo": "automatic_report",
+    "version": "36db199c-04d5-4b6d-8b2d-2b17371809fc",
+    "etapas": {
+      "analysis": "done",
+      "comprehension": "done",
+      "exploration": "done",
+      "dashboard": "done",
+      "report": "running"
+    }
+  }
+]

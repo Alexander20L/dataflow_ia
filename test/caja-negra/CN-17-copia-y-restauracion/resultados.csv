@@ -1,0 +1,8 @@
+caso,descripcion,esperado,obtenido,resultado
+B01,Todas las tablas vuelven con las mismas filas,0 tablas distintas,"60 tablas, 260 filas, 0 distintas",PASA
+B02,La cuenta entra con su contraseña de siempre,200,200,PASA
+B03,"ventas_tiendas_2025.csv: análisis, original, CSV e informe idénticos",4/4,"4/4 ['publicado', 'original', 'export.csv', 'report.pdf']",PASA
+B04,"personal_rotacion.xlsx: análisis, original, CSV e informe idénticos",4/4,"4/4 ['publicado', 'original', 'export.csv', 'report.pdf']",PASA
+B05,"inventario_almacenes.pdf: análisis, original, CSV e informe idénticos",4/4,"4/4 ['publicado', 'original', 'export.csv', 'report.pdf']",PASA
+B06,El sistema restaurado analiza un archivo nuevo,todas las etapas terminadas,"5/5 {'analysis': 'done', 'comprehension': 'done', 'exploration': 'done', 'dashboard': 'done', 'report': 'done'}",PASA
+B07,Restaurar encima de una base con cambios vuelve al momento de la copia,0 tablas distintas; 404 en lo posterior,0 distintas; 404,PASA

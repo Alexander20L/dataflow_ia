@@ -1,0 +1,8 @@
+H01   Archivos sin efecto en los que se anuncia alguna diferencia            0/20                                                                   PASA
+H02   Proporci├│n de hallazgos significativos que son falsos                  4/61 (IC 0.026 a 0.157)                                                PASA
+H03   Hallazgos falsos que llegan a mostrarse a la persona                   0                                                                      PASA
+H04   Efectos grandes (0,8 desviaciones) detectados y mostrados              20/20                                                                  PASA
+H05   Efectos medianos (0,5) detectados                                      20/20                                                                  PASA
+H06   Efectos medianos que adem├ís se muestran                                11/20                                                                  OBSERVADO
+CN-15: 5/6 ┬À OBSERVADO
+exit=0; duracion_s=302

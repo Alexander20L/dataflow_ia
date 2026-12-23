@@ -1,0 +1,16 @@
+F01   El corte deja a medias un trabajo de cada tipo                         ['csv_import', 'comprehension', 'exploration', 'automatic_report']     PASA
+F02   Justo tras el corte, la web responde y no da por fallido el an├ílisis   ninguno                                                                PASA
+F03   Un archivo subido sin worker se acepta y espera en la cola             202, en cola                                                           PASA
+F04   Tras cortar y arrancar la API, la sesi├│n sigue abierta                 200                                                                    PASA
+F05.1 csv_import-0: termina solo y da lo mismo que sin interrupciones        0 diferencias, a los 82 s                                              PASA
+F05.2 comprehension-0: el an├ílisis cortado termina solo                      queda incompleto: ['comprehension']; aviso en pantalla y an├ílisis b├ísi OBSERVADO
+F05.3 exploration-0: el an├ílisis cortado termina solo                        queda incompleto: ['exploration']; aviso en pantalla y an├ílisis b├ísico OBSERVADO
+F05.4 automatic_report-0: termina solo y da lo mismo que sin interrupciones  0 diferencias, a los 85 s                                              PASA
+F05.5 automatic_report-1: el an├ílisis cortado termina solo                   queda incompleto: ['report']; aviso en pantalla y an├ílisis b├ísico disp OBSERVADO
+F05.6 sin worker: termina solo y da lo mismo que sin interrupciones          0 diferencias, a los 120 s                                             PASA
+F05r  Volver a subir el archivo recupera el an├ílisis completo                0 diferencias                                                          PASA
+F06   Cada trabajo cortado queda registrado como intento caducado            [('expired', 5), ('succeeded', 40)]                                    PASA
+F07   Ning├║n trabajo se publica dos veces                                    0                                                                      PASA
+F08   No queda ning├║n trabajo colgado                                        0                                                                      PASA
+CN-16: 11/14 ┬À OBSERVADO
+exit=0; duracion_s=355

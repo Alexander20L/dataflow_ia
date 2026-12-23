@@ -1,0 +1,12 @@
+{
+  "prueba": "CN-13",
+  "fecha": "2026-12-23",
+  "casos": 4,
+  "casos_que_pasan": 4,
+  "analisis": 17,
+  "diferencias": 0,
+  "efectos": "21/21",
+  "condiciones": "54/54",
+  "caminos": "59/59",
+  "veredicto": "PASA"
+}
